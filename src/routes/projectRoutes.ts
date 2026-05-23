@@ -9,6 +9,10 @@ ProjectRoutes.get("/get-projects-by-id/:id", ProjectController.getProjectById)
 
 ProjectRoutes.get("/get-all-mileStones", ProjectController.GetALLMileStoneController)
 
+// Get MileStoneById
+
+ProjectRoutes.get("/get-mileStone-by-id/:id", ProjectController.GetMileStoneById)
+
 
 ProjectRoutes.post("/create-projects", ProjectController.CreateNewProject)
 
@@ -24,4 +28,15 @@ ProjectRoutes.patch("/update-milestone-routes/:id", ProjectController.UpdateMile
 ProjectRoutes.put("/update-project", ProjectController.updateProject)
 //  update project progress
 
-ProjectRoutes.patch("/update-project-progress/:id/progress", ProjectController.updateProgressProject)
+ProjectRoutes.patch("/update-project-progress/:id/progress", 
+
+    ProjectController.updateProgressProject)
+
+// Invoice
+
+ProjectRoutes.post("/create-project-invoice", ProjectController.CreateInvoiceController)
+
+ProjectRoutes.get("/all-project-invoice", ProjectController.GetAllInvoice)
+
+// GetInvoiceByID 
+ProjectRoutes.get("/get-project-invoice-by-id/:id", ProjectController.GetInvoiceById)

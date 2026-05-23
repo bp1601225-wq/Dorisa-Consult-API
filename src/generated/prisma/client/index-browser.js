@@ -223,6 +223,14 @@ exports.Prisma.MileStoneScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.InvoiceScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  MileStoneId: 'MileStoneId',
+  Invoice_Number: 'Invoice_Number',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -297,7 +305,8 @@ exports.Prisma.ModelName = {
   ProposalVersion: 'ProposalVersion',
   Negotiate: 'Negotiate',
   Project: 'Project',
-  MileStone: 'MileStone'
+  MileStone: 'MileStone',
+  Invoice: 'Invoice'
 };
 
 /**

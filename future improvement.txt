@@ -74,3 +74,9 @@ scalable Prisma structure
         "termsAndConditions": "Payment after approval, 50% upfront"
     }
 }
+
+
+A project cannot be marked “COMPLETED” if any milestone is still “PENDING”
+A milestone cannot exceed the total project budget (done)
+When all milestones = COMPLETE → project auto-completes (done)
+Only admin can approve milestone completion

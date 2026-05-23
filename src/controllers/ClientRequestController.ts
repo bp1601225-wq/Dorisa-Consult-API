@@ -1,24 +1,21 @@
 import { Request, Response } from "express";
 import { clientRequestService } from "../services/ClientRequestService";
 import { isHttpError } from "../services/errors";
+import {ParsedQs} from "qs"
 
 
-/**
- * `ClientRequestController.ts`
- *
- * Step 1 of your flow: Client submits a Service Request.
- *
- * This controller:
- * - reads the logged-in user from `req.user` (set by `authMiddleware`)
- * - calls `clientRequestService` to write/read from the database
- * - returns JSON responses to the frontend/website
- */
 export const clientRequestController = {
 
   // Fetch all client requests
-  async getAllClientRequests(_req: Request, res: Response) {
+  async getAllClientRequests(req: Request, res: Response) {
  
- const data = await clientRequestService.getAllClientRequests()
+    const FilteredQuery = req.query as ParsedQs
+
+
+    console.log(`Request Query is`, FilteredQuery)
+
+
+ const data = await clientRequestService.getAllClientRequests(FilteredQuery)
  return res.status(200).json({
    message: "all request fetched succesfully",
    data:data

@@ -58,6 +58,11 @@ export type Project = $Result.DefaultSelection<Prisma.$ProjectPayload>
  * 
  */
 export type MileStone = $Result.DefaultSelection<Prisma.$MileStonePayload>
+/**
+ * Model Invoice
+ * 
+ */
+export type Invoice = $Result.DefaultSelection<Prisma.$InvoicePayload>
 
 /**
  * Enums
@@ -381,6 +386,16 @@ export class PrismaClient<
     * ```
     */
   get mileStone(): Prisma.MileStoneDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.invoice`: Exposes CRUD operations for the **Invoice** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Invoices
+    * const invoices = await prisma.invoice.findMany()
+    * ```
+    */
+  get invoice(): Prisma.InvoiceDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -823,7 +838,8 @@ export namespace Prisma {
     ProposalVersion: 'ProposalVersion',
     Negotiate: 'Negotiate',
     Project: 'Project',
-    MileStone: 'MileStone'
+    MileStone: 'MileStone',
+    Invoice: 'Invoice'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -839,7 +855,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "role" | "services" | "clientRequest" | "proposal" | "proposalVersion" | "negotiate" | "project" | "mileStone"
+      modelProps: "user" | "role" | "services" | "clientRequest" | "proposal" | "proposalVersion" | "negotiate" | "project" | "mileStone" | "invoice"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1509,6 +1525,80 @@ export namespace Prisma {
           }
         }
       }
+      Invoice: {
+        payload: Prisma.$InvoicePayload<ExtArgs>
+        fields: Prisma.InvoiceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.InvoiceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.InvoiceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+          }
+          findFirst: {
+            args: Prisma.InvoiceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.InvoiceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+          }
+          findMany: {
+            args: Prisma.InvoiceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>[]
+          }
+          create: {
+            args: Prisma.InvoiceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+          }
+          createMany: {
+            args: Prisma.InvoiceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.InvoiceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>[]
+          }
+          delete: {
+            args: Prisma.InvoiceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+          }
+          update: {
+            args: Prisma.InvoiceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+          }
+          deleteMany: {
+            args: Prisma.InvoiceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.InvoiceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.InvoiceUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>[]
+          }
+          upsert: {
+            args: Prisma.InvoiceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+          }
+          aggregate: {
+            args: Prisma.InvoiceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInvoice>
+          }
+          groupBy: {
+            args: Prisma.InvoiceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InvoiceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.InvoiceCountArgs<ExtArgs>
+            result: $Utils.Optional<InvoiceCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1626,6 +1716,7 @@ export namespace Prisma {
     negotiate?: NegotiateOmit
     project?: ProjectOmit
     mileStone?: MileStoneOmit
+    invoice?: InvoiceOmit
   }
 
   /* Types for Logging */
@@ -1961,10 +2052,12 @@ export namespace Prisma {
 
   export type ProjectCountOutputType = {
     MileStone: number
+    Invoice: number
   }
 
   export type ProjectCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     MileStone?: boolean | ProjectCountOutputTypeCountMileStoneArgs
+    Invoice?: boolean | ProjectCountOutputTypeCountInvoiceArgs
   }
 
   // Custom InputTypes
@@ -1983,6 +2076,44 @@ export namespace Prisma {
    */
   export type ProjectCountOutputTypeCountMileStoneArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MileStoneWhereInput
+  }
+
+  /**
+   * ProjectCountOutputType without action
+   */
+  export type ProjectCountOutputTypeCountInvoiceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InvoiceWhereInput
+  }
+
+
+  /**
+   * Count Type MileStoneCountOutputType
+   */
+
+  export type MileStoneCountOutputType = {
+    Invoice: number
+  }
+
+  export type MileStoneCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    Invoice?: boolean | MileStoneCountOutputTypeCountInvoiceArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * MileStoneCountOutputType without action
+   */
+  export type MileStoneCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MileStoneCountOutputType
+     */
+    select?: MileStoneCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * MileStoneCountOutputType without action
+   */
+  export type MileStoneCountOutputTypeCountInvoiceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InvoiceWhereInput
   }
 
 
@@ -10598,6 +10729,7 @@ export namespace Prisma {
     proposal?: boolean | ProposalDefaultArgs<ExtArgs>
     client?: boolean | UserDefaultArgs<ExtArgs>
     MileStone?: boolean | Project$MileStoneArgs<ExtArgs>
+    Invoice?: boolean | Project$InvoiceArgs<ExtArgs>
     _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["project"]>
 
@@ -10658,6 +10790,7 @@ export namespace Prisma {
     proposal?: boolean | ProposalDefaultArgs<ExtArgs>
     client?: boolean | UserDefaultArgs<ExtArgs>
     MileStone?: boolean | Project$MileStoneArgs<ExtArgs>
+    Invoice?: boolean | Project$InvoiceArgs<ExtArgs>
     _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProjectIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10681,6 +10814,7 @@ export namespace Prisma {
       proposal: Prisma.$ProposalPayload<ExtArgs>
       client: Prisma.$UserPayload<ExtArgs>
       MileStone: Prisma.$MileStonePayload<ExtArgs>[]
+      Invoice: Prisma.$InvoicePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -11093,6 +11227,7 @@ export namespace Prisma {
     proposal<T extends ProposalDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProposalDefaultArgs<ExtArgs>>): Prisma__ProposalClient<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     client<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     MileStone<T extends Project$MileStoneArgs<ExtArgs> = {}>(args?: Subset<T, Project$MileStoneArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MileStonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    Invoice<T extends Project$InvoiceArgs<ExtArgs> = {}>(args?: Subset<T, Project$InvoiceArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11558,6 +11693,30 @@ export namespace Prisma {
   }
 
   /**
+   * Project.Invoice
+   */
+  export type Project$InvoiceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    where?: InvoiceWhereInput
+    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    cursor?: InvoiceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
+  }
+
+  /**
    * Project without action
    */
   export type ProjectDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -11791,6 +11950,8 @@ export namespace Prisma {
     status?: boolean
     createdAt?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
+    Invoice?: boolean | MileStone$InvoiceArgs<ExtArgs>
+    _count?: boolean | MileStoneCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["mileStone"]>
 
   export type MileStoneSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -11828,6 +11989,8 @@ export namespace Prisma {
   export type MileStoneOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "projectId" | "amount" | "status" | "createdAt", ExtArgs["result"]["mileStone"]>
   export type MileStoneInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | ProjectDefaultArgs<ExtArgs>
+    Invoice?: boolean | MileStone$InvoiceArgs<ExtArgs>
+    _count?: boolean | MileStoneCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type MileStoneIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | ProjectDefaultArgs<ExtArgs>
@@ -11840,6 +12003,7 @@ export namespace Prisma {
     name: "MileStone"
     objects: {
       project: Prisma.$ProjectPayload<ExtArgs>
+      Invoice: Prisma.$InvoicePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -12244,6 +12408,7 @@ export namespace Prisma {
   export interface Prisma__MileStoneClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    Invoice<T extends MileStone$InvoiceArgs<ExtArgs> = {}>(args?: Subset<T, MileStone$InvoiceArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12681,6 +12846,30 @@ export namespace Prisma {
   }
 
   /**
+   * MileStone.Invoice
+   */
+  export type MileStone$InvoiceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    where?: InvoiceWhereInput
+    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    cursor?: InvoiceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
+  }
+
+  /**
    * MileStone without action
    */
   export type MileStoneDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -12696,6 +12885,1077 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: MileStoneInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Invoice
+   */
+
+  export type AggregateInvoice = {
+    _count: InvoiceCountAggregateOutputType | null
+    _min: InvoiceMinAggregateOutputType | null
+    _max: InvoiceMaxAggregateOutputType | null
+  }
+
+  export type InvoiceMinAggregateOutputType = {
+    id: string | null
+    projectId: string | null
+    MileStoneId: string | null
+    Invoice_Number: string | null
+    createdAt: Date | null
+  }
+
+  export type InvoiceMaxAggregateOutputType = {
+    id: string | null
+    projectId: string | null
+    MileStoneId: string | null
+    Invoice_Number: string | null
+    createdAt: Date | null
+  }
+
+  export type InvoiceCountAggregateOutputType = {
+    id: number
+    projectId: number
+    MileStoneId: number
+    Invoice_Number: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type InvoiceMinAggregateInputType = {
+    id?: true
+    projectId?: true
+    MileStoneId?: true
+    Invoice_Number?: true
+    createdAt?: true
+  }
+
+  export type InvoiceMaxAggregateInputType = {
+    id?: true
+    projectId?: true
+    MileStoneId?: true
+    Invoice_Number?: true
+    createdAt?: true
+  }
+
+  export type InvoiceCountAggregateInputType = {
+    id?: true
+    projectId?: true
+    MileStoneId?: true
+    Invoice_Number?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type InvoiceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Invoice to aggregate.
+     */
+    where?: InvoiceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Invoices to fetch.
+     */
+    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: InvoiceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Invoices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Invoices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Invoices
+    **/
+    _count?: true | InvoiceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InvoiceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InvoiceMaxAggregateInputType
+  }
+
+  export type GetInvoiceAggregateType<T extends InvoiceAggregateArgs> = {
+        [P in keyof T & keyof AggregateInvoice]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInvoice[P]>
+      : GetScalarType<T[P], AggregateInvoice[P]>
+  }
+
+
+
+
+  export type InvoiceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InvoiceWhereInput
+    orderBy?: InvoiceOrderByWithAggregationInput | InvoiceOrderByWithAggregationInput[]
+    by: InvoiceScalarFieldEnum[] | InvoiceScalarFieldEnum
+    having?: InvoiceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InvoiceCountAggregateInputType | true
+    _min?: InvoiceMinAggregateInputType
+    _max?: InvoiceMaxAggregateInputType
+  }
+
+  export type InvoiceGroupByOutputType = {
+    id: string
+    projectId: string
+    MileStoneId: string
+    Invoice_Number: string
+    createdAt: Date
+    _count: InvoiceCountAggregateOutputType | null
+    _min: InvoiceMinAggregateOutputType | null
+    _max: InvoiceMaxAggregateOutputType | null
+  }
+
+  type GetInvoiceGroupByPayload<T extends InvoiceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InvoiceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InvoiceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InvoiceGroupByOutputType[P]>
+            : GetScalarType<T[P], InvoiceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type InvoiceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    MileStoneId?: boolean
+    Invoice_Number?: boolean
+    createdAt?: boolean
+    mileStone?: boolean | MileStoneDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["invoice"]>
+
+  export type InvoiceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    MileStoneId?: boolean
+    Invoice_Number?: boolean
+    createdAt?: boolean
+    mileStone?: boolean | MileStoneDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["invoice"]>
+
+  export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    MileStoneId?: boolean
+    Invoice_Number?: boolean
+    createdAt?: boolean
+    mileStone?: boolean | MileStoneDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["invoice"]>
+
+  export type InvoiceSelectScalar = {
+    id?: boolean
+    projectId?: boolean
+    MileStoneId?: boolean
+    Invoice_Number?: boolean
+    createdAt?: boolean
+  }
+
+  export type InvoiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "MileStoneId" | "Invoice_Number" | "createdAt", ExtArgs["result"]["invoice"]>
+  export type InvoiceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    mileStone?: boolean | MileStoneDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+  export type InvoiceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    mileStone?: boolean | MileStoneDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+  export type InvoiceIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    mileStone?: boolean | MileStoneDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+
+  export type $InvoicePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Invoice"
+    objects: {
+      mileStone: Prisma.$MileStonePayload<ExtArgs>
+      project: Prisma.$ProjectPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      projectId: string
+      MileStoneId: string
+      Invoice_Number: string
+      createdAt: Date
+    }, ExtArgs["result"]["invoice"]>
+    composites: {}
+  }
+
+  type InvoiceGetPayload<S extends boolean | null | undefined | InvoiceDefaultArgs> = $Result.GetResult<Prisma.$InvoicePayload, S>
+
+  type InvoiceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<InvoiceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: InvoiceCountAggregateInputType | true
+    }
+
+  export interface InvoiceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Invoice'], meta: { name: 'Invoice' } }
+    /**
+     * Find zero or one Invoice that matches the filter.
+     * @param {InvoiceFindUniqueArgs} args - Arguments to find a Invoice
+     * @example
+     * // Get one Invoice
+     * const invoice = await prisma.invoice.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends InvoiceFindUniqueArgs>(args: SelectSubset<T, InvoiceFindUniqueArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Invoice that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {InvoiceFindUniqueOrThrowArgs} args - Arguments to find a Invoice
+     * @example
+     * // Get one Invoice
+     * const invoice = await prisma.invoice.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends InvoiceFindUniqueOrThrowArgs>(args: SelectSubset<T, InvoiceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Invoice that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceFindFirstArgs} args - Arguments to find a Invoice
+     * @example
+     * // Get one Invoice
+     * const invoice = await prisma.invoice.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends InvoiceFindFirstArgs>(args?: SelectSubset<T, InvoiceFindFirstArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Invoice that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceFindFirstOrThrowArgs} args - Arguments to find a Invoice
+     * @example
+     * // Get one Invoice
+     * const invoice = await prisma.invoice.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends InvoiceFindFirstOrThrowArgs>(args?: SelectSubset<T, InvoiceFindFirstOrThrowArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Invoices that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Invoices
+     * const invoices = await prisma.invoice.findMany()
+     * 
+     * // Get first 10 Invoices
+     * const invoices = await prisma.invoice.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const invoiceWithIdOnly = await prisma.invoice.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends InvoiceFindManyArgs>(args?: SelectSubset<T, InvoiceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Invoice.
+     * @param {InvoiceCreateArgs} args - Arguments to create a Invoice.
+     * @example
+     * // Create one Invoice
+     * const Invoice = await prisma.invoice.create({
+     *   data: {
+     *     // ... data to create a Invoice
+     *   }
+     * })
+     * 
+     */
+    create<T extends InvoiceCreateArgs>(args: SelectSubset<T, InvoiceCreateArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Invoices.
+     * @param {InvoiceCreateManyArgs} args - Arguments to create many Invoices.
+     * @example
+     * // Create many Invoices
+     * const invoice = await prisma.invoice.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends InvoiceCreateManyArgs>(args?: SelectSubset<T, InvoiceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Invoices and returns the data saved in the database.
+     * @param {InvoiceCreateManyAndReturnArgs} args - Arguments to create many Invoices.
+     * @example
+     * // Create many Invoices
+     * const invoice = await prisma.invoice.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Invoices and only return the `id`
+     * const invoiceWithIdOnly = await prisma.invoice.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends InvoiceCreateManyAndReturnArgs>(args?: SelectSubset<T, InvoiceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Invoice.
+     * @param {InvoiceDeleteArgs} args - Arguments to delete one Invoice.
+     * @example
+     * // Delete one Invoice
+     * const Invoice = await prisma.invoice.delete({
+     *   where: {
+     *     // ... filter to delete one Invoice
+     *   }
+     * })
+     * 
+     */
+    delete<T extends InvoiceDeleteArgs>(args: SelectSubset<T, InvoiceDeleteArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Invoice.
+     * @param {InvoiceUpdateArgs} args - Arguments to update one Invoice.
+     * @example
+     * // Update one Invoice
+     * const invoice = await prisma.invoice.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends InvoiceUpdateArgs>(args: SelectSubset<T, InvoiceUpdateArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Invoices.
+     * @param {InvoiceDeleteManyArgs} args - Arguments to filter Invoices to delete.
+     * @example
+     * // Delete a few Invoices
+     * const { count } = await prisma.invoice.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends InvoiceDeleteManyArgs>(args?: SelectSubset<T, InvoiceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Invoices.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Invoices
+     * const invoice = await prisma.invoice.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends InvoiceUpdateManyArgs>(args: SelectSubset<T, InvoiceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Invoices and returns the data updated in the database.
+     * @param {InvoiceUpdateManyAndReturnArgs} args - Arguments to update many Invoices.
+     * @example
+     * // Update many Invoices
+     * const invoice = await prisma.invoice.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Invoices and only return the `id`
+     * const invoiceWithIdOnly = await prisma.invoice.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends InvoiceUpdateManyAndReturnArgs>(args: SelectSubset<T, InvoiceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Invoice.
+     * @param {InvoiceUpsertArgs} args - Arguments to update or create a Invoice.
+     * @example
+     * // Update or create a Invoice
+     * const invoice = await prisma.invoice.upsert({
+     *   create: {
+     *     // ... data to create a Invoice
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Invoice we want to update
+     *   }
+     * })
+     */
+    upsert<T extends InvoiceUpsertArgs>(args: SelectSubset<T, InvoiceUpsertArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Invoices.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceCountArgs} args - Arguments to filter Invoices to count.
+     * @example
+     * // Count the number of Invoices
+     * const count = await prisma.invoice.count({
+     *   where: {
+     *     // ... the filter for the Invoices we want to count
+     *   }
+     * })
+    **/
+    count<T extends InvoiceCountArgs>(
+      args?: Subset<T, InvoiceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InvoiceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Invoice.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InvoiceAggregateArgs>(args: Subset<T, InvoiceAggregateArgs>): Prisma.PrismaPromise<GetInvoiceAggregateType<T>>
+
+    /**
+     * Group by Invoice.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends InvoiceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: InvoiceGroupByArgs['orderBy'] }
+        : { orderBy?: InvoiceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, InvoiceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInvoiceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Invoice model
+   */
+  readonly fields: InvoiceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Invoice.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__InvoiceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    mileStone<T extends MileStoneDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MileStoneDefaultArgs<ExtArgs>>): Prisma__MileStoneClient<$Result.GetResult<Prisma.$MileStonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Invoice model
+   */
+  interface InvoiceFieldRefs {
+    readonly id: FieldRef<"Invoice", 'String'>
+    readonly projectId: FieldRef<"Invoice", 'String'>
+    readonly MileStoneId: FieldRef<"Invoice", 'String'>
+    readonly Invoice_Number: FieldRef<"Invoice", 'String'>
+    readonly createdAt: FieldRef<"Invoice", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Invoice findUnique
+   */
+  export type InvoiceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * Filter, which Invoice to fetch.
+     */
+    where: InvoiceWhereUniqueInput
+  }
+
+  /**
+   * Invoice findUniqueOrThrow
+   */
+  export type InvoiceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * Filter, which Invoice to fetch.
+     */
+    where: InvoiceWhereUniqueInput
+  }
+
+  /**
+   * Invoice findFirst
+   */
+  export type InvoiceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * Filter, which Invoice to fetch.
+     */
+    where?: InvoiceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Invoices to fetch.
+     */
+    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Invoices.
+     */
+    cursor?: InvoiceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Invoices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Invoices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Invoices.
+     */
+    distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
+  }
+
+  /**
+   * Invoice findFirstOrThrow
+   */
+  export type InvoiceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * Filter, which Invoice to fetch.
+     */
+    where?: InvoiceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Invoices to fetch.
+     */
+    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Invoices.
+     */
+    cursor?: InvoiceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Invoices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Invoices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Invoices.
+     */
+    distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
+  }
+
+  /**
+   * Invoice findMany
+   */
+  export type InvoiceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * Filter, which Invoices to fetch.
+     */
+    where?: InvoiceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Invoices to fetch.
+     */
+    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Invoices.
+     */
+    cursor?: InvoiceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Invoices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Invoices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Invoices.
+     */
+    distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
+  }
+
+  /**
+   * Invoice create
+   */
+  export type InvoiceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Invoice.
+     */
+    data: XOR<InvoiceCreateInput, InvoiceUncheckedCreateInput>
+  }
+
+  /**
+   * Invoice createMany
+   */
+  export type InvoiceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Invoices.
+     */
+    data: InvoiceCreateManyInput | InvoiceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Invoice createManyAndReturn
+   */
+  export type InvoiceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * The data used to create many Invoices.
+     */
+    data: InvoiceCreateManyInput | InvoiceCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Invoice update
+   */
+  export type InvoiceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Invoice.
+     */
+    data: XOR<InvoiceUpdateInput, InvoiceUncheckedUpdateInput>
+    /**
+     * Choose, which Invoice to update.
+     */
+    where: InvoiceWhereUniqueInput
+  }
+
+  /**
+   * Invoice updateMany
+   */
+  export type InvoiceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Invoices.
+     */
+    data: XOR<InvoiceUpdateManyMutationInput, InvoiceUncheckedUpdateManyInput>
+    /**
+     * Filter which Invoices to update
+     */
+    where?: InvoiceWhereInput
+    /**
+     * Limit how many Invoices to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Invoice updateManyAndReturn
+   */
+  export type InvoiceUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * The data used to update Invoices.
+     */
+    data: XOR<InvoiceUpdateManyMutationInput, InvoiceUncheckedUpdateManyInput>
+    /**
+     * Filter which Invoices to update
+     */
+    where?: InvoiceWhereInput
+    /**
+     * Limit how many Invoices to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Invoice upsert
+   */
+  export type InvoiceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Invoice to update in case it exists.
+     */
+    where: InvoiceWhereUniqueInput
+    /**
+     * In case the Invoice found by the `where` argument doesn't exist, create a new Invoice with this data.
+     */
+    create: XOR<InvoiceCreateInput, InvoiceUncheckedCreateInput>
+    /**
+     * In case the Invoice was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<InvoiceUpdateInput, InvoiceUncheckedUpdateInput>
+  }
+
+  /**
+   * Invoice delete
+   */
+  export type InvoiceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * Filter which Invoice to delete.
+     */
+    where: InvoiceWhereUniqueInput
+  }
+
+  /**
+   * Invoice deleteMany
+   */
+  export type InvoiceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Invoices to delete
+     */
+    where?: InvoiceWhereInput
+    /**
+     * Limit how many Invoices to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Invoice without action
+   */
+  export type InvoiceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
   }
 
 
@@ -12841,6 +14101,17 @@ export namespace Prisma {
   };
 
   export type MileStoneScalarFieldEnum = (typeof MileStoneScalarFieldEnum)[keyof typeof MileStoneScalarFieldEnum]
+
+
+  export const InvoiceScalarFieldEnum: {
+    id: 'id',
+    projectId: 'projectId',
+    MileStoneId: 'MileStoneId',
+    Invoice_Number: 'Invoice_Number',
+    createdAt: 'createdAt'
+  };
+
+  export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -13630,6 +14901,7 @@ export namespace Prisma {
     proposal?: XOR<ProposalScalarRelationFilter, ProposalWhereInput>
     client?: XOR<UserScalarRelationFilter, UserWhereInput>
     MileStone?: MileStoneListRelationFilter
+    Invoice?: InvoiceListRelationFilter
   }
 
   export type ProjectOrderByWithRelationInput = {
@@ -13649,6 +14921,7 @@ export namespace Prisma {
     proposal?: ProposalOrderByWithRelationInput
     client?: UserOrderByWithRelationInput
     MileStone?: MileStoneOrderByRelationAggregateInput
+    Invoice?: InvoiceOrderByRelationAggregateInput
   }
 
   export type ProjectWhereUniqueInput = Prisma.AtLeast<{
@@ -13671,6 +14944,7 @@ export namespace Prisma {
     proposal?: XOR<ProposalScalarRelationFilter, ProposalWhereInput>
     client?: XOR<UserScalarRelationFilter, UserWhereInput>
     MileStone?: MileStoneListRelationFilter
+    Invoice?: InvoiceListRelationFilter
   }, "id" | "proposal_id">
 
   export type ProjectOrderByWithAggregationInput = {
@@ -13721,6 +14995,7 @@ export namespace Prisma {
     status?: EnumMileStoneStatusFilter<"MileStone"> | $Enums.MileStoneStatus
     createdAt?: DateTimeFilter<"MileStone"> | Date | string
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+    Invoice?: InvoiceListRelationFilter
   }
 
   export type MileStoneOrderByWithRelationInput = {
@@ -13732,6 +15007,7 @@ export namespace Prisma {
     status?: SortOrder
     createdAt?: SortOrder
     project?: ProjectOrderByWithRelationInput
+    Invoice?: InvoiceOrderByRelationAggregateInput
   }
 
   export type MileStoneWhereUniqueInput = Prisma.AtLeast<{
@@ -13746,6 +15022,7 @@ export namespace Prisma {
     status?: EnumMileStoneStatusFilter<"MileStone"> | $Enums.MileStoneStatus
     createdAt?: DateTimeFilter<"MileStone"> | Date | string
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+    Invoice?: InvoiceListRelationFilter
   }, "id">
 
   export type MileStoneOrderByWithAggregationInput = {
@@ -13774,6 +15051,64 @@ export namespace Prisma {
     amount?: IntWithAggregatesFilter<"MileStone"> | number
     status?: EnumMileStoneStatusWithAggregatesFilter<"MileStone"> | $Enums.MileStoneStatus
     createdAt?: DateTimeWithAggregatesFilter<"MileStone"> | Date | string
+  }
+
+  export type InvoiceWhereInput = {
+    AND?: InvoiceWhereInput | InvoiceWhereInput[]
+    OR?: InvoiceWhereInput[]
+    NOT?: InvoiceWhereInput | InvoiceWhereInput[]
+    id?: StringFilter<"Invoice"> | string
+    projectId?: StringFilter<"Invoice"> | string
+    MileStoneId?: StringFilter<"Invoice"> | string
+    Invoice_Number?: StringFilter<"Invoice"> | string
+    createdAt?: DateTimeFilter<"Invoice"> | Date | string
+    mileStone?: XOR<MileStoneScalarRelationFilter, MileStoneWhereInput>
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+  }
+
+  export type InvoiceOrderByWithRelationInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    MileStoneId?: SortOrder
+    Invoice_Number?: SortOrder
+    createdAt?: SortOrder
+    mileStone?: MileStoneOrderByWithRelationInput
+    project?: ProjectOrderByWithRelationInput
+  }
+
+  export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    Invoice_Number?: string
+    AND?: InvoiceWhereInput | InvoiceWhereInput[]
+    OR?: InvoiceWhereInput[]
+    NOT?: InvoiceWhereInput | InvoiceWhereInput[]
+    projectId?: StringFilter<"Invoice"> | string
+    MileStoneId?: StringFilter<"Invoice"> | string
+    createdAt?: DateTimeFilter<"Invoice"> | Date | string
+    mileStone?: XOR<MileStoneScalarRelationFilter, MileStoneWhereInput>
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+  }, "id" | "Invoice_Number">
+
+  export type InvoiceOrderByWithAggregationInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    MileStoneId?: SortOrder
+    Invoice_Number?: SortOrder
+    createdAt?: SortOrder
+    _count?: InvoiceCountOrderByAggregateInput
+    _max?: InvoiceMaxOrderByAggregateInput
+    _min?: InvoiceMinOrderByAggregateInput
+  }
+
+  export type InvoiceScalarWhereWithAggregatesInput = {
+    AND?: InvoiceScalarWhereWithAggregatesInput | InvoiceScalarWhereWithAggregatesInput[]
+    OR?: InvoiceScalarWhereWithAggregatesInput[]
+    NOT?: InvoiceScalarWhereWithAggregatesInput | InvoiceScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Invoice"> | string
+    projectId?: StringWithAggregatesFilter<"Invoice"> | string
+    MileStoneId?: StringWithAggregatesFilter<"Invoice"> | string
+    Invoice_Number?: StringWithAggregatesFilter<"Invoice"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Invoice"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -14394,6 +15729,7 @@ export namespace Prisma {
     proposal: ProposalCreateNestedOneWithoutProjectInput
     client: UserCreateNestedOneWithoutProjectInput
     MileStone?: MileStoneCreateNestedManyWithoutProjectInput
+    Invoice?: InvoiceCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateInput = {
@@ -14409,6 +15745,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     MileStone?: MileStoneUncheckedCreateNestedManyWithoutProjectInput
+    Invoice?: InvoiceUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUpdateInput = {
@@ -14424,6 +15761,7 @@ export namespace Prisma {
     proposal?: ProposalUpdateOneRequiredWithoutProjectNestedInput
     client?: UserUpdateOneRequiredWithoutProjectNestedInput
     MileStone?: MileStoneUpdateManyWithoutProjectNestedInput
+    Invoice?: InvoiceUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateInput = {
@@ -14439,6 +15777,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     MileStone?: MileStoneUncheckedUpdateManyWithoutProjectNestedInput
+    Invoice?: InvoiceUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectCreateManyInput = {
@@ -14487,6 +15826,7 @@ export namespace Prisma {
     status?: $Enums.MileStoneStatus
     createdAt?: Date | string
     project: ProjectCreateNestedOneWithoutMileStoneInput
+    Invoice?: InvoiceCreateNestedManyWithoutMileStoneInput
   }
 
   export type MileStoneUncheckedCreateInput = {
@@ -14497,6 +15837,7 @@ export namespace Prisma {
     amount: number
     status?: $Enums.MileStoneStatus
     createdAt?: Date | string
+    Invoice?: InvoiceUncheckedCreateNestedManyWithoutMileStoneInput
   }
 
   export type MileStoneUpdateInput = {
@@ -14507,6 +15848,7 @@ export namespace Prisma {
     status?: EnumMileStoneStatusFieldUpdateOperationsInput | $Enums.MileStoneStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: ProjectUpdateOneRequiredWithoutMileStoneNestedInput
+    Invoice?: InvoiceUpdateManyWithoutMileStoneNestedInput
   }
 
   export type MileStoneUncheckedUpdateInput = {
@@ -14517,6 +15859,7 @@ export namespace Prisma {
     amount?: IntFieldUpdateOperationsInput | number
     status?: EnumMileStoneStatusFieldUpdateOperationsInput | $Enums.MileStoneStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    Invoice?: InvoiceUncheckedUpdateManyWithoutMileStoneNestedInput
   }
 
   export type MileStoneCreateManyInput = {
@@ -14545,6 +15888,60 @@ export namespace Prisma {
     projectId?: StringFieldUpdateOperationsInput | string
     amount?: IntFieldUpdateOperationsInput | number
     status?: EnumMileStoneStatusFieldUpdateOperationsInput | $Enums.MileStoneStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceCreateInput = {
+    id?: string
+    Invoice_Number: string
+    createdAt?: Date | string
+    mileStone: MileStoneCreateNestedOneWithoutInvoiceInput
+    project: ProjectCreateNestedOneWithoutInvoiceInput
+  }
+
+  export type InvoiceUncheckedCreateInput = {
+    id?: string
+    projectId: string
+    MileStoneId: string
+    Invoice_Number: string
+    createdAt?: Date | string
+  }
+
+  export type InvoiceUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    Invoice_Number?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mileStone?: MileStoneUpdateOneRequiredWithoutInvoiceNestedInput
+    project?: ProjectUpdateOneRequiredWithoutInvoiceNestedInput
+  }
+
+  export type InvoiceUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    MileStoneId?: StringFieldUpdateOperationsInput | string
+    Invoice_Number?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceCreateManyInput = {
+    id?: string
+    projectId: string
+    MileStoneId: string
+    Invoice_Number: string
+    createdAt?: Date | string
+  }
+
+  export type InvoiceUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    Invoice_Number?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    MileStoneId?: StringFieldUpdateOperationsInput | string
+    Invoice_Number?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -15184,7 +16581,17 @@ export namespace Prisma {
     none?: MileStoneWhereInput
   }
 
+  export type InvoiceListRelationFilter = {
+    every?: InvoiceWhereInput
+    some?: InvoiceWhereInput
+    none?: InvoiceWhereInput
+  }
+
   export type MileStoneOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type InvoiceOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -15320,6 +16727,35 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumMileStoneStatusFilter<$PrismaModel>
     _max?: NestedEnumMileStoneStatusFilter<$PrismaModel>
+  }
+
+  export type MileStoneScalarRelationFilter = {
+    is?: MileStoneWhereInput
+    isNot?: MileStoneWhereInput
+  }
+
+  export type InvoiceCountOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    MileStoneId?: SortOrder
+    Invoice_Number?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type InvoiceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    MileStoneId?: SortOrder
+    Invoice_Number?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type InvoiceMinOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    MileStoneId?: SortOrder
+    Invoice_Number?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type RoleCreateNestedOneWithoutUsersInput = {
@@ -16251,11 +17687,25 @@ export namespace Prisma {
     connect?: MileStoneWhereUniqueInput | MileStoneWhereUniqueInput[]
   }
 
+  export type InvoiceCreateNestedManyWithoutProjectInput = {
+    create?: XOR<InvoiceCreateWithoutProjectInput, InvoiceUncheckedCreateWithoutProjectInput> | InvoiceCreateWithoutProjectInput[] | InvoiceUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutProjectInput | InvoiceCreateOrConnectWithoutProjectInput[]
+    createMany?: InvoiceCreateManyProjectInputEnvelope
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+  }
+
   export type MileStoneUncheckedCreateNestedManyWithoutProjectInput = {
     create?: XOR<MileStoneCreateWithoutProjectInput, MileStoneUncheckedCreateWithoutProjectInput> | MileStoneCreateWithoutProjectInput[] | MileStoneUncheckedCreateWithoutProjectInput[]
     connectOrCreate?: MileStoneCreateOrConnectWithoutProjectInput | MileStoneCreateOrConnectWithoutProjectInput[]
     createMany?: MileStoneCreateManyProjectInputEnvelope
     connect?: MileStoneWhereUniqueInput | MileStoneWhereUniqueInput[]
+  }
+
+  export type InvoiceUncheckedCreateNestedManyWithoutProjectInput = {
+    create?: XOR<InvoiceCreateWithoutProjectInput, InvoiceUncheckedCreateWithoutProjectInput> | InvoiceCreateWithoutProjectInput[] | InvoiceUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutProjectInput | InvoiceCreateOrConnectWithoutProjectInput[]
+    createMany?: InvoiceCreateManyProjectInputEnvelope
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
   }
 
   export type EnumProjectStatusFieldUpdateOperationsInput = {
@@ -16312,6 +17762,20 @@ export namespace Prisma {
     deleteMany?: MileStoneScalarWhereInput | MileStoneScalarWhereInput[]
   }
 
+  export type InvoiceUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<InvoiceCreateWithoutProjectInput, InvoiceUncheckedCreateWithoutProjectInput> | InvoiceCreateWithoutProjectInput[] | InvoiceUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutProjectInput | InvoiceCreateOrConnectWithoutProjectInput[]
+    upsert?: InvoiceUpsertWithWhereUniqueWithoutProjectInput | InvoiceUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: InvoiceCreateManyProjectInputEnvelope
+    set?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    disconnect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    delete?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    update?: InvoiceUpdateWithWhereUniqueWithoutProjectInput | InvoiceUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: InvoiceUpdateManyWithWhereWithoutProjectInput | InvoiceUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
+  }
+
   export type MileStoneUncheckedUpdateManyWithoutProjectNestedInput = {
     create?: XOR<MileStoneCreateWithoutProjectInput, MileStoneUncheckedCreateWithoutProjectInput> | MileStoneCreateWithoutProjectInput[] | MileStoneUncheckedCreateWithoutProjectInput[]
     connectOrCreate?: MileStoneCreateOrConnectWithoutProjectInput | MileStoneCreateOrConnectWithoutProjectInput[]
@@ -16326,10 +17790,38 @@ export namespace Prisma {
     deleteMany?: MileStoneScalarWhereInput | MileStoneScalarWhereInput[]
   }
 
+  export type InvoiceUncheckedUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<InvoiceCreateWithoutProjectInput, InvoiceUncheckedCreateWithoutProjectInput> | InvoiceCreateWithoutProjectInput[] | InvoiceUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutProjectInput | InvoiceCreateOrConnectWithoutProjectInput[]
+    upsert?: InvoiceUpsertWithWhereUniqueWithoutProjectInput | InvoiceUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: InvoiceCreateManyProjectInputEnvelope
+    set?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    disconnect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    delete?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    update?: InvoiceUpdateWithWhereUniqueWithoutProjectInput | InvoiceUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: InvoiceUpdateManyWithWhereWithoutProjectInput | InvoiceUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
+  }
+
   export type ProjectCreateNestedOneWithoutMileStoneInput = {
     create?: XOR<ProjectCreateWithoutMileStoneInput, ProjectUncheckedCreateWithoutMileStoneInput>
     connectOrCreate?: ProjectCreateOrConnectWithoutMileStoneInput
     connect?: ProjectWhereUniqueInput
+  }
+
+  export type InvoiceCreateNestedManyWithoutMileStoneInput = {
+    create?: XOR<InvoiceCreateWithoutMileStoneInput, InvoiceUncheckedCreateWithoutMileStoneInput> | InvoiceCreateWithoutMileStoneInput[] | InvoiceUncheckedCreateWithoutMileStoneInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutMileStoneInput | InvoiceCreateOrConnectWithoutMileStoneInput[]
+    createMany?: InvoiceCreateManyMileStoneInputEnvelope
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+  }
+
+  export type InvoiceUncheckedCreateNestedManyWithoutMileStoneInput = {
+    create?: XOR<InvoiceCreateWithoutMileStoneInput, InvoiceUncheckedCreateWithoutMileStoneInput> | InvoiceCreateWithoutMileStoneInput[] | InvoiceUncheckedCreateWithoutMileStoneInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutMileStoneInput | InvoiceCreateOrConnectWithoutMileStoneInput[]
+    createMany?: InvoiceCreateManyMileStoneInputEnvelope
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
   }
 
   export type EnumMileStoneStatusFieldUpdateOperationsInput = {
@@ -16342,6 +17834,62 @@ export namespace Prisma {
     upsert?: ProjectUpsertWithoutMileStoneInput
     connect?: ProjectWhereUniqueInput
     update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutMileStoneInput, ProjectUpdateWithoutMileStoneInput>, ProjectUncheckedUpdateWithoutMileStoneInput>
+  }
+
+  export type InvoiceUpdateManyWithoutMileStoneNestedInput = {
+    create?: XOR<InvoiceCreateWithoutMileStoneInput, InvoiceUncheckedCreateWithoutMileStoneInput> | InvoiceCreateWithoutMileStoneInput[] | InvoiceUncheckedCreateWithoutMileStoneInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutMileStoneInput | InvoiceCreateOrConnectWithoutMileStoneInput[]
+    upsert?: InvoiceUpsertWithWhereUniqueWithoutMileStoneInput | InvoiceUpsertWithWhereUniqueWithoutMileStoneInput[]
+    createMany?: InvoiceCreateManyMileStoneInputEnvelope
+    set?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    disconnect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    delete?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    update?: InvoiceUpdateWithWhereUniqueWithoutMileStoneInput | InvoiceUpdateWithWhereUniqueWithoutMileStoneInput[]
+    updateMany?: InvoiceUpdateManyWithWhereWithoutMileStoneInput | InvoiceUpdateManyWithWhereWithoutMileStoneInput[]
+    deleteMany?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
+  }
+
+  export type InvoiceUncheckedUpdateManyWithoutMileStoneNestedInput = {
+    create?: XOR<InvoiceCreateWithoutMileStoneInput, InvoiceUncheckedCreateWithoutMileStoneInput> | InvoiceCreateWithoutMileStoneInput[] | InvoiceUncheckedCreateWithoutMileStoneInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutMileStoneInput | InvoiceCreateOrConnectWithoutMileStoneInput[]
+    upsert?: InvoiceUpsertWithWhereUniqueWithoutMileStoneInput | InvoiceUpsertWithWhereUniqueWithoutMileStoneInput[]
+    createMany?: InvoiceCreateManyMileStoneInputEnvelope
+    set?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    disconnect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    delete?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    update?: InvoiceUpdateWithWhereUniqueWithoutMileStoneInput | InvoiceUpdateWithWhereUniqueWithoutMileStoneInput[]
+    updateMany?: InvoiceUpdateManyWithWhereWithoutMileStoneInput | InvoiceUpdateManyWithWhereWithoutMileStoneInput[]
+    deleteMany?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
+  }
+
+  export type MileStoneCreateNestedOneWithoutInvoiceInput = {
+    create?: XOR<MileStoneCreateWithoutInvoiceInput, MileStoneUncheckedCreateWithoutInvoiceInput>
+    connectOrCreate?: MileStoneCreateOrConnectWithoutInvoiceInput
+    connect?: MileStoneWhereUniqueInput
+  }
+
+  export type ProjectCreateNestedOneWithoutInvoiceInput = {
+    create?: XOR<ProjectCreateWithoutInvoiceInput, ProjectUncheckedCreateWithoutInvoiceInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutInvoiceInput
+    connect?: ProjectWhereUniqueInput
+  }
+
+  export type MileStoneUpdateOneRequiredWithoutInvoiceNestedInput = {
+    create?: XOR<MileStoneCreateWithoutInvoiceInput, MileStoneUncheckedCreateWithoutInvoiceInput>
+    connectOrCreate?: MileStoneCreateOrConnectWithoutInvoiceInput
+    upsert?: MileStoneUpsertWithoutInvoiceInput
+    connect?: MileStoneWhereUniqueInput
+    update?: XOR<XOR<MileStoneUpdateToOneWithWhereWithoutInvoiceInput, MileStoneUpdateWithoutInvoiceInput>, MileStoneUncheckedUpdateWithoutInvoiceInput>
+  }
+
+  export type ProjectUpdateOneRequiredWithoutInvoiceNestedInput = {
+    create?: XOR<ProjectCreateWithoutInvoiceInput, ProjectUncheckedCreateWithoutInvoiceInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutInvoiceInput
+    upsert?: ProjectUpsertWithoutInvoiceInput
+    connect?: ProjectWhereUniqueInput
+    update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutInvoiceInput, ProjectUpdateWithoutInvoiceInput>, ProjectUncheckedUpdateWithoutInvoiceInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -16826,6 +18374,7 @@ export namespace Prisma {
     service: ServicesCreateNestedOneWithoutProjectInput
     proposal: ProposalCreateNestedOneWithoutProjectInput
     MileStone?: MileStoneCreateNestedManyWithoutProjectInput
+    Invoice?: InvoiceCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutClientInput = {
@@ -16840,6 +18389,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     MileStone?: MileStoneUncheckedCreateNestedManyWithoutProjectInput
+    Invoice?: InvoiceUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutClientInput = {
@@ -17287,6 +18837,7 @@ export namespace Prisma {
     proposal: ProposalCreateNestedOneWithoutProjectInput
     client: UserCreateNestedOneWithoutProjectInput
     MileStone?: MileStoneCreateNestedManyWithoutProjectInput
+    Invoice?: InvoiceCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutServiceInput = {
@@ -17301,6 +18852,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     MileStone?: MileStoneUncheckedCreateNestedManyWithoutProjectInput
+    Invoice?: InvoiceUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutServiceInput = {
@@ -17572,6 +19124,7 @@ export namespace Prisma {
     proposal: ProposalCreateNestedOneWithoutProjectInput
     client: UserCreateNestedOneWithoutProjectInput
     MileStone?: MileStoneCreateNestedManyWithoutProjectInput
+    Invoice?: InvoiceCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutClient_requestInput = {
@@ -17586,6 +19139,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     MileStone?: MileStoneUncheckedCreateNestedManyWithoutProjectInput
+    Invoice?: InvoiceUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutClient_requestInput = {
@@ -17911,6 +19465,7 @@ export namespace Prisma {
     service: ServicesCreateNestedOneWithoutProjectInput
     client: UserCreateNestedOneWithoutProjectInput
     MileStone?: MileStoneCreateNestedManyWithoutProjectInput
+    Invoice?: InvoiceCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutProposalInput = {
@@ -17925,6 +19480,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     MileStone?: MileStoneUncheckedCreateNestedManyWithoutProjectInput
+    Invoice?: InvoiceUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutProposalInput = {
@@ -18704,6 +20260,7 @@ export namespace Prisma {
     amount: number
     status?: $Enums.MileStoneStatus
     createdAt?: Date | string
+    Invoice?: InvoiceCreateNestedManyWithoutMileStoneInput
   }
 
   export type MileStoneUncheckedCreateWithoutProjectInput = {
@@ -18713,6 +20270,7 @@ export namespace Prisma {
     amount: number
     status?: $Enums.MileStoneStatus
     createdAt?: Date | string
+    Invoice?: InvoiceUncheckedCreateNestedManyWithoutMileStoneInput
   }
 
   export type MileStoneCreateOrConnectWithoutProjectInput = {
@@ -18722,6 +20280,30 @@ export namespace Prisma {
 
   export type MileStoneCreateManyProjectInputEnvelope = {
     data: MileStoneCreateManyProjectInput | MileStoneCreateManyProjectInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InvoiceCreateWithoutProjectInput = {
+    id?: string
+    Invoice_Number: string
+    createdAt?: Date | string
+    mileStone: MileStoneCreateNestedOneWithoutInvoiceInput
+  }
+
+  export type InvoiceUncheckedCreateWithoutProjectInput = {
+    id?: string
+    MileStoneId: string
+    Invoice_Number: string
+    createdAt?: Date | string
+  }
+
+  export type InvoiceCreateOrConnectWithoutProjectInput = {
+    where: InvoiceWhereUniqueInput
+    create: XOR<InvoiceCreateWithoutProjectInput, InvoiceUncheckedCreateWithoutProjectInput>
+  }
+
+  export type InvoiceCreateManyProjectInputEnvelope = {
+    data: InvoiceCreateManyProjectInput | InvoiceCreateManyProjectInput[]
     skipDuplicates?: boolean
   }
 
@@ -18924,6 +20506,33 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"MileStone"> | Date | string
   }
 
+  export type InvoiceUpsertWithWhereUniqueWithoutProjectInput = {
+    where: InvoiceWhereUniqueInput
+    update: XOR<InvoiceUpdateWithoutProjectInput, InvoiceUncheckedUpdateWithoutProjectInput>
+    create: XOR<InvoiceCreateWithoutProjectInput, InvoiceUncheckedCreateWithoutProjectInput>
+  }
+
+  export type InvoiceUpdateWithWhereUniqueWithoutProjectInput = {
+    where: InvoiceWhereUniqueInput
+    data: XOR<InvoiceUpdateWithoutProjectInput, InvoiceUncheckedUpdateWithoutProjectInput>
+  }
+
+  export type InvoiceUpdateManyWithWhereWithoutProjectInput = {
+    where: InvoiceScalarWhereInput
+    data: XOR<InvoiceUpdateManyMutationInput, InvoiceUncheckedUpdateManyWithoutProjectInput>
+  }
+
+  export type InvoiceScalarWhereInput = {
+    AND?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
+    OR?: InvoiceScalarWhereInput[]
+    NOT?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
+    id?: StringFilter<"Invoice"> | string
+    projectId?: StringFilter<"Invoice"> | string
+    MileStoneId?: StringFilter<"Invoice"> | string
+    Invoice_Number?: StringFilter<"Invoice"> | string
+    createdAt?: DateTimeFilter<"Invoice"> | Date | string
+  }
+
   export type ProjectCreateWithoutMileStoneInput = {
     id?: string
     title?: string | null
@@ -18936,6 +20545,7 @@ export namespace Prisma {
     service: ServicesCreateNestedOneWithoutProjectInput
     proposal: ProposalCreateNestedOneWithoutProjectInput
     client: UserCreateNestedOneWithoutProjectInput
+    Invoice?: InvoiceCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutMileStoneInput = {
@@ -18950,11 +20560,36 @@ export namespace Prisma {
     progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    Invoice?: InvoiceUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutMileStoneInput = {
     where: ProjectWhereUniqueInput
     create: XOR<ProjectCreateWithoutMileStoneInput, ProjectUncheckedCreateWithoutMileStoneInput>
+  }
+
+  export type InvoiceCreateWithoutMileStoneInput = {
+    id?: string
+    Invoice_Number: string
+    createdAt?: Date | string
+    project: ProjectCreateNestedOneWithoutInvoiceInput
+  }
+
+  export type InvoiceUncheckedCreateWithoutMileStoneInput = {
+    id?: string
+    projectId: string
+    Invoice_Number: string
+    createdAt?: Date | string
+  }
+
+  export type InvoiceCreateOrConnectWithoutMileStoneInput = {
+    where: InvoiceWhereUniqueInput
+    create: XOR<InvoiceCreateWithoutMileStoneInput, InvoiceUncheckedCreateWithoutMileStoneInput>
+  }
+
+  export type InvoiceCreateManyMileStoneInputEnvelope = {
+    data: InvoiceCreateManyMileStoneInput | InvoiceCreateManyMileStoneInput[]
+    skipDuplicates?: boolean
   }
 
   export type ProjectUpsertWithoutMileStoneInput = {
@@ -18980,6 +20615,7 @@ export namespace Prisma {
     service?: ServicesUpdateOneRequiredWithoutProjectNestedInput
     proposal?: ProposalUpdateOneRequiredWithoutProjectNestedInput
     client?: UserUpdateOneRequiredWithoutProjectNestedInput
+    Invoice?: InvoiceUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutMileStoneInput = {
@@ -18994,6 +20630,155 @@ export namespace Prisma {
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    Invoice?: InvoiceUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type InvoiceUpsertWithWhereUniqueWithoutMileStoneInput = {
+    where: InvoiceWhereUniqueInput
+    update: XOR<InvoiceUpdateWithoutMileStoneInput, InvoiceUncheckedUpdateWithoutMileStoneInput>
+    create: XOR<InvoiceCreateWithoutMileStoneInput, InvoiceUncheckedCreateWithoutMileStoneInput>
+  }
+
+  export type InvoiceUpdateWithWhereUniqueWithoutMileStoneInput = {
+    where: InvoiceWhereUniqueInput
+    data: XOR<InvoiceUpdateWithoutMileStoneInput, InvoiceUncheckedUpdateWithoutMileStoneInput>
+  }
+
+  export type InvoiceUpdateManyWithWhereWithoutMileStoneInput = {
+    where: InvoiceScalarWhereInput
+    data: XOR<InvoiceUpdateManyMutationInput, InvoiceUncheckedUpdateManyWithoutMileStoneInput>
+  }
+
+  export type MileStoneCreateWithoutInvoiceInput = {
+    id?: string
+    title: string
+    description: string
+    amount: number
+    status?: $Enums.MileStoneStatus
+    createdAt?: Date | string
+    project: ProjectCreateNestedOneWithoutMileStoneInput
+  }
+
+  export type MileStoneUncheckedCreateWithoutInvoiceInput = {
+    id?: string
+    title: string
+    description: string
+    projectId: string
+    amount: number
+    status?: $Enums.MileStoneStatus
+    createdAt?: Date | string
+  }
+
+  export type MileStoneCreateOrConnectWithoutInvoiceInput = {
+    where: MileStoneWhereUniqueInput
+    create: XOR<MileStoneCreateWithoutInvoiceInput, MileStoneUncheckedCreateWithoutInvoiceInput>
+  }
+
+  export type ProjectCreateWithoutInvoiceInput = {
+    id?: string
+    title?: string | null
+    projectStatus?: $Enums.ProjectStatus
+    endDate?: Date | string | null
+    progress?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client_request: ClientRequestCreateNestedOneWithoutProjectsInput
+    service: ServicesCreateNestedOneWithoutProjectInput
+    proposal: ProposalCreateNestedOneWithoutProjectInput
+    client: UserCreateNestedOneWithoutProjectInput
+    MileStone?: MileStoneCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUncheckedCreateWithoutInvoiceInput = {
+    id?: string
+    client_request_id: string
+    service_id: string
+    proposal_id: string
+    client_id: string
+    title?: string | null
+    projectStatus?: $Enums.ProjectStatus
+    endDate?: Date | string | null
+    progress?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    MileStone?: MileStoneUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectCreateOrConnectWithoutInvoiceInput = {
+    where: ProjectWhereUniqueInput
+    create: XOR<ProjectCreateWithoutInvoiceInput, ProjectUncheckedCreateWithoutInvoiceInput>
+  }
+
+  export type MileStoneUpsertWithoutInvoiceInput = {
+    update: XOR<MileStoneUpdateWithoutInvoiceInput, MileStoneUncheckedUpdateWithoutInvoiceInput>
+    create: XOR<MileStoneCreateWithoutInvoiceInput, MileStoneUncheckedCreateWithoutInvoiceInput>
+    where?: MileStoneWhereInput
+  }
+
+  export type MileStoneUpdateToOneWithWhereWithoutInvoiceInput = {
+    where?: MileStoneWhereInput
+    data: XOR<MileStoneUpdateWithoutInvoiceInput, MileStoneUncheckedUpdateWithoutInvoiceInput>
+  }
+
+  export type MileStoneUpdateWithoutInvoiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    status?: EnumMileStoneStatusFieldUpdateOperationsInput | $Enums.MileStoneStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutMileStoneNestedInput
+  }
+
+  export type MileStoneUncheckedUpdateWithoutInvoiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    status?: EnumMileStoneStatusFieldUpdateOperationsInput | $Enums.MileStoneStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectUpsertWithoutInvoiceInput = {
+    update: XOR<ProjectUpdateWithoutInvoiceInput, ProjectUncheckedUpdateWithoutInvoiceInput>
+    create: XOR<ProjectCreateWithoutInvoiceInput, ProjectUncheckedCreateWithoutInvoiceInput>
+    where?: ProjectWhereInput
+  }
+
+  export type ProjectUpdateToOneWithWhereWithoutInvoiceInput = {
+    where?: ProjectWhereInput
+    data: XOR<ProjectUpdateWithoutInvoiceInput, ProjectUncheckedUpdateWithoutInvoiceInput>
+  }
+
+  export type ProjectUpdateWithoutInvoiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    projectStatus?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    progress?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client_request?: ClientRequestUpdateOneRequiredWithoutProjectsNestedInput
+    service?: ServicesUpdateOneRequiredWithoutProjectNestedInput
+    proposal?: ProposalUpdateOneRequiredWithoutProjectNestedInput
+    client?: UserUpdateOneRequiredWithoutProjectNestedInput
+    MileStone?: MileStoneUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateWithoutInvoiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    client_request_id?: StringFieldUpdateOperationsInput | string
+    service_id?: StringFieldUpdateOperationsInput | string
+    proposal_id?: StringFieldUpdateOperationsInput | string
+    client_id?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    projectStatus?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    progress?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    MileStone?: MileStoneUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ServicesCreateManyClientInput = {
@@ -19193,6 +20978,7 @@ export namespace Prisma {
     service?: ServicesUpdateOneRequiredWithoutProjectNestedInput
     proposal?: ProposalUpdateOneRequiredWithoutProjectNestedInput
     MileStone?: MileStoneUpdateManyWithoutProjectNestedInput
+    Invoice?: InvoiceUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutClientInput = {
@@ -19207,6 +20993,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     MileStone?: MileStoneUncheckedUpdateManyWithoutProjectNestedInput
+    Invoice?: InvoiceUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateManyWithoutClientInput = {
@@ -19457,6 +21244,7 @@ export namespace Prisma {
     proposal?: ProposalUpdateOneRequiredWithoutProjectNestedInput
     client?: UserUpdateOneRequiredWithoutProjectNestedInput
     MileStone?: MileStoneUpdateManyWithoutProjectNestedInput
+    Invoice?: InvoiceUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutServiceInput = {
@@ -19471,6 +21259,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     MileStone?: MileStoneUncheckedUpdateManyWithoutProjectNestedInput
+    Invoice?: InvoiceUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateManyWithoutServiceInput = {
@@ -19581,6 +21370,7 @@ export namespace Prisma {
     proposal?: ProposalUpdateOneRequiredWithoutProjectNestedInput
     client?: UserUpdateOneRequiredWithoutProjectNestedInput
     MileStone?: MileStoneUpdateManyWithoutProjectNestedInput
+    Invoice?: InvoiceUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutClient_requestInput = {
@@ -19595,6 +21385,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     MileStone?: MileStoneUncheckedUpdateManyWithoutProjectNestedInput
+    Invoice?: InvoiceUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateManyWithoutClient_requestInput = {
@@ -19700,6 +21491,7 @@ export namespace Prisma {
     service?: ServicesUpdateOneRequiredWithoutProjectNestedInput
     client?: UserUpdateOneRequiredWithoutProjectNestedInput
     MileStone?: MileStoneUpdateManyWithoutProjectNestedInput
+    Invoice?: InvoiceUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutProposalInput = {
@@ -19714,6 +21506,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     MileStone?: MileStoneUncheckedUpdateManyWithoutProjectNestedInput
+    Invoice?: InvoiceUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateManyWithoutProposalInput = {
@@ -19765,6 +21558,13 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type InvoiceCreateManyProjectInput = {
+    id?: string
+    MileStoneId: string
+    Invoice_Number: string
+    createdAt?: Date | string
+  }
+
   export type MileStoneUpdateWithoutProjectInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
@@ -19772,6 +21572,7 @@ export namespace Prisma {
     amount?: IntFieldUpdateOperationsInput | number
     status?: EnumMileStoneStatusFieldUpdateOperationsInput | $Enums.MileStoneStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    Invoice?: InvoiceUpdateManyWithoutMileStoneNestedInput
   }
 
   export type MileStoneUncheckedUpdateWithoutProjectInput = {
@@ -19781,6 +21582,7 @@ export namespace Prisma {
     amount?: IntFieldUpdateOperationsInput | number
     status?: EnumMileStoneStatusFieldUpdateOperationsInput | $Enums.MileStoneStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    Invoice?: InvoiceUncheckedUpdateManyWithoutMileStoneNestedInput
   }
 
   export type MileStoneUncheckedUpdateManyWithoutProjectInput = {
@@ -19789,6 +21591,55 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     amount?: IntFieldUpdateOperationsInput | number
     status?: EnumMileStoneStatusFieldUpdateOperationsInput | $Enums.MileStoneStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    Invoice_Number?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mileStone?: MileStoneUpdateOneRequiredWithoutInvoiceNestedInput
+  }
+
+  export type InvoiceUncheckedUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    MileStoneId?: StringFieldUpdateOperationsInput | string
+    Invoice_Number?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceUncheckedUpdateManyWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    MileStoneId?: StringFieldUpdateOperationsInput | string
+    Invoice_Number?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceCreateManyMileStoneInput = {
+    id?: string
+    projectId: string
+    Invoice_Number: string
+    createdAt?: Date | string
+  }
+
+  export type InvoiceUpdateWithoutMileStoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    Invoice_Number?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutInvoiceNestedInput
+  }
+
+  export type InvoiceUncheckedUpdateWithoutMileStoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    Invoice_Number?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceUncheckedUpdateManyWithoutMileStoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    Invoice_Number?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

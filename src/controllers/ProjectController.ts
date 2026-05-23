@@ -147,7 +147,31 @@ error:error.message
 }
 },
 
-async AttainMileStoneController(req:Request, res:Response){
+async GetMileStoneById(req:Request, res:Response){
+
+  try {
+
+    const id = req.params.id as string
+
+    const returnedData = await projectService.GetMileStoneById(id)
+
+    return res.status(200).json({
+      message: "milestone fetched succesfully",
+      data: returnedData
+    })
+
+  } catch (error:any){
+    console.log(error)
+
+    return res.status(500).json({
+      message:"failed to fetch milestone by id",
+      error:error.message
+    })
+  }
+
+},
+
+ async AttainMileStoneController(req:Request, res:Response){
 
   try {
   const incomingData = req.body
@@ -194,13 +218,82 @@ async UpdateMileStoneStatus(req: Request, res: Response){
 
   } catch (error: any){
 
-    console.log(error);
+    console.log(`Error is`, error);
 
     return res.status(500).json({
       message: "failed to update milestone status",
       error: error.message
     });
 
+  }
+}, 
+
+async CreateInvoiceController(req:Request, res:Response){
+
+  try {
+      const incomingData = req.body
+const invoiceData = await projectService.CreateInvoice(incomingData)
+
+
+return res.status(200).json({
+  message:"Invoice succesfully created, you can now view invoice",
+  data:invoiceData
+})
+
+  } catch (error:any){
+
+    console.log("error")
+    return res.status(500).json({
+      message:"failed to establish invoice",
+      error:error.message
+    })
+  }
+
+
+},
+
+
+async GetAllInvoice(_req:Request, res:Response){
+
+  try {
+    const AllInvoice = await projectService.getAllInvoice()
+
+    return res.status(200).json({
+      message:"Invoice succesfully fetched",
+      data:AllInvoice
+    })
+
+  } catch (error:any){
+console.log(error)
+return res.status(200).json({
+  message:"failed to fetch invoice",
+  error:error.message
+})
+  }
+},
+
+async GetInvoiceById(req:Request, res:Response){
+  
+  try {
+
+
+    const id = req.params.id as string
+    
+    const data = await projectService.GetInvoiceById(id)
+
+    return res.status(200).json({
+      message: "Invoice fetched succesfully",
+      data
+    })
+
+  } catch (error:any){
+console.log(error.message)
+return res.status(500).json({
+  message:"failed to fetch invoice by id",
+  error:error.message
+}
+
+)
   }
 }
 

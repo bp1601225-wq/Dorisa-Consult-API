@@ -13,6 +13,7 @@ import { clientRequestRoute } from "./routes/ClientsRequestRoutes";
 import {  ProposalRoute } from "./routes/ProposalRoutes";
 import { ProjectRoutes } from "./routes/projectRoutes";
 import { NegotiatingRoute } from "./routes/negotiatingRoutes";
+import { MileStonesBIRoute } from "./routes/MileStoneBiRoutes";
 const app = express();
 
 
@@ -50,6 +51,8 @@ app.use(`/${baseRoutes}`, clientRequestRoute)
 app.use(`/${baseRoutes}`, ProposalRoute)
 app.use(`/${baseRoutes}`, ProjectRoutes)
 app.use(`/${baseRoutes}`, NegotiatingRoute)
+app.use(`/${baseRoutes}`, MileStonesBIRoute)
+
 
 
 

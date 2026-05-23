@@ -1,359 +1,596 @@
+  import { error } from "console";
 import { MileStoneStatus } from "../generated/prisma/client";
-import { prisma } from "../prisma/client"
+  import { prisma } from "../prisma/client"
+  import { response, Response } from "express";
 
-export const projectService = {
+  export const projectService = {
 
-async FetchAllProjects(){
+  async FetchAllProjects(){
 
-return prisma.project.findMany({
+  return prisma.project.findMany({
 
 
-select: {
-id:true,
+  select: {
+  id:true,
 
-projectStatus:true,
-progress:true,
+  projectStatus:true,
+  progress:true,
 
-service: {
+  service: {
 
-select: {
-id:true,
-ServiceName:true,
-Description:true
-}
-},
-
-client: {
-select: {
-id:true,
-email:true,
-phone:true,
-firstName:true,
-middleName:true,
-lastName:true,
-fullName:true
-} 
-   },
-
-proposal: {
-    select: {
-    id:true,
-    scope:true,
-    deliverables:true,
-    timeline:true, 
-    pricing:true,
-    status:true,  
-    termsAndConditions:true,
-
-      versions:{
-        orderBy:{
-          createdAt:"desc"
-        }
-      },
-
+  select: {
+  id:true,
+  ServiceName:true,
+  Description:true
   }
-},
+  },
 
-MileStone:{
-  select:{
-    id:true,
-    title:true,
-    description:true,
-    amount:true,
-    projectId:true,
-    status:true
-
-  }
-}
-
-// As 
-
-},
+  client: {
+  select: {
+  id:true,
+  email:true,
+  phone:true,
+  firstName:true,
+  middleName:true,
+  lastName:true,
+  fullName:true
+  } 
+    },
 
 
 
-orderBy: {
-  createdAt: "desc"
-},
-
-
-
-})
-
-},
-
-async CreateProjects(data: any) {
-  const { proposal_id, client_request_id, ...rest } = data;
-
-  return prisma.$transaction(async (tx) => {
-    // 1. Validate proposal exists (optional but recommended)
-    const proposal = await tx.proposal.findUnique({
-      where: { id: proposal_id },
-    });
-
-    if (!proposal) {
-      throw new Error("Proposal not found");
-    }
-
-    // 2. Update proposal status
-    await tx.proposal.update({
-      where: { id: proposal_id },
-      data: { status: "APPROVED" },
-    });
-
-    // 3. Update client request status
-    const clientRequest = await tx.clientRequest.update({
-      where: { id: client_request_id },
-      data: { request_status: "ONGOING" },
-    });
-
-    // 4. Create project
-    const project = await tx.project.create({
-      data: {
-        proposal_id,
-        client_request_id,
-        ...rest,
-      },
-    });
-
-    return {
-      project,
-      proposal,
-      clientRequest,
-    };
-  });
-},
-
-
-async updateProject(id:string, data:any){
-    return prisma.project.update({
-        where: {id},
-        data
-    })
-
-},
-
-
-async getProjectId(id: string) {
-  return prisma.project.findUnique({
-    where: { id },
-    select: {
+  proposal: {
+      select: {
       id:true,
-      proposal: {
-        select: {
-          id:true,
-          scope:true,
-          deliverables:true,
-          timeline:true,
-          pricing:true,
-          termsAndConditions:true,
-          versions:true
-        }
-      },
+      scope:true,
+      deliverables:true,
+      timeline:true, 
+      pricing:true,
+      status:true,  
+      termsAndConditions:true,
 
-      service:{
+        versions:{
+          orderBy:{
+            createdAt:"desc"
+          }
+        },
+
+    }
+  },
+
+  MileStone:{
+    select:{
+      id:true,
+      title:true,
+      description:true,
+      amount:true,
+      projectId:true,
+      status:true
+
+    }
+  }
+
+  // As 
+
+  },
+
+
+
+  orderBy: {
+    createdAt: "desc"
+  },
+
+
+
+  })
+
+  },
+
+  async CreateProjects(data: any) {
+    const { proposal_id, client_request_id, ...rest } = data;
+
+    return prisma.$transaction(async (tx) => {
+
+      // 1. Validate proposal exists
+      const proposal = await tx.proposal.findUnique({
+        where: { id: proposal_id },
+      });
+
+      if (!proposal) {
+        throw new Error("Proposal not found");
+      }
+
+      // 2. Approve proposal
+      await tx.proposal.update({
+        where: { id: proposal_id },
+        data: {
+          status: "APPROVED"
+        }
+      });
+
+      // 3. Move request into ONGOING
+      const clientRequest = await tx.clientRequest.update({
+        where: { id: client_request_id },
+        data: {
+          request_status: "ONGOING"
+        }
+      });
+
+      // 4. Create project
+      const project = await tx.project.create({
+        data: {
+          proposal_id,
+          client_request_id,
+          ...rest
+        }
+      });
+
+      return {
+        project,
+        proposal,
+        clientRequest
+      };
+
+    });
+  },
+
+
+  async updateProject(id:string, data:any){
+      return prisma.project.update({
+          where: {id},
+          data
+      })
+
+  },
+
+
+  async getProjectId(id: string) {
+    return prisma.project.findUnique({
+      where: { id },
+      select: {
+        id:true,
+        proposal: {
           select: {
             id:true,
-            Description:true
+            scope:true,
+            deliverables:true,
+            timeline:true,
+            pricing:true,
+            termsAndConditions:true,
+            versions:true
           }
+        },
+
+        service:{
+            select: {
+              id:true,
+              Description:true
+            }
+        }
+      }
+    });
+  },
+
+  async updateProjectProgress(
+    projectId: string,
+    progress: number
+  ) {
+    return prisma.$transaction(async (tx) => {
+
+      const currentProject = await tx.project.findUnique({
+        where: { id: projectId },
+        include: {
+          MileStone: {
+            select: {
+              id: true,
+              status: true,
+            }
+          }
+        }
+      });
+
+      if (!currentProject) {
+        throw new Error("Project not found");
+      }
+
+      // Check if any milestone is still pending
+      const hasPendingStatus = currentProject.MileStone.some(
+        (m) => m.status === "PENDING"
+      );
+
+      // Prevent completing project if milestones still pending
+      if (progress === 100 && hasPendingStatus) {
+        throw new Error(
+          "A project cannot be marked COMPLETED while milestones are still PENDING"
+        );
+      }
+
+      const updatedProject = await tx.project.update({
+        where: {
+          id: projectId,
+        },
+        data: {
+          progress,
+
+          // projectStatus:
+          //   progress === 100
+          //     ? "COMPLETED"
+          //     : "IN_PROGRESS",
+        },
+      });
+
+      return updatedProject;
+    });
+  },
+
+  async GetAllMileStones(){
+
+
+
+
+    return prisma.mileStone.findMany({
+      select: {
+        id:true,
+        title:true,
+        description:true,
+        projectId:true,
+        amount:true
+      },
+
+      orderBy:{
+        createdAt:"asc"
+      }
+    })
+
+    
+  },
+
+
+  // Get MileStoneById
+  async GetMileStoneById(id: string) {
+
+    if (!id) {
+      throw new Error("milestone id not found");
+    }
+
+return prisma.mileStone.findUnique({
+  where: {
+    id: id
+  },
+  
+  select: {
+    id: true,
+    title: true,
+    description: true,
+    projectId: true,
+    amount: true,
+    status: true,
+    createdAt: true,
+
+    project: {
+      select: {
+        title: true,
+
+        service: {
+          select: {
+            ServiceName: true
+          }
+        },
+
+        client: {   // ✅ correct relation
+          select: {
+            phone: true,
+            email: true,
+            fullName: true,
+            firstName: true,
+            middleName: true,
+            lastName: true
+          }
+        }
       }
     }
+  }
+})
+  },
+
+
+  // attain a milestone
+  async AttainMileStone(data: any) {
+    const { amount, description, projectId, title } = data;
+
+    const convertedAmount = Number(amount);
+
+    if (isNaN(convertedAmount)) {
+      throw new Error("Amount must be a number");
+    }
+
+    return prisma.$transaction(async (tx) => {
+
+      // 1. Get project + proposal
+      const project = await tx.project.findUnique({
+        where: { id: projectId },
+        include: {
+          proposal: true
+        }
+      });
+
+      if (!project) {
+        throw new Error("Project not found");
+      }
+
+      // 2. Get current total milestone amount
+      const result = await tx.mileStone.aggregate({
+        where: {
+          projectId: projectId
+        },
+        _sum: {
+          amount: true
+        }
+      });
+
+      const currentTotal = result._sum.amount || 0;
+
+      // 3. Check if new milestone exceeds proposal budget
+      const newTotal = currentTotal + convertedAmount;
+
+      if (newTotal > project.proposal.pricing) {
+        throw new Error(
+          "Cannot create milestone: exceeds proposal contract value"
+        );
+      }
+
+      // 4. Create milestone
+      const milestone = await tx.mileStone.create({
+        data: {
+          amount: convertedAmount,
+          description,
+          projectId,
+          title,
+        },
+      });
+
+      return milestone;
+    });
+  },
+
+
+  // update the milestone status
+  async updateMileStoneStatus(mileStoneId: string, status: MileStoneStatus) {
+    return await prisma.$transaction(async (tx) => {
+
+      // 1. Get current milestone
+      const currentMilestone = await tx.mileStone.findUnique({
+        where: { id: mileStoneId }
+      });
+
+      if (!currentMilestone) {
+        throw new Error("Milestone not found");
+      }
+
+      // 2. Get project
+  const project = await tx.project.findUnique({
+    where: { id: currentMilestone.projectId },
+    include: {
+      proposal: true
+    }
   });
-},
 
-async updateProjectProgress(projectId: string,
+      if (!project) {
+        throw new Error("Project not found");
+      }
 
-  progress: number) {
-  return prisma.$transaction(async (tx) => {
+      // 3. If project is PLANNING → switch to IN_PROGRESS
+      if (project.projectStatus === "PLANNING") {
+        await tx.project.update({
+          where: { id: project.id },
+          data: {
+            projectStatus: "IN_PROGRESS"
+          }
+        });
+      }
 
-// start a $transaction
+      // 4. Update milestone
+      const updatedMilestone = await tx.mileStone.update({
+        where: { id: mileStoneId },
+        data: { status }
+      });
+
+      // 5. Check remaining pending milestones
+      const pendingCount = await tx.mileStone.count({
+        where: {
+          projectId: currentMilestone.projectId,
+          status: "PENDING"
+        }
+      });
 
 
-    // 1. update status
-    const updatedProject = await tx.project.update({
-      where: {
-        id: projectId,
-      },
+    
+      // 6. If no pending milestones → complete project
+    if (pendingCount === 0) {
+
+    // complete project
+    await tx.project.update({
+      where: { id: project.id },
       data: {
-        projectStatus: "IN_PROGRESS",
-        progress: progress,
-      },
+        projectStatus: "COMPLETED",
+        progress: 100
+      }
     });
 
 
+    // complete client request too
+    await tx.clientRequest.update({
+      where: {
+        id: project.client_request_id
+      },
+      data: {
+        request_status: "COMPLETED"
+      }
+    });
+  }
+
+
+
+      return updatedMilestone;
+    });
+  },
+
+
+  // Invoice Module
 
  
 
 
-    
+async dal(){
 
-    return updatedProject;
-  });
 },
 
-async GetAllMileStones(){
-  return prisma.mileStone.findMany({
-    select: {
-      id:true,
-      title:true,
-      description:true,
-      projectId:true,
-      amount:true
-    },
-
-    orderBy:{
-      createdAt:"asc"
-    }
-  })
-
-  
-},
-
-
-// attain a milestone
-async AttainMileStone(data: any) {
-  const { amount, description, projectId, title } = data;
-
-  const convertedAmount = Number(amount);
-
-  if (isNaN(convertedAmount)) {
-    throw new Error("Amount must be a number");
-  }
-
-  return prisma.$transaction(async (tx) => {
-
-    // 1. Get project + proposal
-    const project = await tx.project.findUnique({
-      where: { id: projectId },
-      include: {
-        proposal: true
-      }
-    });
-
-    if (!project) {
-      throw new Error("Project not found");
-    }
-
-    // 2. Get current total milestone amount
-    const result = await tx.mileStone.aggregate({
-      where: {
-        projectId: projectId
-      },
-      _sum: {
-        amount: true
-      }
-    });
-
-    const currentTotal = result._sum.amount || 0;
-
-    // 3. Check if new milestone exceeds proposal budget
-    const newTotal = currentTotal + convertedAmount;
-
-    if (newTotal > project.proposal.pricing) {
-      throw new Error(
-        "Cannot create milestone: exceeds proposal contract value"
-      );
-    }
-
-    // 4. Create milestone
-    const milestone = await tx.mileStone.create({
-      data: {
-        amount: convertedAmount,
-        description,
-        projectId,
-        title,
-      },
-    });
-
-    return milestone;
-  });
-},
-
-async updateMileStoneStatus(mileStoneId: string, status: MileStoneStatus) {
+async CreateInvoice(data: {
+  projectId: string;
+  MileStoneId: string;
+}) {
   return await prisma.$transaction(async (tx) => {
 
-    // 1. Get current milestone
-    const currentMilestone = await tx.mileStone.findUnique({
-      where: { id: mileStoneId }
-    });
+    const { projectId, MileStoneId } = data;
 
-    if (!currentMilestone) {
-      throw new Error("Milestone not found");
-    }
-
-    // 2. Get project
- const project = await tx.project.findUnique({
-  where: { id: currentMilestone.projectId },
-  include: {
-    proposal: true
-  }
-});
-
-    if (!project) {
-      throw new Error("Project not found");
-    }
-
-    // 3. If project is PLANNING → switch to IN_PROGRESS
-    if (project.projectStatus === "PLANNING") {
-      await tx.project.update({
-        where: { id: project.id },
-        data: {
-          projectStatus: "IN_PROGRESS"
-        }
-      });
-    }
-
-    // 4. Update milestone
-    const updatedMilestone = await tx.mileStone.update({
-      where: { id: mileStoneId },
-      data: { status }
-    });
-
-    // 5. Check remaining pending milestones
-    const pendingCount = await tx.mileStone.count({
+    // Check if invoice already exists for this milestone
+    const existingInvoice = await tx.invoice.findFirst({
       where: {
-        projectId: currentMilestone.projectId,
-        status: "PENDING"
-      }
+        MileStoneId: MileStoneId,
+      },
     });
 
-    // 6. If no pending milestones → complete project
-    if (pendingCount === 0) {
-      await tx.project.update({
-        where: { id: project.id },
-        data: {
-          projectStatus: "COMPLETED",
-          progress: 100
-        }
-      });
+    if (existingInvoice) {
+     throw {
+  status: 400,
+  message: "Navigating to viewing invoice details .... "
+};
+
     }
 
+    // Generate invoice number
+    const InvoiceNumber =
+      `INV-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
 
-    // 7. get the milestone price count
- const result = await tx.mileStone.aggregate({
-  where: {
-    projectId: project.id
-  },
-  _sum: {
-    amount: true
-  }
-})
+    // Create invoice
+    const invoice = await tx.invoice.create({
+      data: {
+        projectId,
+        MileStoneId,
+        Invoice_Number: InvoiceNumber,
+      },
+    });
 
-const totalMilestones = result._sum.amount || 0;
-
-// 8. Check if project price is grater than milestone total
-if (totalMilestones > project.proposal.pricing) {
-  throw new Error("Milestone total exceeds proposal pricing");
-}
-
-    return updatedMilestone;
+    return invoice;
   });
+},
+
+  // read all invoice`
+  async getAllInvoice(){
+
+    return prisma.invoice.findMany({
+      select:{
+        id:true,
+        Invoice_Number:true,
+
+        mileStone:{
+          select:{
+            title:true,
+            description:true,
+            projectId:true,
+            amount:true
+          }
+
+        },
+
+        project:{
+          select:{
+            id:true,
+
+            
+            client_request:{
+              select:{
+          id:true,
+
+              }
+
+
+              // select service
+              
+            },
+
+            service:{
+              select:{
+                id:true,
+                ServiceName:true
+              }
+            }
+          }
+        }
+      }
+    })
+    
+  },
+
+  async GetInvoiceById(InvoiceId:string){
+
+if (!InvoiceId){
+  throw new Error("Invoice id not found")
+  return
 }
 
+    return prisma.invoice.findUnique({
+      where: {
+        id:InvoiceId
+      },
+
+      select:{
+        Invoice_Number:true,
+
+         mileStone:{
+          select:{
+            title:true,
+            description:true,
+            projectId:true,
+            amount:true
+          }
+
+        },
+
+        project:{
+          select:{
+            id:true,
+
+            
+            client_request:{
+              select:{
+          id:true,
+
+              }
+
+
+              // select service
+              
+            },
+
+            service:{
+              select:{
+                id:true,
+                ServiceName:true
+              }
+            }
+          }
+        }
+
+      }
+    })
+  },
+
+
+  // 
 
 
 
 
 
-
-}
+  }

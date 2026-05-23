@@ -1,5 +1,6 @@
 import { prisma } from "../prisma/client";
 import { ClientRequestStatus } from "../generated/prisma/client";
+import { FilterBySearchTermTable } from "../utils/Filters";
 
 
 /**
@@ -19,14 +20,17 @@ const AllowedStatus: ClientRequestStatus[] = [
   "COMPLETED",
   "ONGOING",
   "CHANGES_REQUESTED",
-
-
 ];
 
 export const clientRequestService = {
 
   // fetch all client requests
-  async getAllClientRequests() {
+  async getAllClientRequests(query?:any) {
+
+  const search = query.search?.toString();
+  const status = query.request_status?.toString().toUpperCase();
+
+
 
   return prisma.clientRequest.findMany({
     select: {
@@ -62,9 +66,11 @@ export const clientRequestService = {
 
 where: {
       
-request_status: {
-          in: AllowedStatus
-        }
+   request_status: status
+        ? { in: [status] }
+        : { in: AllowedStatus },
+
+        ...FilterBySearchTermTable.FilterByClientSearchTerm(search)
       },
 
       orderBy: {
