@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { projectService } from "../services/projectServices";
+import { InvoiceStatus } from "../generated/prisma/client";
 
 export const ProjectController = {
 
@@ -295,6 +296,34 @@ return res.status(500).json({
 
 )
   }
+},
+
+async UpdateInvoiceStatusController(req: Request, res: Response) {
+  try {
+    const { id, status } = req.body;
+
+    if (!id) throw new Error("Id is not defined");
+    if (!status) throw new Error("Status is not defined");
+
+    const returnedStatus = await projectService.UpdateInvoiceStatusService(
+      id,
+      status
+    );
+
+    return res.status(200).json({
+      message: `Invoice marked as status ${status}`,
+      data: returnedStatus,
+    });
+
+  } catch (error: any) {
+    console.log(error.message);
+
+    return res.status(500).json({
+      message: "failed to update invoice status",
+      error: error.message,
+    });
+  }
 }
+
 
 };

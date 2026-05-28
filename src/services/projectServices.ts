@@ -1,5 +1,5 @@
   import { error } from "console";
-import { MileStoneStatus } from "../generated/prisma/client";
+import { InvoiceStatus, MileStoneStatus } from "../generated/prisma/client";
   import { prisma } from "../prisma/client"
   import { response, Response } from "express";
 
@@ -463,7 +463,7 @@ async CreateInvoice(data: {
     if (existingInvoice) {
      throw {
   status: 400,
-  message: "Navigating to viewing invoice details .... "
+  message: "An invoice already exists. No duplicate invoice was created."
 };
 
     }
@@ -478,6 +478,7 @@ async CreateInvoice(data: {
         projectId,
         MileStoneId,
         Invoice_Number: InvoiceNumber,
+        status: "PENDING"
       },
     });
 
@@ -492,6 +493,7 @@ async CreateInvoice(data: {
       select:{
         id:true,
         Invoice_Number:true,
+        status:true,
 
         mileStone:{
           select:{
@@ -511,12 +513,9 @@ async CreateInvoice(data: {
             client_request:{
               select:{
           id:true,
-
               }
 
-
               // select service
-              
             },
 
             service:{
@@ -527,6 +526,11 @@ async CreateInvoice(data: {
             }
           }
         }
+
+  
+      },
+      orderBy:{
+        createdAt:"asc"
       }
     })
     
@@ -536,7 +540,6 @@ async CreateInvoice(data: {
 
 if (!InvoiceId){
   throw new Error("Invoice id not found")
-  return
 }
 
     return prisma.invoice.findUnique({
@@ -545,10 +548,14 @@ if (!InvoiceId){
       },
 
       select:{
+        id:true,
         Invoice_Number:true,
+        status:true,
+        createdAt:true,
 
          mileStone:{
           select:{
+            id:true,
             title:true,
             description:true,
             projectId:true,
@@ -564,8 +571,18 @@ if (!InvoiceId){
             
             client_request:{
               select:{
-          id:true,
+          id:true, 
+               client:{
+                    select:{
+                    email:true,
+                    phone:true,
+                    fullName:true,
+                    middleName:true,
+                    lastName:true
 
+                    }
+
+                  }
               }
 
 
@@ -588,9 +605,20 @@ if (!InvoiceId){
 
 
   // 
+async UpdateInvoiceStatusService(id:string, status:InvoiceStatus){
 
-
+  return prisma.invoice.update({
+    where:{
+      id
+    },
+    
+    data:{
+status
+    }
+  })
 
 
 
   }
+  
+}

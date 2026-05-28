@@ -142,6 +142,15 @@ export const MileStoneStatus: {
 
 export type MileStoneStatus = (typeof MileStoneStatus)[keyof typeof MileStoneStatus]
 
+
+export const InvoiceStatus: {
+  PAID: 'PAID',
+  PENDING: 'PENDING',
+  OVERDUE: 'OVERDUE'
+};
+
+export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus]
+
 }
 
 export type UserTypeEnum = $Enums.UserTypeEnum
@@ -175,6 +184,10 @@ export const ProjectStatus: typeof $Enums.ProjectStatus
 export type MileStoneStatus = $Enums.MileStoneStatus
 
 export const MileStoneStatus: typeof $Enums.MileStoneStatus
+
+export type InvoiceStatus = $Enums.InvoiceStatus
+
+export const InvoiceStatus: typeof $Enums.InvoiceStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -12903,6 +12916,7 @@ export namespace Prisma {
     projectId: string | null
     MileStoneId: string | null
     Invoice_Number: string | null
+    status: $Enums.InvoiceStatus | null
     createdAt: Date | null
   }
 
@@ -12911,6 +12925,7 @@ export namespace Prisma {
     projectId: string | null
     MileStoneId: string | null
     Invoice_Number: string | null
+    status: $Enums.InvoiceStatus | null
     createdAt: Date | null
   }
 
@@ -12919,6 +12934,7 @@ export namespace Prisma {
     projectId: number
     MileStoneId: number
     Invoice_Number: number
+    status: number
     createdAt: number
     _all: number
   }
@@ -12929,6 +12945,7 @@ export namespace Prisma {
     projectId?: true
     MileStoneId?: true
     Invoice_Number?: true
+    status?: true
     createdAt?: true
   }
 
@@ -12937,6 +12954,7 @@ export namespace Prisma {
     projectId?: true
     MileStoneId?: true
     Invoice_Number?: true
+    status?: true
     createdAt?: true
   }
 
@@ -12945,6 +12963,7 @@ export namespace Prisma {
     projectId?: true
     MileStoneId?: true
     Invoice_Number?: true
+    status?: true
     createdAt?: true
     _all?: true
   }
@@ -13026,6 +13045,7 @@ export namespace Prisma {
     projectId: string
     MileStoneId: string
     Invoice_Number: string
+    status: $Enums.InvoiceStatus
     createdAt: Date
     _count: InvoiceCountAggregateOutputType | null
     _min: InvoiceMinAggregateOutputType | null
@@ -13051,6 +13071,7 @@ export namespace Prisma {
     projectId?: boolean
     MileStoneId?: boolean
     Invoice_Number?: boolean
+    status?: boolean
     createdAt?: boolean
     mileStone?: boolean | MileStoneDefaultArgs<ExtArgs>
     project?: boolean | ProjectDefaultArgs<ExtArgs>
@@ -13061,6 +13082,7 @@ export namespace Prisma {
     projectId?: boolean
     MileStoneId?: boolean
     Invoice_Number?: boolean
+    status?: boolean
     createdAt?: boolean
     mileStone?: boolean | MileStoneDefaultArgs<ExtArgs>
     project?: boolean | ProjectDefaultArgs<ExtArgs>
@@ -13071,6 +13093,7 @@ export namespace Prisma {
     projectId?: boolean
     MileStoneId?: boolean
     Invoice_Number?: boolean
+    status?: boolean
     createdAt?: boolean
     mileStone?: boolean | MileStoneDefaultArgs<ExtArgs>
     project?: boolean | ProjectDefaultArgs<ExtArgs>
@@ -13081,10 +13104,11 @@ export namespace Prisma {
     projectId?: boolean
     MileStoneId?: boolean
     Invoice_Number?: boolean
+    status?: boolean
     createdAt?: boolean
   }
 
-  export type InvoiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "MileStoneId" | "Invoice_Number" | "createdAt", ExtArgs["result"]["invoice"]>
+  export type InvoiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "MileStoneId" | "Invoice_Number" | "status" | "createdAt", ExtArgs["result"]["invoice"]>
   export type InvoiceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     mileStone?: boolean | MileStoneDefaultArgs<ExtArgs>
     project?: boolean | ProjectDefaultArgs<ExtArgs>
@@ -13109,6 +13133,7 @@ export namespace Prisma {
       projectId: string
       MileStoneId: string
       Invoice_Number: string
+      status: $Enums.InvoiceStatus
       createdAt: Date
     }, ExtArgs["result"]["invoice"]>
     composites: {}
@@ -13539,6 +13564,7 @@ export namespace Prisma {
     readonly projectId: FieldRef<"Invoice", 'String'>
     readonly MileStoneId: FieldRef<"Invoice", 'String'>
     readonly Invoice_Number: FieldRef<"Invoice", 'String'>
+    readonly status: FieldRef<"Invoice", 'InvoiceStatus'>
     readonly createdAt: FieldRef<"Invoice", 'DateTime'>
   }
     
@@ -14108,6 +14134,7 @@ export namespace Prisma {
     projectId: 'projectId',
     MileStoneId: 'MileStoneId',
     Invoice_Number: 'Invoice_Number',
+    status: 'status',
     createdAt: 'createdAt'
   };
 
@@ -14308,6 +14335,20 @@ export namespace Prisma {
    * Reference to a field of type 'MileStoneStatus[]'
    */
   export type ListEnumMileStoneStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MileStoneStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'InvoiceStatus'
+   */
+  export type EnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'InvoiceStatus[]'
+   */
+  export type ListEnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus[]'>
     
   /**
    * Deep Input Types
@@ -15061,6 +15102,7 @@ export namespace Prisma {
     projectId?: StringFilter<"Invoice"> | string
     MileStoneId?: StringFilter<"Invoice"> | string
     Invoice_Number?: StringFilter<"Invoice"> | string
+    status?: EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
     createdAt?: DateTimeFilter<"Invoice"> | Date | string
     mileStone?: XOR<MileStoneScalarRelationFilter, MileStoneWhereInput>
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
@@ -15071,6 +15113,7 @@ export namespace Prisma {
     projectId?: SortOrder
     MileStoneId?: SortOrder
     Invoice_Number?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     mileStone?: MileStoneOrderByWithRelationInput
     project?: ProjectOrderByWithRelationInput
@@ -15084,6 +15127,7 @@ export namespace Prisma {
     NOT?: InvoiceWhereInput | InvoiceWhereInput[]
     projectId?: StringFilter<"Invoice"> | string
     MileStoneId?: StringFilter<"Invoice"> | string
+    status?: EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
     createdAt?: DateTimeFilter<"Invoice"> | Date | string
     mileStone?: XOR<MileStoneScalarRelationFilter, MileStoneWhereInput>
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
@@ -15094,6 +15138,7 @@ export namespace Prisma {
     projectId?: SortOrder
     MileStoneId?: SortOrder
     Invoice_Number?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     _count?: InvoiceCountOrderByAggregateInput
     _max?: InvoiceMaxOrderByAggregateInput
@@ -15108,6 +15153,7 @@ export namespace Prisma {
     projectId?: StringWithAggregatesFilter<"Invoice"> | string
     MileStoneId?: StringWithAggregatesFilter<"Invoice"> | string
     Invoice_Number?: StringWithAggregatesFilter<"Invoice"> | string
+    status?: EnumInvoiceStatusWithAggregatesFilter<"Invoice"> | $Enums.InvoiceStatus
     createdAt?: DateTimeWithAggregatesFilter<"Invoice"> | Date | string
   }
 
@@ -15894,6 +15940,7 @@ export namespace Prisma {
   export type InvoiceCreateInput = {
     id?: string
     Invoice_Number: string
+    status?: $Enums.InvoiceStatus
     createdAt?: Date | string
     mileStone: MileStoneCreateNestedOneWithoutInvoiceInput
     project: ProjectCreateNestedOneWithoutInvoiceInput
@@ -15904,12 +15951,14 @@ export namespace Prisma {
     projectId: string
     MileStoneId: string
     Invoice_Number: string
+    status?: $Enums.InvoiceStatus
     createdAt?: Date | string
   }
 
   export type InvoiceUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     Invoice_Number?: StringFieldUpdateOperationsInput | string
+    status?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mileStone?: MileStoneUpdateOneRequiredWithoutInvoiceNestedInput
     project?: ProjectUpdateOneRequiredWithoutInvoiceNestedInput
@@ -15920,6 +15969,7 @@ export namespace Prisma {
     projectId?: StringFieldUpdateOperationsInput | string
     MileStoneId?: StringFieldUpdateOperationsInput | string
     Invoice_Number?: StringFieldUpdateOperationsInput | string
+    status?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -15928,12 +15978,14 @@ export namespace Prisma {
     projectId: string
     MileStoneId: string
     Invoice_Number: string
+    status?: $Enums.InvoiceStatus
     createdAt?: Date | string
   }
 
   export type InvoiceUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     Invoice_Number?: StringFieldUpdateOperationsInput | string
+    status?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -15942,6 +15994,7 @@ export namespace Prisma {
     projectId?: StringFieldUpdateOperationsInput | string
     MileStoneId?: StringFieldUpdateOperationsInput | string
     Invoice_Number?: StringFieldUpdateOperationsInput | string
+    status?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -16729,6 +16782,13 @@ export namespace Prisma {
     _max?: NestedEnumMileStoneStatusFilter<$PrismaModel>
   }
 
+  export type EnumInvoiceStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.InvoiceStatus | EnumInvoiceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.InvoiceStatus[] | ListEnumInvoiceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InvoiceStatus[] | ListEnumInvoiceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumInvoiceStatusFilter<$PrismaModel> | $Enums.InvoiceStatus
+  }
+
   export type MileStoneScalarRelationFilter = {
     is?: MileStoneWhereInput
     isNot?: MileStoneWhereInput
@@ -16739,6 +16799,7 @@ export namespace Prisma {
     projectId?: SortOrder
     MileStoneId?: SortOrder
     Invoice_Number?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -16747,6 +16808,7 @@ export namespace Prisma {
     projectId?: SortOrder
     MileStoneId?: SortOrder
     Invoice_Number?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -16755,7 +16817,18 @@ export namespace Prisma {
     projectId?: SortOrder
     MileStoneId?: SortOrder
     Invoice_Number?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
+  }
+
+  export type EnumInvoiceStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.InvoiceStatus | EnumInvoiceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.InvoiceStatus[] | ListEnumInvoiceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InvoiceStatus[] | ListEnumInvoiceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumInvoiceStatusWithAggregatesFilter<$PrismaModel> | $Enums.InvoiceStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumInvoiceStatusFilter<$PrismaModel>
+    _max?: NestedEnumInvoiceStatusFilter<$PrismaModel>
   }
 
   export type RoleCreateNestedOneWithoutUsersInput = {
@@ -17876,6 +17949,10 @@ export namespace Prisma {
     connect?: ProjectWhereUniqueInput
   }
 
+  export type EnumInvoiceStatusFieldUpdateOperationsInput = {
+    set?: $Enums.InvoiceStatus
+  }
+
   export type MileStoneUpdateOneRequiredWithoutInvoiceNestedInput = {
     create?: XOR<MileStoneCreateWithoutInvoiceInput, MileStoneUncheckedCreateWithoutInvoiceInput>
     connectOrCreate?: MileStoneCreateOrConnectWithoutInvoiceInput
@@ -18203,6 +18280,23 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumMileStoneStatusFilter<$PrismaModel>
     _max?: NestedEnumMileStoneStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumInvoiceStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.InvoiceStatus | EnumInvoiceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.InvoiceStatus[] | ListEnumInvoiceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InvoiceStatus[] | ListEnumInvoiceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumInvoiceStatusFilter<$PrismaModel> | $Enums.InvoiceStatus
+  }
+
+  export type NestedEnumInvoiceStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.InvoiceStatus | EnumInvoiceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.InvoiceStatus[] | ListEnumInvoiceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InvoiceStatus[] | ListEnumInvoiceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumInvoiceStatusWithAggregatesFilter<$PrismaModel> | $Enums.InvoiceStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumInvoiceStatusFilter<$PrismaModel>
+    _max?: NestedEnumInvoiceStatusFilter<$PrismaModel>
   }
 
   export type RoleCreateWithoutUsersInput = {
@@ -20286,6 +20380,7 @@ export namespace Prisma {
   export type InvoiceCreateWithoutProjectInput = {
     id?: string
     Invoice_Number: string
+    status?: $Enums.InvoiceStatus
     createdAt?: Date | string
     mileStone: MileStoneCreateNestedOneWithoutInvoiceInput
   }
@@ -20294,6 +20389,7 @@ export namespace Prisma {
     id?: string
     MileStoneId: string
     Invoice_Number: string
+    status?: $Enums.InvoiceStatus
     createdAt?: Date | string
   }
 
@@ -20530,6 +20626,7 @@ export namespace Prisma {
     projectId?: StringFilter<"Invoice"> | string
     MileStoneId?: StringFilter<"Invoice"> | string
     Invoice_Number?: StringFilter<"Invoice"> | string
+    status?: EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
     createdAt?: DateTimeFilter<"Invoice"> | Date | string
   }
 
@@ -20571,6 +20668,7 @@ export namespace Prisma {
   export type InvoiceCreateWithoutMileStoneInput = {
     id?: string
     Invoice_Number: string
+    status?: $Enums.InvoiceStatus
     createdAt?: Date | string
     project: ProjectCreateNestedOneWithoutInvoiceInput
   }
@@ -20579,6 +20677,7 @@ export namespace Prisma {
     id?: string
     projectId: string
     Invoice_Number: string
+    status?: $Enums.InvoiceStatus
     createdAt?: Date | string
   }
 
@@ -21562,6 +21661,7 @@ export namespace Prisma {
     id?: string
     MileStoneId: string
     Invoice_Number: string
+    status?: $Enums.InvoiceStatus
     createdAt?: Date | string
   }
 
@@ -21597,6 +21697,7 @@ export namespace Prisma {
   export type InvoiceUpdateWithoutProjectInput = {
     id?: StringFieldUpdateOperationsInput | string
     Invoice_Number?: StringFieldUpdateOperationsInput | string
+    status?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mileStone?: MileStoneUpdateOneRequiredWithoutInvoiceNestedInput
   }
@@ -21605,6 +21706,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     MileStoneId?: StringFieldUpdateOperationsInput | string
     Invoice_Number?: StringFieldUpdateOperationsInput | string
+    status?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -21612,6 +21714,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     MileStoneId?: StringFieldUpdateOperationsInput | string
     Invoice_Number?: StringFieldUpdateOperationsInput | string
+    status?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -21619,12 +21722,14 @@ export namespace Prisma {
     id?: string
     projectId: string
     Invoice_Number: string
+    status?: $Enums.InvoiceStatus
     createdAt?: Date | string
   }
 
   export type InvoiceUpdateWithoutMileStoneInput = {
     id?: StringFieldUpdateOperationsInput | string
     Invoice_Number?: StringFieldUpdateOperationsInput | string
+    status?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: ProjectUpdateOneRequiredWithoutInvoiceNestedInput
   }
@@ -21633,6 +21738,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     projectId?: StringFieldUpdateOperationsInput | string
     Invoice_Number?: StringFieldUpdateOperationsInput | string
+    status?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -21640,6 +21746,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     projectId?: StringFieldUpdateOperationsInput | string
     Invoice_Number?: StringFieldUpdateOperationsInput | string
+    status?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

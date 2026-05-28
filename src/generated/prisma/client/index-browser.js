@@ -228,6 +228,7 @@ exports.Prisma.InvoiceScalarFieldEnum = {
   projectId: 'projectId',
   MileStoneId: 'MileStoneId',
   Invoice_Number: 'Invoice_Number',
+  status: 'status',
   createdAt: 'createdAt'
 };
 
@@ -294,6 +295,12 @@ exports.MileStoneStatus = exports.$Enums.MileStoneStatus = {
   PENDING: 'PENDING',
   IN_PROGRESS: 'IN_PROGRESS',
   COMPLETED: 'COMPLETED'
+};
+
+exports.InvoiceStatus = exports.$Enums.InvoiceStatus = {
+  PAID: 'PAID',
+  PENDING: 'PENDING',
+  OVERDUE: 'OVERDUE'
 };
 
 exports.Prisma.ModelName = {

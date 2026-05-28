@@ -40,3 +40,7 @@ ProjectRoutes.get("/all-project-invoice", ProjectController.GetAllInvoice)
 
 // GetInvoiceByID 
 ProjectRoutes.get("/get-project-invoice-by-id/:id", ProjectController.GetInvoiceById)
+
+// update invoice status
+
+ProjectRoutes.patch("/update-invoice-status", ProjectController.UpdateInvoiceStatusController)

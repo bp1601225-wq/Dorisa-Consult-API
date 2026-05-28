@@ -12,7 +12,7 @@ export async function SummarisedData() {
     totalProjects
   ] = await Promise.all([
 
-    //  Total Project Value
+    //  Total Project Value for milestones
     prisma.mileStone.aggregate({
       _sum: {
         amount: true

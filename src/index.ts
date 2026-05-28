@@ -14,6 +14,7 @@ import {  ProposalRoute } from "./routes/ProposalRoutes";
 import { ProjectRoutes } from "./routes/projectRoutes";
 import { NegotiatingRoute } from "./routes/negotiatingRoutes";
 import { MileStonesBIRoute } from "./routes/MileStoneBiRoutes";
+import { DashboardKPIRoute } from "./routes/DashboardKPIRoutes";
 const app = express();
 
 
@@ -52,6 +53,8 @@ app.use(`/${baseRoutes}`, ProposalRoute)
 app.use(`/${baseRoutes}`, ProjectRoutes)
 app.use(`/${baseRoutes}`, NegotiatingRoute)
 app.use(`/${baseRoutes}`, MileStonesBIRoute)
+app.use(`/${baseRoutes}`, DashboardKPIRoute)
+
 
 
 
