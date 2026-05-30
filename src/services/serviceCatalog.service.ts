@@ -1,5 +1,6 @@
 import { prisma } from "../prisma/client";
-
+import { serviceSchema } from "../schema/schema";
+import { ServiceSchema } from "../SchemaValidations/JoiSchema";
 
 export const ServiceCatalogService = {
   async getAllServices() {
@@ -17,6 +18,11 @@ export const ServiceCatalogService = {
   },
 
   async createService(incomingData: any) {
+
+// const {error} = serviceSchema.validate(
+//   {
+//   }
+// )
 
     return prisma.services.create({
       data: incomingData,

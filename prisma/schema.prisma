@@ -217,7 +217,7 @@ NegotiatingText     String
 // Proposal Version 
 
 
-model Project {
+model  Project {
 id          String @id @default(uuid())
 client_request_id   String
 

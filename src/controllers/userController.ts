@@ -13,8 +13,6 @@ async GetAllUsers(req: Request, res: Response) {
            message: "Users fetched successfully",
            data: result.data,
            total: result.total,
-           page: result.page,
-           PageSize: result.PageSize
        });
   } catch (error: any) {
       console.error("GET ALL USERS ERROR:", error);

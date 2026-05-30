@@ -80,3 +80,142 @@ A project cannot be marked “COMPLETED” if any milestone is still “PENDING�
 A milestone cannot exceed the total project budget (done)
 When all milestones = COMPLETE → project auto-completes (done)
 Only admin can approve milestone completion
+
+
+🔥 Overview Dashboard (KPIs)
+💼 Business
+Total Services
+Active Services
+Most Popular Service
+Total Clients
+📈 Sales
+Total Revenue
+Monthly Revenue
+Best Performing Client
+Conversion Rate (Proposal → Approved)
+📄 Proposals
+Total Proposals
+Approved Proposals
+Pending Proposals
+Rejected Proposals
+🤝 Negotiations
+Active Deals
+Won Deals
+Lost Deals
+Highest Deal Value
+📊 Projects
+Total Projects
+Active Projects
+Completed Projects
+Overdue Projects
+📍 Milestones
+Total Milestones
+Completed Milestones
+Pending Milestones
+Overdue Milestones
+💰 Finance
+Total Invoices
+Paid Invoices
+Pending Invoices
+Overdue Invoices
+
+
+/**
+ * ===============================
+ *  SAAS COMPANY DASHBOARD ROADMAP
+ * ===============================
+ *
+ * Build in this exact order (do NOT skip steps)
+ */
+
+export const DashboardBuildPlan = [
+
+  // =========================
+  // 1. CORE EXECUTIVE KPIs
+  // =========================
+  "totalRevenue",
+  "totalClients",
+  "totalServices",
+  "activeServices",
+  "totalInvoices",
+  "paidInvoiceAmount",
+  "pendingInvoiceAmount",
+  "overdueInvoiceAmount",   
+
+  // =========================
+  // 2. PROPOSAL SYSTEM
+  // =========================
+  "totalProposals",
+  "approvedProposals",
+  "pendingProposals",
+  "negotiatingProposals",
+  "totalNegotiations",
+
+  // =========================
+  // 3. PROJECT SYSTEM (CORE OPERATIONS)
+  // =========================
+  "totalProjects",
+  "activeProjects",
+  "completedProjects",
+  "onHoldProjects",
+  "cancelledProjects",
+
+  "projectCompletionRate",
+  "averageProjectProgress",
+
+  // =========================
+  // 4. MILESTONE SYSTEM
+  // =========================
+  "totalMilestones",
+  "completedMilestones",
+  "pendingMilestones",
+  "inProgressMilestones",
+
+  "milestoneCompletionRate",
+  "totalMilestoneValue",
+
+  // =========================
+  // 5. CASHFLOW INTELLIGENCE
+  // =========================
+  "monthlyRevenueTrend",
+  "monthlyInvoiceTrend",
+
+  "expectedRevenue", // pending + overdue
+  "collectedRevenue", // paid only
+
+  // =========================
+  // 6. SALES PIPELINE (VERY IMPORTANT)
+  // =========================
+  "clientRequests",
+  "negotiations",
+  "proposalsSent",
+  "proposalsApproved",
+
+  "conversionRate",
+  "salesFunnelStages",
+
+  // =========================
+  // 7. CLIENT ANALYTICS
+  // =========================
+  "totalClients",
+  "activeClients",
+  "inactiveClients",
+  "topClientsByRevenue",
+
+  // =========================
+  // 8. SYSTEM HEALTH (PRO LEVEL)
+  // =========================
+  "overdueInvoicesCount",
+  "stalledProjects",
+  "pendingApprovals",
+  "highRiskProjects",
+
+  // =========================
+  // 9. ACTIVITY FEED (OPTIONAL BUT POWERFUL)
+  // =========================
+  "recentProjects",
+  "recentInvoices",
+  "recentProposals",
+  "recentClientActivity",
+
+];

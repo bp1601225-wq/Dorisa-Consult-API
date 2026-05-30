@@ -9,7 +9,11 @@ export async function SummarisedData() {
     totalMilestones,
     completedMilestones,
     pendingMilestones,
-    totalProjects
+    totalProjects,
+      OverdueInvoices,
+    PendingInvoice,
+
+    
   ] = await Promise.all([
 
     //  Total Project Value for milestones
@@ -50,14 +54,45 @@ export async function SummarisedData() {
     }),
 
     //  Pending Milestones
-    prisma.mileStone.count({
-      where: {
-        status: "PENDING"
+  prisma.mileStone.aggregate({
+      _sum:{
+        amount:true
+      }, 
+      where:{
+        Invoice:{
+          some:{
+            status:"PENDING"
+          }
+        }
+      }
+
+    }),
+
+
+    // Total Projects
+    prisma.project.count(),
+
+    // overdue invoice
+     prisma.mileStone.aggregate({
+      _sum:{
+        amount:true
+      }, 
+      where:{
+        Invoice:{
+          some:{
+            status:"OVERDUE"
+          }
+        }
+      }
+
+    }),
+
+    prisma.invoice.count({
+      where:{
+        status:"PENDING"
       }
     }),
 
-    // 🏗️Total Projects
-    prisma.project.count()
 
   ]);
 
@@ -83,9 +118,12 @@ export async function SummarisedData() {
 
     completedMilestones,
 
-    pendingMilestones,
+    pendingMilestones:pendingMilestones._sum.amount,
 
     totalProjects,
+
+       OverdueInvoices:OverdueInvoices._sum.amount,
+    PendingInvoice,
 
     completionRate: completionRate.toFixed(1)
   };
