@@ -1,9 +1,11 @@
+import { ProposalController } from "../controllers/proposalController";
 import { prisma } from "../prisma/client";
 
 export async function OverallKPIDashboardService() {
   const [
     totalService,
     activeServices,
+
     totalClients,
 
     totalRevenue,
@@ -22,13 +24,6 @@ export async function OverallKPIDashboardService() {
     progressMileStoneCount,
     PendingMileStoneCount,
 
-
-
-
-
-
-
-
     totalInvoices,
 
     paidInvoiceAmount, 
@@ -37,26 +32,38 @@ export async function OverallKPIDashboardService() {
     overdueInvoiceAmount, 
     completedInvoiceAmount,
 
+
+// ClientRequest KPI
     totalClientRequest,
+    PendingRequest,
+    OngoingRequest,
+    CompletedRequest,
+
+
+
+
+    // Projects KPI
 
     totalProjects,
 
     recentProjects,
 
 // count all pending invoice count
-pendingInvoiceCount
+pendingInvoiceCount,
 
 
-// payment collection rate
+//  Revision KPI
 
-// Outsanding payment
+proposalsCount,
 
-// Invoice status rate
+proposalsIncludedVersion,
+
 
 
 
 
   ] = await Promise.all([
+
     prisma.services.count(),
 
     prisma.services.count({
@@ -92,8 +99,7 @@ pendingInvoiceCount
     // Verions of proposal from negotiating
     prisma.proposalVersion.count(),
 
-
-
+  
     // MileStones
     prisma.mileStone.count(),
 
@@ -163,18 +169,47 @@ pendingInvoiceCount
     // CLIENT REQUEST COUNT
     prisma.clientRequest.count(),
 
+    prisma.clientRequest.count({
+  where: { request_status: "PENDING" }
+}),
+
+    prisma.clientRequest.count({
+  where: { request_status: "ONGOING" }
+}),
+
+prisma.clientRequest.count({
+  where: { request_status: "COMPLETED" }
+}),
+
     // total project
     prisma.project.count(),
+
+
 
     // recent projects
     prisma.project.findMany({
       select:{
 service:{
   select:{
-    ServiceName:true
+    ServiceName:true,
+    clientRequest:{
+      select:{
+        client:{
+          select:{
+            email:true,
+            phone:true
+          }
+        }
+
+      }
+
+    }
   }
+
+
 }
-      },
+   
+},
       orderBy:{
         createdAt:"desc"
       },
@@ -185,8 +220,17 @@ prisma.invoice.count({
   where:{
     status:"PENDING"
   }
-})
+}),
 
+prisma.proposal.count(),
+
+prisma.proposal.count({
+  where:{
+    versions:{
+      some:{}
+    }
+  }
+})
 
 
 
@@ -214,6 +258,20 @@ const oustandingRate =
     : ((pendingAmt + overdueAmt) / totalAmt) * 100;
 
 
+
+
+    // Reveison
+const revisionRate =
+  proposalsCount > 0
+    ? (proposalsIncludedVersion / proposalsCount) * 100
+    : 0;
+    
+
+    // Back Log 
+  const Requestbacklog = PendingRequest + OngoingRequest
+
+  const RequestBacklogRate = totalClientRequest ? (Requestbacklog / totalClientRequest) * 100 : 0
+
   return {
     totalService,
     activeServices,
@@ -239,7 +297,14 @@ const oustandingRate =
 
     // INVOICES
     totalInvoices,
-    totalClientRequest,
+   
+
+    // Client Request
+    totalClientRequest, 
+    PendingRequest,
+    OngoingRequest,
+    CompletedRequest,
+    
 
     paidInvoiceAmount: paidInvoiceAmount._sum.amount ?? 0,
     pendingInvoiceAmount: pendingInvoiceAmount._sum.amount ?? 0,
@@ -251,7 +316,11 @@ const oustandingRate =
     totalProjects,
 
     // recent projects
-    recentProjects:recentProjects[0].service.ServiceName,
+    // recentProjects:recentProjects[0].service.ServiceName,
+
+    recentProjects:recentProjects,
+    
+
     pendingInvoiceCount,
 
     ServicePerformance:ServicePerformance.toFixed(1),
@@ -260,7 +329,17 @@ const oustandingRate =
 
 paymentRate,
 
-oustandingRate
+oustandingRate,
+
+proposalsCount,
+
+proposalsIncludedVersion,
+
+revisionRate,
+
+Requestbacklog,
+
+RequestBacklogRate
 
   };
 }
