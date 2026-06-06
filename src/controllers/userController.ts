@@ -1,25 +1,33 @@
 import { Request, Response } from "express";
 import { UserService } from "../services/user.service";
 import { isHttpError } from "../services/errors";
+import { authMiddleware } from "../middleware/AutthenticationChecker";
 
 export const UserController = {
-async GetAllUsers(req: Request, res: Response) {
 
-    
+  
+  async GetAllUsers(req: Request, res: Response) {
   try {
+    const user = (req.user as any); // ✅ now fully typed
+
+    console.log("LOGGED IN USER:", user); // 👈 TEST POINT
+
     const result = await UserService.getAllUsers(req.query);
-   
-       return res.status(200).json({
-           message: "Users fetched successfully",
-           data: result.data,
-           total: result.total,
-       });
+
+    return res.status(200).json({
+      message: "Users fetched successfully",
+      data: result.data,
+      total: result.total,
+      requestedBy: user, // optional debug
+    });
+
   } catch (error: any) {
-      console.error("GET ALL USERS ERROR:", error);
-      return res.status(500).json({
-           message: "Failed to fetch users",
-           error: error.message,
-       });
+    console.error("GET ALL USERS ERROR:", error);
+
+    return res.status(500).json({
+      message: "Failed to fetch users",
+      error: error.message,
+    });
   }
 },
 

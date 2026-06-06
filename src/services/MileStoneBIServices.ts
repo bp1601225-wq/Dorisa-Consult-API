@@ -1,6 +1,7 @@
 import { prisma } from "../prisma/client";
+import { RoleBasedFetched } from "../utils/helperFunctions";
 
-export async function SummarisedData() {
+export async function SummarisedData(user?:any) {
 
   const [
     projectValue,
@@ -18,6 +19,10 @@ export async function SummarisedData() {
 
     //  Total Project Value for milestones
     prisma.mileStone.aggregate({
+
+where:{
+...RoleBasedFetched.ShowFinanceMilestoneFiltersByRoles(user)
+},
       _sum: {
         amount: true
       }
@@ -26,17 +31,22 @@ export async function SummarisedData() {
     //  Completed Value
     prisma.mileStone.aggregate({
       where: {
-        status: "COMPLETED"
+        status: "COMPLETED",
+        ...RoleBasedFetched.ShowFinanceMilestoneFiltersByRoles(user)
       },
       _sum: {
         amount: true
       }
     }),
 
+    
+
     //  Pending Value
     prisma.mileStone.aggregate({
       where: {
-        status: "PENDING"
+        status: "PENDING",
+        ...RoleBasedFetched.ShowFinanceMilestoneFiltersByRoles(user)
+
       },
       _sum: {
         amount: true
@@ -44,12 +54,15 @@ export async function SummarisedData() {
     }),
 
     // Total Milestones
-    prisma.mileStone.count(),
+ prisma.mileStone.count({
+  where: RoleBasedFetched.ShowFinanceMilestoneFiltersByRoles(user),
+}),
 
-    //  Completed Milestones
+    //  Completed Milestonesd
     prisma.mileStone.count({
       where: {
-        status: "COMPLETED"
+        status: "COMPLETED",
+        ...RoleBasedFetched.ShowFinanceMilestoneFiltersByRoles(user)
       }
     }),
 
@@ -63,7 +76,8 @@ export async function SummarisedData() {
           some:{
             status:"PENDING"
           }
-        }
+        },
+        ...RoleBasedFetched.ShowFinanceMilestoneFiltersByRoles(user)
       }
 
     }),
@@ -82,14 +96,17 @@ export async function SummarisedData() {
           some:{
             status:"OVERDUE"
           }
-        }
+        },
+        ...RoleBasedFetched.ShowFinanceMilestoneFiltersByRoles(user)
       }
 
     }),
 
     prisma.invoice.count({
       where:{
-        status:"PENDING"
+        status:"PENDING",
+         ...RoleBasedFetched.ShowFinanceMilestoneFiltersByRoles(user)
+
       }
     }),
 

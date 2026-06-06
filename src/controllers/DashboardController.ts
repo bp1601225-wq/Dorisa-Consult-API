@@ -5,7 +5,10 @@ export async function OverallKPIDashboardController(req:Request, res:Response) {
     
     try {
 
-const incomingData = await OverallKPIDashboardService()
+        const user = req.user
+
+        console.log(user)
+const incomingData = await OverallKPIDashboardService(user)
 
 return res.status(200).json({
     message:"Dashboard loaded",

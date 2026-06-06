@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
+import "./GlobalTypes";
 import { prisma } from "./prisma/client";
 import { globalErrorHandler } from "./middleware/errorhandler";
 import rolesRouter from "./routes/rolesRoutes";
@@ -15,6 +16,7 @@ import { ProjectRoutes } from "./routes/projectRoutes";
 import { NegotiatingRoute } from "./routes/negotiatingRoutes";
 import { MileStonesBIRoute } from "./routes/MileStoneBiRoutes";
 import { DashboardKPIRoute } from "./routes/DashboardKPIRoutes";
+import { authMiddleware } from "./middleware/AutthenticationChecker";
 const app = express();
 
 
@@ -42,10 +44,14 @@ app.get("/greet/:name", (req, res) => {
   res.json({ message: `Hello, ${req.params.name}!` });
 });
 
+app.use(`/${baseRoutes}`, AuthRouter)
+
+app.use(authMiddleware)
+
+
 //  Register all routes
 app.use(`/${baseRoutes}`, rolesRouter);
 app.use(`/${baseRoutes}`, ClientRouter);
-app.use(`/${baseRoutes}`, AuthRouter)
 app.use(`/${baseRoutes}`, userRoutes)
 app.use(`/${baseRoutes}`, servicesRoute)
 app.use(`/${baseRoutes}`, clientRequestRoute)
@@ -56,10 +62,9 @@ app.use(`/${baseRoutes}`, MileStonesBIRoute)
 app.use(`/${baseRoutes}`, DashboardKPIRoute)
 
 
-
+// Register all middle ware
+// app.use(authMiddleware)
  
-
-
 //  404 must be after routes
 app.use((_req, res) => {
   res.status(404).json({ error: "Route not found" });

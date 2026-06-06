@@ -1,6 +1,6 @@
-import {
-} from "../generated/prisma/client";
+import { Prisma } from "../generated/prisma/client";
 import { prisma } from "../prisma/client";
+import { RoleBasedFetched } from "../utils/helperFunctions";
 
 /**
  * `proposal.service.ts`
@@ -14,7 +14,7 @@ import { prisma } from "../prisma/client";
  */
 export const ProposalService = {
   
-  async GetAllProposals(){
+  async GetAllProposals(user?:any){
 
   return prisma.proposal.findMany({
 
@@ -23,6 +23,9 @@ export const ProposalService = {
 // status: "PENDING"
 //     },
 
+where:{
+...RoleBasedFetched.BuildProposalServiceWhere(user)
+},
 
 select: {
   id:true,

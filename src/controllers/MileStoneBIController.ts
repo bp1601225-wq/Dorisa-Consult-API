@@ -6,7 +6,8 @@ export async function  MileStonesSummarisedData (req:Request, res:Response){
 
     try {
 
-        const response = await SummarisedData()
+        const user = req.user
+        const response = await SummarisedData(user)
 
 return res.status(200).json({
     message:"Key metrics loaded",

@@ -1,6 +1,8 @@
 
 import {Router} from "express"
 import { ServiceController } from "../controllers/serviceController"
+import { authMiddleware } from "../middleware/AutthenticationChecker"
+import { AllowedRoles } from "../middleware/AllowedRoles"
 
 /**
  * `ServicesRoutes.ts`
@@ -15,10 +17,10 @@ import { ServiceController } from "../controllers/serviceController"
 
 export const servicesRoute = Router()
 
-servicesRoute.get("/get-all-services", ServiceController.getAllServices),
+servicesRoute.get("/get-all-services",   ServiceController.getAllServices),
 
-servicesRoute.post("/create-services", ServiceController.CreateServices )
- 
-servicesRoute.put("/update-services/:id", ServiceController.UpdateService)
+servicesRoute.post("/create-services",  authMiddleware, AllowedRoles("Admin"), ServiceController.CreateServices )
 
-servicesRoute.delete("/delete-services/:id", ServiceController.DeleteService)
+servicesRoute.put("/update-services/:id",  authMiddleware, AllowedRoles("Admin"), ServiceController.UpdateService)
+
+servicesRoute.delete("/delete-services/:id",  authMiddleware, AllowedRoles("Admin"), ServiceController.DeleteService)

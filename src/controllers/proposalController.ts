@@ -17,10 +17,15 @@ export const ProposalController = {
 
   // get all proposals
 
-  async fetchProposals(_req:Request, res:Response){
+  async fetchProposals(req:Request, res:Response){
 
 try {
-   const proposalsdata = await ProposalService.GetAllProposals()
+
+  const user = req.user
+   const proposalsdata = await ProposalService.GetAllProposals(user)
+
+
+
     return res.status(200).json({
       message: "proposas fetched successfully",
       data:proposalsdata

@@ -1,7 +1,7 @@
 import { prisma } from "../prisma/client";
 import { ClientRequestStatus } from "../generated/prisma/client";
 import { FilterBySearchTermTable } from "../utils/Filters";
-
+import { RoleBasedFetched } from "../utils/helperFunctions";
 
 /**
  * `ClientRequestService.ts`
@@ -25,7 +25,7 @@ const AllowedStatus: ClientRequestStatus[] = [
 export const clientRequestService = {
 
   // fetch all client requests
-  async getAllClientRequests(query?:any) {
+  async getAllClientRequests(query?:any, user?:any) {
 
   const search = query.search?.toString();
   const status = query.request_status?.toString().toUpperCase();
@@ -63,6 +63,8 @@ export const clientRequestService = {
  
 
 where: {
+
+  ...RoleBasedFetched.BuildReviewsWhere(user),
       
    request_status: status
         ? { in: [status] }
@@ -76,6 +78,14 @@ where: {
       }
 
   })
+
+
+
+
+
+
+
+
   },
 
   // client creates a service request

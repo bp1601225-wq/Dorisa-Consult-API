@@ -1,7 +1,14 @@
 import { ProposalController } from "../controllers/proposalController";
 import { prisma } from "../prisma/client";
+import { RoleBasedFetched } from "../utils/helperFunctions";
 
-export async function OverallKPIDashboardService() {
+
+
+// RoleBased Dashboard access
+
+export async function OverallKPIDashboardService(user?:any) {
+    const filters = RoleBasedFetched.BuildDashBoardFilters(user);
+  
   const [
     totalService,
     activeServices,
@@ -64,10 +71,15 @@ proposalsIncludedVersion,
 
   ] = await Promise.all([
 
-    prisma.services.count(),
+    prisma.services.count({
+      where: filters.services,
+    }),
 
     prisma.services.count({
-      where: { status: "ACTIVE" },
+      where: {
+        ...filters.services,
+        status: "ACTIVE",
+      },
     }),
 
     prisma.user.count({
@@ -80,19 +92,28 @@ proposalsIncludedVersion,
 
     prisma.mileStone.aggregate({
       _sum: { amount: true },
+      where: filters.mileStone,
     }),
 
 
     prisma.proposal.count({
-      where: { status: "APPROVED" },
+      where: {
+        ...filters.proposals,
+        status: "APPROVED",
+      },
     }),
 
     // Number of negotiation
-    prisma.negotiate.count(),
+    prisma.negotiate.count({
+      where: filters.negotiations,
+    }),
 
     //  Proposals under negotiation
     prisma.proposal.count({
-      where: { status: "NEGOTIATING" },
+      where: {
+        ...filters.proposals,
+        status: "NEGOTIATING",
+      },
     }),
 
 
@@ -101,28 +122,42 @@ proposalsIncludedVersion,
 
   
     // MileStones
-    prisma.mileStone.count(),
-
     prisma.mileStone.count({
-      where: { status: "COMPLETED" },
+      where: filters.mileStone,
     }),
 
     prisma.mileStone.count({
-      where: { status: "IN_PROGRESS" },
+      where: {
+        ...filters.mileStone,
+        status: "COMPLETED",
+      },
     }),
 
     prisma.mileStone.count({
-      where: { status: "PENDING" },
+      where: {
+        ...filters.mileStone,
+        status: "IN_PROGRESS",
+      },
+    }),
+
+    prisma.mileStone.count({
+      where: {
+        ...filters.mileStone,
+        status: "PENDING",
+      },
     }),
 
 
 
-    prisma.invoice.count(),
+    prisma.invoice.count({
+      where: filters.invoices,
+    }),
 
     // PAID AMOUNT
     prisma.mileStone.aggregate({
       _sum: { amount: true },
       where: {
+        ...filters.mileStone,
         Invoice: {
           some: { status: "PAID" },
         },
@@ -131,13 +166,17 @@ proposalsIncludedVersion,
 
     // OVERDUE INVOICE COUNT
     prisma.invoice.count({
-      where: { status: "OVERDUE" },
+      where: {
+        ...filters.invoices,
+        status: "OVERDUE",
+      },
     }),
 
     // PENDING AMOUNT
     prisma.mileStone.aggregate({
       _sum: { amount: true },
       where: {
+        ...filters.mileStone,
         Invoice: {
           some: { status: "PENDING" },
         },
@@ -148,6 +187,7 @@ proposalsIncludedVersion,
     prisma.mileStone.aggregate({
       _sum: { amount: true },
       where: {
+        ...filters.mileStone,
         Invoice: {
           some: { status: "OVERDUE" },
         },
@@ -157,37 +197,51 @@ proposalsIncludedVersion,
 
     // COMPLETED INVOICE AMOUNT
     prisma.mileStone.aggregate({
-      _sum:{
-        amount:true
-      }, where:{
-        status: "COMPLETED"
-      }
+      _sum: {
+        amount: true,
+      },
+      where: {
+        ...filters.mileStone,
+        status: "COMPLETED",
+      },
     }),
 
 
 
     // CLIENT REQUEST COUNT
-    prisma.clientRequest.count(),
+    prisma.clientRequest.count({
+      where: filters.clientRequests,
+    }),
 
     prisma.clientRequest.count({
-  where: { request_status: "PENDING" }
-}),
+      where: {
+        ...filters.clientRequests,
+        request_status: "PENDING",
+      },
+    }),
 
     prisma.clientRequest.count({
-  where: { request_status: "ONGOING" }
-}),
+      where: {
+        ...filters.clientRequests,
+        request_status: "ONGOING",
+      },
+    }),
 
-prisma.clientRequest.count({
-  where: { request_status: "COMPLETED" }
-}),
+    prisma.clientRequest.count({
+      where: {
+        ...filters.clientRequests,
+        request_status: "COMPLETED",
+      },
+    }),
 
     // total project
-    prisma.project.count(),
-
-
+    prisma.project.count({
+      where: { ...filters.projects },
+    }),
 
     // recent projects
     prisma.project.findMany({
+      where: filters.projects,
       select:{
 service:{
   select:{
@@ -200,9 +254,7 @@ service:{
             phone:true
           }
         }
-
       }
-
     }
   }
 
@@ -217,19 +269,23 @@ service:{
     }),
 
 prisma.invoice.count({
-  where:{
-    status:"PENDING"
-  }
+  where: {
+    ...filters.invoices,
+    status: "PENDING",
+  },
 }),
 
-prisma.proposal.count(),
+prisma.proposal.count({
+  where: filters.proposals,
+}),
 
 prisma.proposal.count({
-  where:{
-    versions:{
-      some:{}
-    }
-  }
+  where: {
+    ...filters.proposals,
+    versions: {
+      some: {},
+    },
+  },
 })
 
 

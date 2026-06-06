@@ -48,10 +48,12 @@ export const AuthService = {
       throw new HttpError(400, "Invalid credentials");
     }
 
+
+    // STORE token
     const token = jwt.sign(
       { id: user.id, email: user.email, role: user.role.name },
       JWT_SECRET,
-      { algorithm: "HS256", expiresIn: "15m" }
+      { algorithm: "HS256", expiresIn: "1d" }
     );
 
     const fullName =

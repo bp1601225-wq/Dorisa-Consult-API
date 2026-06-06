@@ -1,13 +1,15 @@
 import { Request, Response } from "express";
 import { projectService } from "../services/projectServices";
-import { InvoiceStatus } from "../generated/prisma/client";
 
 export const ProjectController = {
 
-  async GetAllProjects(_req: Request, res: Response) {
+  async GetAllProjects(req: Request, res: Response) {
     try {
+      const user = req.user
 
-      const fetchedData = await projectService.FetchAllProjects();
+
+      const fetchedData = await projectService.FetchAllProjects(user);
+
 
       return res.status(200).json({
         message: "All projects fetched successfully",
@@ -254,10 +256,13 @@ return res.status(200).json({
 },
 
 
-async GetAllInvoice(_req:Request, res:Response){
+async GetAllInvoice(req:Request, res:Response){
 
   try {
-    const AllInvoice = await projectService.getAllInvoice()
+
+    const user = req.user
+
+    const AllInvoice = await projectService.getAllInvoice(user)
 
     return res.status(200).json({
       message:"Invoice succesfully fetched",

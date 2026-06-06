@@ -1,9 +1,11 @@
 import express from "express"
 import { ProjectController } from "../controllers/ProjectController"
+import { authMiddleware } from "../middleware/AutthenticationChecker"
+import { AllowedRoles } from "../middleware/AllowedRoles"
 
 export const ProjectRoutes = express.Router()
 
-ProjectRoutes.get("/get-all-projects", ProjectController.GetAllProjects)
+ProjectRoutes.get("/get-all-projects", authMiddleware, ProjectController.GetAllProjects)
 
 ProjectRoutes.get("/get-projects-by-id/:id", ProjectController.getProjectById)
 
@@ -28,7 +30,7 @@ ProjectRoutes.patch("/update-milestone-routes/:id", ProjectController.UpdateMile
 ProjectRoutes.put("/update-project", ProjectController.updateProject)
 //  update project progress
 
-ProjectRoutes.patch("/update-project-progress/:id/progress", 
+ProjectRoutes.patch("/update-project-progress/:id/progress",  AllowedRoles("Admin"),
 
     ProjectController.updateProgressProject)
 
@@ -36,13 +38,16 @@ ProjectRoutes.patch("/update-project-progress/:id/progress",
 
 ProjectRoutes.post("/create-project-invoice", ProjectController.CreateInvoiceController)
 
-ProjectRoutes.get("/all-project-invoice", ProjectController.GetAllInvoice)
+
+
+// Finance KPI invoice
+ProjectRoutes.get("/all-project-invoice", authMiddleware, ProjectController.GetAllInvoice)
 
 // GetInvoiceByID 
 ProjectRoutes.get("/get-project-invoice-by-id/:id", ProjectController.GetInvoiceById)
 
 // update invoice status
 
-ProjectRoutes.patch("/update-invoice-status", ProjectController.UpdateInvoiceStatusController)
+ProjectRoutes.patch("/update-invoice-status", AllowedRoles("Admin"), ProjectController.UpdateInvoiceStatusController)
 
 

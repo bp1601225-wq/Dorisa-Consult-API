@@ -10,12 +10,14 @@ export const clientRequestController = {
   async getAllClientRequests(req: Request, res: Response) {
  
     const FilteredQuery = req.query as ParsedQs
+    const user = req.user as any
 
+    console.log(`user is`, user)
 
     console.log(`Request Query is`, FilteredQuery)
 
 
- const data = await clientRequestService.getAllClientRequests(FilteredQuery)
+ const data = await clientRequestService.getAllClientRequests(FilteredQuery, user)
  return res.status(200).json({
    message: "all request fetched succesfully",
    data:data

@@ -1,6 +1,7 @@
 import { Router } from "express";
 import type { RequestHandler } from "express";
 import { ProposalController } from "../controllers/proposalController";
+import { AllowedRoles } from "../middleware/AllowedRoles";
 
 export type ProposalControllerLike = {
   fetchProposals: RequestHandler;
@@ -20,13 +21,27 @@ export const registerProposalRoutes = (
 
   router.post("/create-proposal", controller.CreateProposals);
   router.post("/create-new-proposals", controller.CreateProposals);
-  router.post("/create-proposal-version", controller.CreateProposalsVersion);
+  router.post(
+    "/create-proposal-version",
+    AllowedRoles("Admin"),
+    controller.CreateProposalsVersion
+  );
 
-  router.put("/update-proposal/:id", controller.UpdateProposal);
-  router.patch("/proposal/:id/status", controller.ChangeProposalStatus);
+  router.put(
+    "/update-proposal/:id",
+    AllowedRoles("Admin"),
+    controller.UpdateProposal
+  );
+
+  router.patch(
+    "/proposal/:id/status",
+    AllowedRoles("Admin"),
+    controller.ChangeProposalStatus
+  );
 };
 
 export const ProposalRoute = Router();
+
 registerProposalRoutes(ProposalRoute, {
   fetchProposals: ProposalController.fetchProposals,
   CreateProposals: ProposalController.CreateProposals,

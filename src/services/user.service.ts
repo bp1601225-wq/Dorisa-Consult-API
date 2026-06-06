@@ -13,6 +13,8 @@ async getAllUsers(query: any) {
   const take = pageSize;
 
   const userPayLoad = await prisma.user.findMany({
+
+    
     select: {
       id: true,
       fullName: true,

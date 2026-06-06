@@ -2,13 +2,17 @@
 import { InvoiceStatus, MileStoneStatus } from "../generated/prisma/client";
   import { prisma } from "../prisma/client"
   import { response, Response } from "express";
+import { RoleBasedFetched } from "../utils/helperFunctions";
 
   export const projectService = {
 
-  async FetchAllProjects(){
+  async FetchAllProjects(user?:any){
 
   return prisma.project.findMany({
 
+where:{
+...RoleBasedFetched.BuildProjectServiceWhere(user)
+},
 
   select: {
   id:true,
@@ -338,6 +342,7 @@ return prisma.mileStone.findUnique({
           "Cannot create milestone: exceeds proposal contract value"
         );
       }
+      
 
       // 4. Create milestone
       const milestone = await tx.mileStone.create({
@@ -429,18 +434,12 @@ return prisma.mileStone.findUnique({
     });
   }
 
-
-
       return updatedMilestone;
     });
   },
 
 
   // Invoice Module
-
- 
-
-
 async dal(){
 
 },
@@ -486,8 +485,8 @@ async CreateInvoice(data: {
   });
 },
 
-  // read all invoice`
-  async getAllInvoice(){
+  // read all invoice
+  async getAllInvoice(user?:any){
 
     return prisma.invoice.findMany({
       select:{
@@ -529,6 +528,11 @@ async CreateInvoice(data: {
 
   
       },
+
+      where:{
+...RoleBasedFetched.ShowAllInvoice(user)
+      },
+
       orderBy:{
         createdAt:"asc"
       }
