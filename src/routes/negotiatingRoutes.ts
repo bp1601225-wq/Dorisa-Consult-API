@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import { NegotiatingController } from '../controllers/NegotiatingController';
-import { authMiddleware } from '../middleware/AutthenticationChecker';
 
 export const NegotiatingRoute = Router()
 

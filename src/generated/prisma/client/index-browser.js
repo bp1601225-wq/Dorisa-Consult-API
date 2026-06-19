@@ -232,6 +232,27 @@ exports.Prisma.InvoiceScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.TicketsScalarFieldEnum = {
+  id: 'id',
+  ticketNumber: 'ticketNumber',
+  userId: 'userId',
+  title: 'title',
+  description: 'description',
+  priority: 'priority',
+  status: 'status',
+  assignedTo: 'assignedTo',
+  projectId: 'projectId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TicketCommentsScalarFieldEnum = {
+  id: 'id',
+  message: 'message',
+  ticketId: 'ticketId',
+  userId: 'userId'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -303,6 +324,20 @@ exports.InvoiceStatus = exports.$Enums.InvoiceStatus = {
   OVERDUE: 'OVERDUE'
 };
 
+exports.TicketPriority = exports.$Enums.TicketPriority = {
+  HIGH: 'HIGH',
+  MEDIUM: 'MEDIUM',
+  LOW: 'LOW'
+};
+
+exports.TicketStatus = exports.$Enums.TicketStatus = {
+  OPEN: 'OPEN',
+  IN_PROGRESS: 'IN_PROGRESS',
+  WAITING_FOR_CLIENT: 'WAITING_FOR_CLIENT',
+  RESOLVED: 'RESOLVED',
+  CLOSED: 'CLOSED'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Role: 'Role',
@@ -313,7 +348,9 @@ exports.Prisma.ModelName = {
   Negotiate: 'Negotiate',
   Project: 'Project',
   MileStone: 'MileStone',
-  Invoice: 'Invoice'
+  Invoice: 'Invoice',
+  Tickets: 'Tickets',
+  TicketComments: 'TicketComments'
 };
 
 /**

@@ -63,6 +63,16 @@ export type MileStone = $Result.DefaultSelection<Prisma.$MileStonePayload>
  * 
  */
 export type Invoice = $Result.DefaultSelection<Prisma.$InvoicePayload>
+/**
+ * Model Tickets
+ * 
+ */
+export type Tickets = $Result.DefaultSelection<Prisma.$TicketsPayload>
+/**
+ * Model TicketComments
+ * 
+ */
+export type TicketComments = $Result.DefaultSelection<Prisma.$TicketCommentsPayload>
 
 /**
  * Enums
@@ -151,6 +161,26 @@ export const InvoiceStatus: {
 
 export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus]
 
+
+export const TicketPriority: {
+  HIGH: 'HIGH',
+  MEDIUM: 'MEDIUM',
+  LOW: 'LOW'
+};
+
+export type TicketPriority = (typeof TicketPriority)[keyof typeof TicketPriority]
+
+
+export const TicketStatus: {
+  OPEN: 'OPEN',
+  IN_PROGRESS: 'IN_PROGRESS',
+  WAITING_FOR_CLIENT: 'WAITING_FOR_CLIENT',
+  RESOLVED: 'RESOLVED',
+  CLOSED: 'CLOSED'
+};
+
+export type TicketStatus = (typeof TicketStatus)[keyof typeof TicketStatus]
+
 }
 
 export type UserTypeEnum = $Enums.UserTypeEnum
@@ -188,6 +218,14 @@ export const MileStoneStatus: typeof $Enums.MileStoneStatus
 export type InvoiceStatus = $Enums.InvoiceStatus
 
 export const InvoiceStatus: typeof $Enums.InvoiceStatus
+
+export type TicketPriority = $Enums.TicketPriority
+
+export const TicketPriority: typeof $Enums.TicketPriority
+
+export type TicketStatus = $Enums.TicketStatus
+
+export const TicketStatus: typeof $Enums.TicketStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -409,6 +447,26 @@ export class PrismaClient<
     * ```
     */
   get invoice(): Prisma.InvoiceDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.tickets`: Exposes CRUD operations for the **Tickets** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Tickets
+    * const tickets = await prisma.tickets.findMany()
+    * ```
+    */
+  get tickets(): Prisma.TicketsDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.ticketComments`: Exposes CRUD operations for the **TicketComments** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TicketComments
+    * const ticketComments = await prisma.ticketComments.findMany()
+    * ```
+    */
+  get ticketComments(): Prisma.TicketCommentsDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -852,7 +910,9 @@ export namespace Prisma {
     Negotiate: 'Negotiate',
     Project: 'Project',
     MileStone: 'MileStone',
-    Invoice: 'Invoice'
+    Invoice: 'Invoice',
+    Tickets: 'Tickets',
+    TicketComments: 'TicketComments'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -868,7 +928,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "role" | "services" | "clientRequest" | "proposal" | "proposalVersion" | "negotiate" | "project" | "mileStone" | "invoice"
+      modelProps: "user" | "role" | "services" | "clientRequest" | "proposal" | "proposalVersion" | "negotiate" | "project" | "mileStone" | "invoice" | "tickets" | "ticketComments"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1612,6 +1672,154 @@ export namespace Prisma {
           }
         }
       }
+      Tickets: {
+        payload: Prisma.$TicketsPayload<ExtArgs>
+        fields: Prisma.TicketsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TicketsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TicketsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketsPayload>
+          }
+          findFirst: {
+            args: Prisma.TicketsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TicketsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketsPayload>
+          }
+          findMany: {
+            args: Prisma.TicketsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketsPayload>[]
+          }
+          create: {
+            args: Prisma.TicketsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketsPayload>
+          }
+          createMany: {
+            args: Prisma.TicketsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TicketsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketsPayload>[]
+          }
+          delete: {
+            args: Prisma.TicketsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketsPayload>
+          }
+          update: {
+            args: Prisma.TicketsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketsPayload>
+          }
+          deleteMany: {
+            args: Prisma.TicketsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TicketsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TicketsUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketsPayload>[]
+          }
+          upsert: {
+            args: Prisma.TicketsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketsPayload>
+          }
+          aggregate: {
+            args: Prisma.TicketsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTickets>
+          }
+          groupBy: {
+            args: Prisma.TicketsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TicketsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TicketsCountArgs<ExtArgs>
+            result: $Utils.Optional<TicketsCountAggregateOutputType> | number
+          }
+        }
+      }
+      TicketComments: {
+        payload: Prisma.$TicketCommentsPayload<ExtArgs>
+        fields: Prisma.TicketCommentsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TicketCommentsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketCommentsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TicketCommentsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketCommentsPayload>
+          }
+          findFirst: {
+            args: Prisma.TicketCommentsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketCommentsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TicketCommentsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketCommentsPayload>
+          }
+          findMany: {
+            args: Prisma.TicketCommentsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketCommentsPayload>[]
+          }
+          create: {
+            args: Prisma.TicketCommentsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketCommentsPayload>
+          }
+          createMany: {
+            args: Prisma.TicketCommentsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TicketCommentsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketCommentsPayload>[]
+          }
+          delete: {
+            args: Prisma.TicketCommentsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketCommentsPayload>
+          }
+          update: {
+            args: Prisma.TicketCommentsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketCommentsPayload>
+          }
+          deleteMany: {
+            args: Prisma.TicketCommentsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TicketCommentsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TicketCommentsUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketCommentsPayload>[]
+          }
+          upsert: {
+            args: Prisma.TicketCommentsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TicketCommentsPayload>
+          }
+          aggregate: {
+            args: Prisma.TicketCommentsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTicketComments>
+          }
+          groupBy: {
+            args: Prisma.TicketCommentsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TicketCommentsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TicketCommentsCountArgs<ExtArgs>
+            result: $Utils.Optional<TicketCommentsCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1730,6 +1938,8 @@ export namespace Prisma {
     project?: ProjectOmit
     mileStone?: MileStoneOmit
     invoice?: InvoiceOmit
+    tickets?: TicketsOmit
+    ticketComments?: TicketCommentsOmit
   }
 
   /* Types for Logging */
@@ -1815,6 +2025,8 @@ export namespace Prisma {
     Proposal: number
     Negotiation: number
     project: number
+    tickets: number
+    comments: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1823,6 +2035,8 @@ export namespace Prisma {
     Proposal?: boolean | UserCountOutputTypeCountProposalArgs
     Negotiation?: boolean | UserCountOutputTypeCountNegotiationArgs
     project?: boolean | UserCountOutputTypeCountProjectArgs
+    tickets?: boolean | UserCountOutputTypeCountTicketsArgs
+    comments?: boolean | UserCountOutputTypeCountCommentsArgs
   }
 
   // Custom InputTypes
@@ -1869,6 +2083,20 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountProjectArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProjectWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountTicketsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TicketsWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCommentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TicketCommentsWhereInput
   }
 
 
@@ -2064,11 +2292,13 @@ export namespace Prisma {
    */
 
   export type ProjectCountOutputType = {
+    tickets: number
     MileStone: number
     Invoice: number
   }
 
   export type ProjectCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tickets?: boolean | ProjectCountOutputTypeCountTicketsArgs
     MileStone?: boolean | ProjectCountOutputTypeCountMileStoneArgs
     Invoice?: boolean | ProjectCountOutputTypeCountInvoiceArgs
   }
@@ -2082,6 +2312,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the ProjectCountOutputType
      */
     select?: ProjectCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ProjectCountOutputType without action
+   */
+  export type ProjectCountOutputTypeCountTicketsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TicketsWhereInput
   }
 
   /**
@@ -2127,6 +2364,37 @@ export namespace Prisma {
    */
   export type MileStoneCountOutputTypeCountInvoiceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: InvoiceWhereInput
+  }
+
+
+  /**
+   * Count Type TicketsCountOutputType
+   */
+
+  export type TicketsCountOutputType = {
+    comments: number
+  }
+
+  export type TicketsCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    comments?: boolean | TicketsCountOutputTypeCountCommentsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TicketsCountOutputType without action
+   */
+  export type TicketsCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TicketsCountOutputType
+     */
+    select?: TicketsCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TicketsCountOutputType without action
+   */
+  export type TicketsCountOutputTypeCountCommentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TicketCommentsWhereInput
   }
 
 
@@ -2392,6 +2660,8 @@ export namespace Prisma {
     Proposal?: boolean | User$ProposalArgs<ExtArgs>
     Negotiation?: boolean | User$NegotiationArgs<ExtArgs>
     project?: boolean | User$projectArgs<ExtArgs>
+    tickets?: boolean | User$ticketsArgs<ExtArgs>
+    comments?: boolean | User$commentsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -2462,6 +2732,8 @@ export namespace Prisma {
     Proposal?: boolean | User$ProposalArgs<ExtArgs>
     Negotiation?: boolean | User$NegotiationArgs<ExtArgs>
     project?: boolean | User$projectArgs<ExtArgs>
+    tickets?: boolean | User$ticketsArgs<ExtArgs>
+    comments?: boolean | User$commentsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2480,6 +2752,8 @@ export namespace Prisma {
       Proposal: Prisma.$ProposalPayload<ExtArgs>[]
       Negotiation: Prisma.$NegotiatePayload<ExtArgs>[]
       project: Prisma.$ProjectPayload<ExtArgs>[]
+      tickets: Prisma.$TicketsPayload<ExtArgs>[]
+      comments: Prisma.$TicketCommentsPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2898,6 +3172,8 @@ export namespace Prisma {
     Proposal<T extends User$ProposalArgs<ExtArgs> = {}>(args?: Subset<T, User$ProposalArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     Negotiation<T extends User$NegotiationArgs<ExtArgs> = {}>(args?: Subset<T, User$NegotiationArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NegotiatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     project<T extends User$projectArgs<ExtArgs> = {}>(args?: Subset<T, User$projectArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tickets<T extends User$ticketsArgs<ExtArgs> = {}>(args?: Subset<T, User$ticketsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TicketsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    comments<T extends User$commentsArgs<ExtArgs> = {}>(args?: Subset<T, User$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TicketCommentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3461,6 +3737,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProjectScalarFieldEnum | ProjectScalarFieldEnum[]
+  }
+
+  /**
+   * User.tickets
+   */
+  export type User$ticketsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tickets
+     */
+    select?: TicketsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tickets
+     */
+    omit?: TicketsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketsInclude<ExtArgs> | null
+    where?: TicketsWhereInput
+    orderBy?: TicketsOrderByWithRelationInput | TicketsOrderByWithRelationInput[]
+    cursor?: TicketsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TicketsScalarFieldEnum | TicketsScalarFieldEnum[]
+  }
+
+  /**
+   * User.comments
+   */
+  export type User$commentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TicketComments
+     */
+    select?: TicketCommentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TicketComments
+     */
+    omit?: TicketCommentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketCommentsInclude<ExtArgs> | null
+    where?: TicketCommentsWhereInput
+    orderBy?: TicketCommentsOrderByWithRelationInput | TicketCommentsOrderByWithRelationInput[]
+    cursor?: TicketCommentsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TicketCommentsScalarFieldEnum | TicketCommentsScalarFieldEnum[]
   }
 
   /**
@@ -10741,6 +11065,7 @@ export namespace Prisma {
     service?: boolean | ServicesDefaultArgs<ExtArgs>
     proposal?: boolean | ProposalDefaultArgs<ExtArgs>
     client?: boolean | UserDefaultArgs<ExtArgs>
+    tickets?: boolean | Project$ticketsArgs<ExtArgs>
     MileStone?: boolean | Project$MileStoneArgs<ExtArgs>
     Invoice?: boolean | Project$InvoiceArgs<ExtArgs>
     _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
@@ -10802,6 +11127,7 @@ export namespace Prisma {
     service?: boolean | ServicesDefaultArgs<ExtArgs>
     proposal?: boolean | ProposalDefaultArgs<ExtArgs>
     client?: boolean | UserDefaultArgs<ExtArgs>
+    tickets?: boolean | Project$ticketsArgs<ExtArgs>
     MileStone?: boolean | Project$MileStoneArgs<ExtArgs>
     Invoice?: boolean | Project$InvoiceArgs<ExtArgs>
     _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
@@ -10826,6 +11152,7 @@ export namespace Prisma {
       service: Prisma.$ServicesPayload<ExtArgs>
       proposal: Prisma.$ProposalPayload<ExtArgs>
       client: Prisma.$UserPayload<ExtArgs>
+      tickets: Prisma.$TicketsPayload<ExtArgs>[]
       MileStone: Prisma.$MileStonePayload<ExtArgs>[]
       Invoice: Prisma.$InvoicePayload<ExtArgs>[]
     }
@@ -11239,6 +11566,7 @@ export namespace Prisma {
     service<T extends ServicesDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ServicesDefaultArgs<ExtArgs>>): Prisma__ServicesClient<$Result.GetResult<Prisma.$ServicesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     proposal<T extends ProposalDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProposalDefaultArgs<ExtArgs>>): Prisma__ProposalClient<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     client<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    tickets<T extends Project$ticketsArgs<ExtArgs> = {}>(args?: Subset<T, Project$ticketsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TicketsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     MileStone<T extends Project$MileStoneArgs<ExtArgs> = {}>(args?: Subset<T, Project$MileStoneArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MileStonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     Invoice<T extends Project$InvoiceArgs<ExtArgs> = {}>(args?: Subset<T, Project$InvoiceArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -11679,6 +12007,30 @@ export namespace Prisma {
      * Limit how many Projects to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Project.tickets
+   */
+  export type Project$ticketsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tickets
+     */
+    select?: TicketsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tickets
+     */
+    omit?: TicketsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketsInclude<ExtArgs> | null
+    where?: TicketsWhereInput
+    orderBy?: TicketsOrderByWithRelationInput | TicketsOrderByWithRelationInput[]
+    cursor?: TicketsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TicketsScalarFieldEnum | TicketsScalarFieldEnum[]
   }
 
   /**
@@ -13986,6 +14338,2281 @@ export namespace Prisma {
 
 
   /**
+   * Model Tickets
+   */
+
+  export type AggregateTickets = {
+    _count: TicketsCountAggregateOutputType | null
+    _min: TicketsMinAggregateOutputType | null
+    _max: TicketsMaxAggregateOutputType | null
+  }
+
+  export type TicketsMinAggregateOutputType = {
+    id: string | null
+    ticketNumber: string | null
+    userId: string | null
+    title: string | null
+    description: string | null
+    priority: $Enums.TicketPriority | null
+    status: $Enums.TicketStatus | null
+    assignedTo: string | null
+    projectId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TicketsMaxAggregateOutputType = {
+    id: string | null
+    ticketNumber: string | null
+    userId: string | null
+    title: string | null
+    description: string | null
+    priority: $Enums.TicketPriority | null
+    status: $Enums.TicketStatus | null
+    assignedTo: string | null
+    projectId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TicketsCountAggregateOutputType = {
+    id: number
+    ticketNumber: number
+    userId: number
+    title: number
+    description: number
+    priority: number
+    status: number
+    assignedTo: number
+    projectId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TicketsMinAggregateInputType = {
+    id?: true
+    ticketNumber?: true
+    userId?: true
+    title?: true
+    description?: true
+    priority?: true
+    status?: true
+    assignedTo?: true
+    projectId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TicketsMaxAggregateInputType = {
+    id?: true
+    ticketNumber?: true
+    userId?: true
+    title?: true
+    description?: true
+    priority?: true
+    status?: true
+    assignedTo?: true
+    projectId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TicketsCountAggregateInputType = {
+    id?: true
+    ticketNumber?: true
+    userId?: true
+    title?: true
+    description?: true
+    priority?: true
+    status?: true
+    assignedTo?: true
+    projectId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TicketsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Tickets to aggregate.
+     */
+    where?: TicketsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tickets to fetch.
+     */
+    orderBy?: TicketsOrderByWithRelationInput | TicketsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TicketsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tickets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tickets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Tickets
+    **/
+    _count?: true | TicketsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TicketsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TicketsMaxAggregateInputType
+  }
+
+  export type GetTicketsAggregateType<T extends TicketsAggregateArgs> = {
+        [P in keyof T & keyof AggregateTickets]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTickets[P]>
+      : GetScalarType<T[P], AggregateTickets[P]>
+  }
+
+
+
+
+  export type TicketsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TicketsWhereInput
+    orderBy?: TicketsOrderByWithAggregationInput | TicketsOrderByWithAggregationInput[]
+    by: TicketsScalarFieldEnum[] | TicketsScalarFieldEnum
+    having?: TicketsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TicketsCountAggregateInputType | true
+    _min?: TicketsMinAggregateInputType
+    _max?: TicketsMaxAggregateInputType
+  }
+
+  export type TicketsGroupByOutputType = {
+    id: string
+    ticketNumber: string
+    userId: string
+    title: string
+    description: string
+    priority: $Enums.TicketPriority
+    status: $Enums.TicketStatus
+    assignedTo: string | null
+    projectId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: TicketsCountAggregateOutputType | null
+    _min: TicketsMinAggregateOutputType | null
+    _max: TicketsMaxAggregateOutputType | null
+  }
+
+  type GetTicketsGroupByPayload<T extends TicketsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TicketsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TicketsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TicketsGroupByOutputType[P]>
+            : GetScalarType<T[P], TicketsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TicketsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ticketNumber?: boolean
+    userId?: boolean
+    title?: boolean
+    description?: boolean
+    priority?: boolean
+    status?: boolean
+    assignedTo?: boolean
+    projectId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | Tickets$userArgs<ExtArgs>
+    project?: boolean | Tickets$projectArgs<ExtArgs>
+    comments?: boolean | Tickets$commentsArgs<ExtArgs>
+    _count?: boolean | TicketsCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tickets"]>
+
+  export type TicketsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ticketNumber?: boolean
+    userId?: boolean
+    title?: boolean
+    description?: boolean
+    priority?: boolean
+    status?: boolean
+    assignedTo?: boolean
+    projectId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | Tickets$userArgs<ExtArgs>
+    project?: boolean | Tickets$projectArgs<ExtArgs>
+  }, ExtArgs["result"]["tickets"]>
+
+  export type TicketsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ticketNumber?: boolean
+    userId?: boolean
+    title?: boolean
+    description?: boolean
+    priority?: boolean
+    status?: boolean
+    assignedTo?: boolean
+    projectId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | Tickets$userArgs<ExtArgs>
+    project?: boolean | Tickets$projectArgs<ExtArgs>
+  }, ExtArgs["result"]["tickets"]>
+
+  export type TicketsSelectScalar = {
+    id?: boolean
+    ticketNumber?: boolean
+    userId?: boolean
+    title?: boolean
+    description?: boolean
+    priority?: boolean
+    status?: boolean
+    assignedTo?: boolean
+    projectId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TicketsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ticketNumber" | "userId" | "title" | "description" | "priority" | "status" | "assignedTo" | "projectId" | "createdAt" | "updatedAt", ExtArgs["result"]["tickets"]>
+  export type TicketsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | Tickets$userArgs<ExtArgs>
+    project?: boolean | Tickets$projectArgs<ExtArgs>
+    comments?: boolean | Tickets$commentsArgs<ExtArgs>
+    _count?: boolean | TicketsCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type TicketsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | Tickets$userArgs<ExtArgs>
+    project?: boolean | Tickets$projectArgs<ExtArgs>
+  }
+  export type TicketsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | Tickets$userArgs<ExtArgs>
+    project?: boolean | Tickets$projectArgs<ExtArgs>
+  }
+
+  export type $TicketsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Tickets"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs> | null
+      project: Prisma.$ProjectPayload<ExtArgs> | null
+      comments: Prisma.$TicketCommentsPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      ticketNumber: string
+      userId: string
+      title: string
+      description: string
+      priority: $Enums.TicketPriority
+      status: $Enums.TicketStatus
+      assignedTo: string | null
+      projectId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["tickets"]>
+    composites: {}
+  }
+
+  type TicketsGetPayload<S extends boolean | null | undefined | TicketsDefaultArgs> = $Result.GetResult<Prisma.$TicketsPayload, S>
+
+  type TicketsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TicketsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TicketsCountAggregateInputType | true
+    }
+
+  export interface TicketsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Tickets'], meta: { name: 'Tickets' } }
+    /**
+     * Find zero or one Tickets that matches the filter.
+     * @param {TicketsFindUniqueArgs} args - Arguments to find a Tickets
+     * @example
+     * // Get one Tickets
+     * const tickets = await prisma.tickets.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TicketsFindUniqueArgs>(args: SelectSubset<T, TicketsFindUniqueArgs<ExtArgs>>): Prisma__TicketsClient<$Result.GetResult<Prisma.$TicketsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Tickets that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TicketsFindUniqueOrThrowArgs} args - Arguments to find a Tickets
+     * @example
+     * // Get one Tickets
+     * const tickets = await prisma.tickets.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TicketsFindUniqueOrThrowArgs>(args: SelectSubset<T, TicketsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TicketsClient<$Result.GetResult<Prisma.$TicketsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Tickets that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TicketsFindFirstArgs} args - Arguments to find a Tickets
+     * @example
+     * // Get one Tickets
+     * const tickets = await prisma.tickets.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TicketsFindFirstArgs>(args?: SelectSubset<T, TicketsFindFirstArgs<ExtArgs>>): Prisma__TicketsClient<$Result.GetResult<Prisma.$TicketsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Tickets that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TicketsFindFirstOrThrowArgs} args - Arguments to find a Tickets
+     * @example
+     * // Get one Tickets
+     * const tickets = await prisma.tickets.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TicketsFindFirstOrThrowArgs>(args?: SelectSubset<T, TicketsFindFirstOrThrowArgs<ExtArgs>>): Prisma__TicketsClient<$Result.GetResult<Prisma.$TicketsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Tickets that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TicketsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Tickets
+     * const tickets = await prisma.tickets.findMany()
+     * 
+     * // Get first 10 Tickets
+     * const tickets = await prisma.tickets.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const ticketsWithIdOnly = await prisma.tickets.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TicketsFindManyArgs>(args?: SelectSubset<T, TicketsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TicketsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Tickets.
+     * @param {TicketsCreateArgs} args - Arguments to create a Tickets.
+     * @example
+     * // Create one Tickets
+     * const Tickets = await prisma.tickets.create({
+     *   data: {
+     *     // ... data to create a Tickets
+     *   }
+     * })
+     * 
+     */
+    create<T extends TicketsCreateArgs>(args: SelectSubset<T, TicketsCreateArgs<ExtArgs>>): Prisma__TicketsClient<$Result.GetResult<Prisma.$TicketsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Tickets.
+     * @param {TicketsCreateManyArgs} args - Arguments to create many Tickets.
+     * @example
+     * // Create many Tickets
+     * const tickets = await prisma.tickets.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TicketsCreateManyArgs>(args?: SelectSubset<T, TicketsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Tickets and returns the data saved in the database.
+     * @param {TicketsCreateManyAndReturnArgs} args - Arguments to create many Tickets.
+     * @example
+     * // Create many Tickets
+     * const tickets = await prisma.tickets.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Tickets and only return the `id`
+     * const ticketsWithIdOnly = await prisma.tickets.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TicketsCreateManyAndReturnArgs>(args?: SelectSubset<T, TicketsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TicketsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Tickets.
+     * @param {TicketsDeleteArgs} args - Arguments to delete one Tickets.
+     * @example
+     * // Delete one Tickets
+     * const Tickets = await prisma.tickets.delete({
+     *   where: {
+     *     // ... filter to delete one Tickets
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TicketsDeleteArgs>(args: SelectSubset<T, TicketsDeleteArgs<ExtArgs>>): Prisma__TicketsClient<$Result.GetResult<Prisma.$TicketsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Tickets.
+     * @param {TicketsUpdateArgs} args - Arguments to update one Tickets.
+     * @example
+     * // Update one Tickets
+     * const tickets = await prisma.tickets.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TicketsUpdateArgs>(args: SelectSubset<T, TicketsUpdateArgs<ExtArgs>>): Prisma__TicketsClient<$Result.GetResult<Prisma.$TicketsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Tickets.
+     * @param {TicketsDeleteManyArgs} args - Arguments to filter Tickets to delete.
+     * @example
+     * // Delete a few Tickets
+     * const { count } = await prisma.tickets.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TicketsDeleteManyArgs>(args?: SelectSubset<T, TicketsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Tickets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TicketsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Tickets
+     * const tickets = await prisma.tickets.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TicketsUpdateManyArgs>(args: SelectSubset<T, TicketsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Tickets and returns the data updated in the database.
+     * @param {TicketsUpdateManyAndReturnArgs} args - Arguments to update many Tickets.
+     * @example
+     * // Update many Tickets
+     * const tickets = await prisma.tickets.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Tickets and only return the `id`
+     * const ticketsWithIdOnly = await prisma.tickets.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TicketsUpdateManyAndReturnArgs>(args: SelectSubset<T, TicketsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TicketsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Tickets.
+     * @param {TicketsUpsertArgs} args - Arguments to update or create a Tickets.
+     * @example
+     * // Update or create a Tickets
+     * const tickets = await prisma.tickets.upsert({
+     *   create: {
+     *     // ... data to create a Tickets
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Tickets we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TicketsUpsertArgs>(args: SelectSubset<T, TicketsUpsertArgs<ExtArgs>>): Prisma__TicketsClient<$Result.GetResult<Prisma.$TicketsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Tickets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TicketsCountArgs} args - Arguments to filter Tickets to count.
+     * @example
+     * // Count the number of Tickets
+     * const count = await prisma.tickets.count({
+     *   where: {
+     *     // ... the filter for the Tickets we want to count
+     *   }
+     * })
+    **/
+    count<T extends TicketsCountArgs>(
+      args?: Subset<T, TicketsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TicketsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Tickets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TicketsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TicketsAggregateArgs>(args: Subset<T, TicketsAggregateArgs>): Prisma.PrismaPromise<GetTicketsAggregateType<T>>
+
+    /**
+     * Group by Tickets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TicketsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TicketsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TicketsGroupByArgs['orderBy'] }
+        : { orderBy?: TicketsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TicketsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTicketsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Tickets model
+   */
+  readonly fields: TicketsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Tickets.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TicketsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends Tickets$userArgs<ExtArgs> = {}>(args?: Subset<T, Tickets$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    project<T extends Tickets$projectArgs<ExtArgs> = {}>(args?: Subset<T, Tickets$projectArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    comments<T extends Tickets$commentsArgs<ExtArgs> = {}>(args?: Subset<T, Tickets$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TicketCommentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Tickets model
+   */
+  interface TicketsFieldRefs {
+    readonly id: FieldRef<"Tickets", 'String'>
+    readonly ticketNumber: FieldRef<"Tickets", 'String'>
+    readonly userId: FieldRef<"Tickets", 'String'>
+    readonly title: FieldRef<"Tickets", 'String'>
+    readonly description: FieldRef<"Tickets", 'String'>
+    readonly priority: FieldRef<"Tickets", 'TicketPriority'>
+    readonly status: FieldRef<"Tickets", 'TicketStatus'>
+    readonly assignedTo: FieldRef<"Tickets", 'String'>
+    readonly projectId: FieldRef<"Tickets", 'String'>
+    readonly createdAt: FieldRef<"Tickets", 'DateTime'>
+    readonly updatedAt: FieldRef<"Tickets", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Tickets findUnique
+   */
+  export type TicketsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tickets
+     */
+    select?: TicketsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tickets
+     */
+    omit?: TicketsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketsInclude<ExtArgs> | null
+    /**
+     * Filter, which Tickets to fetch.
+     */
+    where: TicketsWhereUniqueInput
+  }
+
+  /**
+   * Tickets findUniqueOrThrow
+   */
+  export type TicketsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tickets
+     */
+    select?: TicketsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tickets
+     */
+    omit?: TicketsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketsInclude<ExtArgs> | null
+    /**
+     * Filter, which Tickets to fetch.
+     */
+    where: TicketsWhereUniqueInput
+  }
+
+  /**
+   * Tickets findFirst
+   */
+  export type TicketsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tickets
+     */
+    select?: TicketsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tickets
+     */
+    omit?: TicketsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketsInclude<ExtArgs> | null
+    /**
+     * Filter, which Tickets to fetch.
+     */
+    where?: TicketsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tickets to fetch.
+     */
+    orderBy?: TicketsOrderByWithRelationInput | TicketsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Tickets.
+     */
+    cursor?: TicketsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tickets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tickets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Tickets.
+     */
+    distinct?: TicketsScalarFieldEnum | TicketsScalarFieldEnum[]
+  }
+
+  /**
+   * Tickets findFirstOrThrow
+   */
+  export type TicketsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tickets
+     */
+    select?: TicketsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tickets
+     */
+    omit?: TicketsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketsInclude<ExtArgs> | null
+    /**
+     * Filter, which Tickets to fetch.
+     */
+    where?: TicketsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tickets to fetch.
+     */
+    orderBy?: TicketsOrderByWithRelationInput | TicketsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Tickets.
+     */
+    cursor?: TicketsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tickets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tickets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Tickets.
+     */
+    distinct?: TicketsScalarFieldEnum | TicketsScalarFieldEnum[]
+  }
+
+  /**
+   * Tickets findMany
+   */
+  export type TicketsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tickets
+     */
+    select?: TicketsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tickets
+     */
+    omit?: TicketsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketsInclude<ExtArgs> | null
+    /**
+     * Filter, which Tickets to fetch.
+     */
+    where?: TicketsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tickets to fetch.
+     */
+    orderBy?: TicketsOrderByWithRelationInput | TicketsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Tickets.
+     */
+    cursor?: TicketsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tickets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tickets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Tickets.
+     */
+    distinct?: TicketsScalarFieldEnum | TicketsScalarFieldEnum[]
+  }
+
+  /**
+   * Tickets create
+   */
+  export type TicketsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tickets
+     */
+    select?: TicketsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tickets
+     */
+    omit?: TicketsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketsInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Tickets.
+     */
+    data: XOR<TicketsCreateInput, TicketsUncheckedCreateInput>
+  }
+
+  /**
+   * Tickets createMany
+   */
+  export type TicketsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Tickets.
+     */
+    data: TicketsCreateManyInput | TicketsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Tickets createManyAndReturn
+   */
+  export type TicketsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tickets
+     */
+    select?: TicketsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tickets
+     */
+    omit?: TicketsOmit<ExtArgs> | null
+    /**
+     * The data used to create many Tickets.
+     */
+    data: TicketsCreateManyInput | TicketsCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketsIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Tickets update
+   */
+  export type TicketsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tickets
+     */
+    select?: TicketsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tickets
+     */
+    omit?: TicketsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketsInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Tickets.
+     */
+    data: XOR<TicketsUpdateInput, TicketsUncheckedUpdateInput>
+    /**
+     * Choose, which Tickets to update.
+     */
+    where: TicketsWhereUniqueInput
+  }
+
+  /**
+   * Tickets updateMany
+   */
+  export type TicketsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Tickets.
+     */
+    data: XOR<TicketsUpdateManyMutationInput, TicketsUncheckedUpdateManyInput>
+    /**
+     * Filter which Tickets to update
+     */
+    where?: TicketsWhereInput
+    /**
+     * Limit how many Tickets to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Tickets updateManyAndReturn
+   */
+  export type TicketsUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tickets
+     */
+    select?: TicketsSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tickets
+     */
+    omit?: TicketsOmit<ExtArgs> | null
+    /**
+     * The data used to update Tickets.
+     */
+    data: XOR<TicketsUpdateManyMutationInput, TicketsUncheckedUpdateManyInput>
+    /**
+     * Filter which Tickets to update
+     */
+    where?: TicketsWhereInput
+    /**
+     * Limit how many Tickets to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketsIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Tickets upsert
+   */
+  export type TicketsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tickets
+     */
+    select?: TicketsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tickets
+     */
+    omit?: TicketsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketsInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Tickets to update in case it exists.
+     */
+    where: TicketsWhereUniqueInput
+    /**
+     * In case the Tickets found by the `where` argument doesn't exist, create a new Tickets with this data.
+     */
+    create: XOR<TicketsCreateInput, TicketsUncheckedCreateInput>
+    /**
+     * In case the Tickets was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TicketsUpdateInput, TicketsUncheckedUpdateInput>
+  }
+
+  /**
+   * Tickets delete
+   */
+  export type TicketsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tickets
+     */
+    select?: TicketsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tickets
+     */
+    omit?: TicketsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketsInclude<ExtArgs> | null
+    /**
+     * Filter which Tickets to delete.
+     */
+    where: TicketsWhereUniqueInput
+  }
+
+  /**
+   * Tickets deleteMany
+   */
+  export type TicketsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Tickets to delete
+     */
+    where?: TicketsWhereInput
+    /**
+     * Limit how many Tickets to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Tickets.user
+   */
+  export type Tickets$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * Tickets.project
+   */
+  export type Tickets$projectArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    where?: ProjectWhereInput
+  }
+
+  /**
+   * Tickets.comments
+   */
+  export type Tickets$commentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TicketComments
+     */
+    select?: TicketCommentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TicketComments
+     */
+    omit?: TicketCommentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketCommentsInclude<ExtArgs> | null
+    where?: TicketCommentsWhereInput
+    orderBy?: TicketCommentsOrderByWithRelationInput | TicketCommentsOrderByWithRelationInput[]
+    cursor?: TicketCommentsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TicketCommentsScalarFieldEnum | TicketCommentsScalarFieldEnum[]
+  }
+
+  /**
+   * Tickets without action
+   */
+  export type TicketsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tickets
+     */
+    select?: TicketsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tickets
+     */
+    omit?: TicketsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketsInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TicketComments
+   */
+
+  export type AggregateTicketComments = {
+    _count: TicketCommentsCountAggregateOutputType | null
+    _min: TicketCommentsMinAggregateOutputType | null
+    _max: TicketCommentsMaxAggregateOutputType | null
+  }
+
+  export type TicketCommentsMinAggregateOutputType = {
+    id: string | null
+    message: string | null
+    ticketId: string | null
+    userId: string | null
+  }
+
+  export type TicketCommentsMaxAggregateOutputType = {
+    id: string | null
+    message: string | null
+    ticketId: string | null
+    userId: string | null
+  }
+
+  export type TicketCommentsCountAggregateOutputType = {
+    id: number
+    message: number
+    ticketId: number
+    userId: number
+    _all: number
+  }
+
+
+  export type TicketCommentsMinAggregateInputType = {
+    id?: true
+    message?: true
+    ticketId?: true
+    userId?: true
+  }
+
+  export type TicketCommentsMaxAggregateInputType = {
+    id?: true
+    message?: true
+    ticketId?: true
+    userId?: true
+  }
+
+  export type TicketCommentsCountAggregateInputType = {
+    id?: true
+    message?: true
+    ticketId?: true
+    userId?: true
+    _all?: true
+  }
+
+  export type TicketCommentsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TicketComments to aggregate.
+     */
+    where?: TicketCommentsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TicketComments to fetch.
+     */
+    orderBy?: TicketCommentsOrderByWithRelationInput | TicketCommentsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TicketCommentsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TicketComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TicketComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TicketComments
+    **/
+    _count?: true | TicketCommentsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TicketCommentsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TicketCommentsMaxAggregateInputType
+  }
+
+  export type GetTicketCommentsAggregateType<T extends TicketCommentsAggregateArgs> = {
+        [P in keyof T & keyof AggregateTicketComments]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTicketComments[P]>
+      : GetScalarType<T[P], AggregateTicketComments[P]>
+  }
+
+
+
+
+  export type TicketCommentsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TicketCommentsWhereInput
+    orderBy?: TicketCommentsOrderByWithAggregationInput | TicketCommentsOrderByWithAggregationInput[]
+    by: TicketCommentsScalarFieldEnum[] | TicketCommentsScalarFieldEnum
+    having?: TicketCommentsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TicketCommentsCountAggregateInputType | true
+    _min?: TicketCommentsMinAggregateInputType
+    _max?: TicketCommentsMaxAggregateInputType
+  }
+
+  export type TicketCommentsGroupByOutputType = {
+    id: string
+    message: string
+    ticketId: string
+    userId: string
+    _count: TicketCommentsCountAggregateOutputType | null
+    _min: TicketCommentsMinAggregateOutputType | null
+    _max: TicketCommentsMaxAggregateOutputType | null
+  }
+
+  type GetTicketCommentsGroupByPayload<T extends TicketCommentsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TicketCommentsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TicketCommentsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TicketCommentsGroupByOutputType[P]>
+            : GetScalarType<T[P], TicketCommentsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TicketCommentsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    message?: boolean
+    ticketId?: boolean
+    userId?: boolean
+    tickets?: boolean | TicketsDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ticketComments"]>
+
+  export type TicketCommentsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    message?: boolean
+    ticketId?: boolean
+    userId?: boolean
+    tickets?: boolean | TicketsDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ticketComments"]>
+
+  export type TicketCommentsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    message?: boolean
+    ticketId?: boolean
+    userId?: boolean
+    tickets?: boolean | TicketsDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ticketComments"]>
+
+  export type TicketCommentsSelectScalar = {
+    id?: boolean
+    message?: boolean
+    ticketId?: boolean
+    userId?: boolean
+  }
+
+  export type TicketCommentsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "message" | "ticketId" | "userId", ExtArgs["result"]["ticketComments"]>
+  export type TicketCommentsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tickets?: boolean | TicketsDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type TicketCommentsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tickets?: boolean | TicketsDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type TicketCommentsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tickets?: boolean | TicketsDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $TicketCommentsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TicketComments"
+    objects: {
+      tickets: Prisma.$TicketsPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      message: string
+      ticketId: string
+      userId: string
+    }, ExtArgs["result"]["ticketComments"]>
+    composites: {}
+  }
+
+  type TicketCommentsGetPayload<S extends boolean | null | undefined | TicketCommentsDefaultArgs> = $Result.GetResult<Prisma.$TicketCommentsPayload, S>
+
+  type TicketCommentsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TicketCommentsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TicketCommentsCountAggregateInputType | true
+    }
+
+  export interface TicketCommentsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TicketComments'], meta: { name: 'TicketComments' } }
+    /**
+     * Find zero or one TicketComments that matches the filter.
+     * @param {TicketCommentsFindUniqueArgs} args - Arguments to find a TicketComments
+     * @example
+     * // Get one TicketComments
+     * const ticketComments = await prisma.ticketComments.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TicketCommentsFindUniqueArgs>(args: SelectSubset<T, TicketCommentsFindUniqueArgs<ExtArgs>>): Prisma__TicketCommentsClient<$Result.GetResult<Prisma.$TicketCommentsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TicketComments that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TicketCommentsFindUniqueOrThrowArgs} args - Arguments to find a TicketComments
+     * @example
+     * // Get one TicketComments
+     * const ticketComments = await prisma.ticketComments.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TicketCommentsFindUniqueOrThrowArgs>(args: SelectSubset<T, TicketCommentsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TicketCommentsClient<$Result.GetResult<Prisma.$TicketCommentsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TicketComments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TicketCommentsFindFirstArgs} args - Arguments to find a TicketComments
+     * @example
+     * // Get one TicketComments
+     * const ticketComments = await prisma.ticketComments.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TicketCommentsFindFirstArgs>(args?: SelectSubset<T, TicketCommentsFindFirstArgs<ExtArgs>>): Prisma__TicketCommentsClient<$Result.GetResult<Prisma.$TicketCommentsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TicketComments that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TicketCommentsFindFirstOrThrowArgs} args - Arguments to find a TicketComments
+     * @example
+     * // Get one TicketComments
+     * const ticketComments = await prisma.ticketComments.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TicketCommentsFindFirstOrThrowArgs>(args?: SelectSubset<T, TicketCommentsFindFirstOrThrowArgs<ExtArgs>>): Prisma__TicketCommentsClient<$Result.GetResult<Prisma.$TicketCommentsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TicketComments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TicketCommentsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TicketComments
+     * const ticketComments = await prisma.ticketComments.findMany()
+     * 
+     * // Get first 10 TicketComments
+     * const ticketComments = await prisma.ticketComments.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const ticketCommentsWithIdOnly = await prisma.ticketComments.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TicketCommentsFindManyArgs>(args?: SelectSubset<T, TicketCommentsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TicketCommentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TicketComments.
+     * @param {TicketCommentsCreateArgs} args - Arguments to create a TicketComments.
+     * @example
+     * // Create one TicketComments
+     * const TicketComments = await prisma.ticketComments.create({
+     *   data: {
+     *     // ... data to create a TicketComments
+     *   }
+     * })
+     * 
+     */
+    create<T extends TicketCommentsCreateArgs>(args: SelectSubset<T, TicketCommentsCreateArgs<ExtArgs>>): Prisma__TicketCommentsClient<$Result.GetResult<Prisma.$TicketCommentsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TicketComments.
+     * @param {TicketCommentsCreateManyArgs} args - Arguments to create many TicketComments.
+     * @example
+     * // Create many TicketComments
+     * const ticketComments = await prisma.ticketComments.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TicketCommentsCreateManyArgs>(args?: SelectSubset<T, TicketCommentsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TicketComments and returns the data saved in the database.
+     * @param {TicketCommentsCreateManyAndReturnArgs} args - Arguments to create many TicketComments.
+     * @example
+     * // Create many TicketComments
+     * const ticketComments = await prisma.ticketComments.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TicketComments and only return the `id`
+     * const ticketCommentsWithIdOnly = await prisma.ticketComments.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TicketCommentsCreateManyAndReturnArgs>(args?: SelectSubset<T, TicketCommentsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TicketCommentsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TicketComments.
+     * @param {TicketCommentsDeleteArgs} args - Arguments to delete one TicketComments.
+     * @example
+     * // Delete one TicketComments
+     * const TicketComments = await prisma.ticketComments.delete({
+     *   where: {
+     *     // ... filter to delete one TicketComments
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TicketCommentsDeleteArgs>(args: SelectSubset<T, TicketCommentsDeleteArgs<ExtArgs>>): Prisma__TicketCommentsClient<$Result.GetResult<Prisma.$TicketCommentsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TicketComments.
+     * @param {TicketCommentsUpdateArgs} args - Arguments to update one TicketComments.
+     * @example
+     * // Update one TicketComments
+     * const ticketComments = await prisma.ticketComments.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TicketCommentsUpdateArgs>(args: SelectSubset<T, TicketCommentsUpdateArgs<ExtArgs>>): Prisma__TicketCommentsClient<$Result.GetResult<Prisma.$TicketCommentsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TicketComments.
+     * @param {TicketCommentsDeleteManyArgs} args - Arguments to filter TicketComments to delete.
+     * @example
+     * // Delete a few TicketComments
+     * const { count } = await prisma.ticketComments.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TicketCommentsDeleteManyArgs>(args?: SelectSubset<T, TicketCommentsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TicketComments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TicketCommentsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TicketComments
+     * const ticketComments = await prisma.ticketComments.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TicketCommentsUpdateManyArgs>(args: SelectSubset<T, TicketCommentsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TicketComments and returns the data updated in the database.
+     * @param {TicketCommentsUpdateManyAndReturnArgs} args - Arguments to update many TicketComments.
+     * @example
+     * // Update many TicketComments
+     * const ticketComments = await prisma.ticketComments.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TicketComments and only return the `id`
+     * const ticketCommentsWithIdOnly = await prisma.ticketComments.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TicketCommentsUpdateManyAndReturnArgs>(args: SelectSubset<T, TicketCommentsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TicketCommentsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TicketComments.
+     * @param {TicketCommentsUpsertArgs} args - Arguments to update or create a TicketComments.
+     * @example
+     * // Update or create a TicketComments
+     * const ticketComments = await prisma.ticketComments.upsert({
+     *   create: {
+     *     // ... data to create a TicketComments
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TicketComments we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TicketCommentsUpsertArgs>(args: SelectSubset<T, TicketCommentsUpsertArgs<ExtArgs>>): Prisma__TicketCommentsClient<$Result.GetResult<Prisma.$TicketCommentsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TicketComments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TicketCommentsCountArgs} args - Arguments to filter TicketComments to count.
+     * @example
+     * // Count the number of TicketComments
+     * const count = await prisma.ticketComments.count({
+     *   where: {
+     *     // ... the filter for the TicketComments we want to count
+     *   }
+     * })
+    **/
+    count<T extends TicketCommentsCountArgs>(
+      args?: Subset<T, TicketCommentsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TicketCommentsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TicketComments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TicketCommentsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TicketCommentsAggregateArgs>(args: Subset<T, TicketCommentsAggregateArgs>): Prisma.PrismaPromise<GetTicketCommentsAggregateType<T>>
+
+    /**
+     * Group by TicketComments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TicketCommentsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TicketCommentsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TicketCommentsGroupByArgs['orderBy'] }
+        : { orderBy?: TicketCommentsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TicketCommentsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTicketCommentsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TicketComments model
+   */
+  readonly fields: TicketCommentsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TicketComments.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TicketCommentsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    tickets<T extends TicketsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TicketsDefaultArgs<ExtArgs>>): Prisma__TicketsClient<$Result.GetResult<Prisma.$TicketsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TicketComments model
+   */
+  interface TicketCommentsFieldRefs {
+    readonly id: FieldRef<"TicketComments", 'String'>
+    readonly message: FieldRef<"TicketComments", 'String'>
+    readonly ticketId: FieldRef<"TicketComments", 'String'>
+    readonly userId: FieldRef<"TicketComments", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TicketComments findUnique
+   */
+  export type TicketCommentsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TicketComments
+     */
+    select?: TicketCommentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TicketComments
+     */
+    omit?: TicketCommentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketCommentsInclude<ExtArgs> | null
+    /**
+     * Filter, which TicketComments to fetch.
+     */
+    where: TicketCommentsWhereUniqueInput
+  }
+
+  /**
+   * TicketComments findUniqueOrThrow
+   */
+  export type TicketCommentsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TicketComments
+     */
+    select?: TicketCommentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TicketComments
+     */
+    omit?: TicketCommentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketCommentsInclude<ExtArgs> | null
+    /**
+     * Filter, which TicketComments to fetch.
+     */
+    where: TicketCommentsWhereUniqueInput
+  }
+
+  /**
+   * TicketComments findFirst
+   */
+  export type TicketCommentsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TicketComments
+     */
+    select?: TicketCommentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TicketComments
+     */
+    omit?: TicketCommentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketCommentsInclude<ExtArgs> | null
+    /**
+     * Filter, which TicketComments to fetch.
+     */
+    where?: TicketCommentsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TicketComments to fetch.
+     */
+    orderBy?: TicketCommentsOrderByWithRelationInput | TicketCommentsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TicketComments.
+     */
+    cursor?: TicketCommentsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TicketComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TicketComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TicketComments.
+     */
+    distinct?: TicketCommentsScalarFieldEnum | TicketCommentsScalarFieldEnum[]
+  }
+
+  /**
+   * TicketComments findFirstOrThrow
+   */
+  export type TicketCommentsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TicketComments
+     */
+    select?: TicketCommentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TicketComments
+     */
+    omit?: TicketCommentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketCommentsInclude<ExtArgs> | null
+    /**
+     * Filter, which TicketComments to fetch.
+     */
+    where?: TicketCommentsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TicketComments to fetch.
+     */
+    orderBy?: TicketCommentsOrderByWithRelationInput | TicketCommentsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TicketComments.
+     */
+    cursor?: TicketCommentsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TicketComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TicketComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TicketComments.
+     */
+    distinct?: TicketCommentsScalarFieldEnum | TicketCommentsScalarFieldEnum[]
+  }
+
+  /**
+   * TicketComments findMany
+   */
+  export type TicketCommentsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TicketComments
+     */
+    select?: TicketCommentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TicketComments
+     */
+    omit?: TicketCommentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketCommentsInclude<ExtArgs> | null
+    /**
+     * Filter, which TicketComments to fetch.
+     */
+    where?: TicketCommentsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TicketComments to fetch.
+     */
+    orderBy?: TicketCommentsOrderByWithRelationInput | TicketCommentsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TicketComments.
+     */
+    cursor?: TicketCommentsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TicketComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TicketComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TicketComments.
+     */
+    distinct?: TicketCommentsScalarFieldEnum | TicketCommentsScalarFieldEnum[]
+  }
+
+  /**
+   * TicketComments create
+   */
+  export type TicketCommentsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TicketComments
+     */
+    select?: TicketCommentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TicketComments
+     */
+    omit?: TicketCommentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketCommentsInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TicketComments.
+     */
+    data: XOR<TicketCommentsCreateInput, TicketCommentsUncheckedCreateInput>
+  }
+
+  /**
+   * TicketComments createMany
+   */
+  export type TicketCommentsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TicketComments.
+     */
+    data: TicketCommentsCreateManyInput | TicketCommentsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TicketComments createManyAndReturn
+   */
+  export type TicketCommentsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TicketComments
+     */
+    select?: TicketCommentsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TicketComments
+     */
+    omit?: TicketCommentsOmit<ExtArgs> | null
+    /**
+     * The data used to create many TicketComments.
+     */
+    data: TicketCommentsCreateManyInput | TicketCommentsCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketCommentsIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TicketComments update
+   */
+  export type TicketCommentsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TicketComments
+     */
+    select?: TicketCommentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TicketComments
+     */
+    omit?: TicketCommentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketCommentsInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TicketComments.
+     */
+    data: XOR<TicketCommentsUpdateInput, TicketCommentsUncheckedUpdateInput>
+    /**
+     * Choose, which TicketComments to update.
+     */
+    where: TicketCommentsWhereUniqueInput
+  }
+
+  /**
+   * TicketComments updateMany
+   */
+  export type TicketCommentsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TicketComments.
+     */
+    data: XOR<TicketCommentsUpdateManyMutationInput, TicketCommentsUncheckedUpdateManyInput>
+    /**
+     * Filter which TicketComments to update
+     */
+    where?: TicketCommentsWhereInput
+    /**
+     * Limit how many TicketComments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TicketComments updateManyAndReturn
+   */
+  export type TicketCommentsUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TicketComments
+     */
+    select?: TicketCommentsSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TicketComments
+     */
+    omit?: TicketCommentsOmit<ExtArgs> | null
+    /**
+     * The data used to update TicketComments.
+     */
+    data: XOR<TicketCommentsUpdateManyMutationInput, TicketCommentsUncheckedUpdateManyInput>
+    /**
+     * Filter which TicketComments to update
+     */
+    where?: TicketCommentsWhereInput
+    /**
+     * Limit how many TicketComments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketCommentsIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TicketComments upsert
+   */
+  export type TicketCommentsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TicketComments
+     */
+    select?: TicketCommentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TicketComments
+     */
+    omit?: TicketCommentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketCommentsInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TicketComments to update in case it exists.
+     */
+    where: TicketCommentsWhereUniqueInput
+    /**
+     * In case the TicketComments found by the `where` argument doesn't exist, create a new TicketComments with this data.
+     */
+    create: XOR<TicketCommentsCreateInput, TicketCommentsUncheckedCreateInput>
+    /**
+     * In case the TicketComments was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TicketCommentsUpdateInput, TicketCommentsUncheckedUpdateInput>
+  }
+
+  /**
+   * TicketComments delete
+   */
+  export type TicketCommentsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TicketComments
+     */
+    select?: TicketCommentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TicketComments
+     */
+    omit?: TicketCommentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketCommentsInclude<ExtArgs> | null
+    /**
+     * Filter which TicketComments to delete.
+     */
+    where: TicketCommentsWhereUniqueInput
+  }
+
+  /**
+   * TicketComments deleteMany
+   */
+  export type TicketCommentsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TicketComments to delete
+     */
+    where?: TicketCommentsWhereInput
+    /**
+     * Limit how many TicketComments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TicketComments without action
+   */
+  export type TicketCommentsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TicketComments
+     */
+    select?: TicketCommentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TicketComments
+     */
+    omit?: TicketCommentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TicketCommentsInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -14139,6 +16766,33 @@ export namespace Prisma {
   };
 
   export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
+
+
+  export const TicketsScalarFieldEnum: {
+    id: 'id',
+    ticketNumber: 'ticketNumber',
+    userId: 'userId',
+    title: 'title',
+    description: 'description',
+    priority: 'priority',
+    status: 'status',
+    assignedTo: 'assignedTo',
+    projectId: 'projectId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TicketsScalarFieldEnum = (typeof TicketsScalarFieldEnum)[keyof typeof TicketsScalarFieldEnum]
+
+
+  export const TicketCommentsScalarFieldEnum: {
+    id: 'id',
+    message: 'message',
+    ticketId: 'ticketId',
+    userId: 'userId'
+  };
+
+  export type TicketCommentsScalarFieldEnum = (typeof TicketCommentsScalarFieldEnum)[keyof typeof TicketCommentsScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -14350,6 +17004,34 @@ export namespace Prisma {
    */
   export type ListEnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus[]'>
     
+
+
+  /**
+   * Reference to a field of type 'TicketPriority'
+   */
+  export type EnumTicketPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TicketPriority'>
+    
+
+
+  /**
+   * Reference to a field of type 'TicketPriority[]'
+   */
+  export type ListEnumTicketPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TicketPriority[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'TicketStatus'
+   */
+  export type EnumTicketStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TicketStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'TicketStatus[]'
+   */
+  export type ListEnumTicketStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TicketStatus[]'>
+    
   /**
    * Deep Input Types
    */
@@ -14381,6 +17063,8 @@ export namespace Prisma {
     Proposal?: ProposalListRelationFilter
     Negotiation?: NegotiateListRelationFilter
     project?: ProjectListRelationFilter
+    tickets?: TicketsListRelationFilter
+    comments?: TicketCommentsListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -14406,6 +17090,8 @@ export namespace Prisma {
     Proposal?: ProposalOrderByRelationAggregateInput
     Negotiation?: NegotiateOrderByRelationAggregateInput
     project?: ProjectOrderByRelationAggregateInput
+    tickets?: TicketsOrderByRelationAggregateInput
+    comments?: TicketCommentsOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -14434,6 +17120,8 @@ export namespace Prisma {
     Proposal?: ProposalListRelationFilter
     Negotiation?: NegotiateListRelationFilter
     project?: ProjectListRelationFilter
+    tickets?: TicketsListRelationFilter
+    comments?: TicketCommentsListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -14941,6 +17629,7 @@ export namespace Prisma {
     service?: XOR<ServicesScalarRelationFilter, ServicesWhereInput>
     proposal?: XOR<ProposalScalarRelationFilter, ProposalWhereInput>
     client?: XOR<UserScalarRelationFilter, UserWhereInput>
+    tickets?: TicketsListRelationFilter
     MileStone?: MileStoneListRelationFilter
     Invoice?: InvoiceListRelationFilter
   }
@@ -14961,6 +17650,7 @@ export namespace Prisma {
     service?: ServicesOrderByWithRelationInput
     proposal?: ProposalOrderByWithRelationInput
     client?: UserOrderByWithRelationInput
+    tickets?: TicketsOrderByRelationAggregateInput
     MileStone?: MileStoneOrderByRelationAggregateInput
     Invoice?: InvoiceOrderByRelationAggregateInput
   }
@@ -14984,6 +17674,7 @@ export namespace Prisma {
     service?: XOR<ServicesScalarRelationFilter, ServicesWhereInput>
     proposal?: XOR<ProposalScalarRelationFilter, ProposalWhereInput>
     client?: XOR<UserScalarRelationFilter, UserWhereInput>
+    tickets?: TicketsListRelationFilter
     MileStone?: MileStoneListRelationFilter
     Invoice?: InvoiceListRelationFilter
   }, "id" | "proposal_id">
@@ -15157,6 +17848,150 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Invoice"> | Date | string
   }
 
+  export type TicketsWhereInput = {
+    AND?: TicketsWhereInput | TicketsWhereInput[]
+    OR?: TicketsWhereInput[]
+    NOT?: TicketsWhereInput | TicketsWhereInput[]
+    id?: StringFilter<"Tickets"> | string
+    ticketNumber?: StringFilter<"Tickets"> | string
+    userId?: StringFilter<"Tickets"> | string
+    title?: StringFilter<"Tickets"> | string
+    description?: StringFilter<"Tickets"> | string
+    priority?: EnumTicketPriorityFilter<"Tickets"> | $Enums.TicketPriority
+    status?: EnumTicketStatusFilter<"Tickets"> | $Enums.TicketStatus
+    assignedTo?: StringNullableFilter<"Tickets"> | string | null
+    projectId?: StringNullableFilter<"Tickets"> | string | null
+    createdAt?: DateTimeFilter<"Tickets"> | Date | string
+    updatedAt?: DateTimeFilter<"Tickets"> | Date | string
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    project?: XOR<ProjectNullableScalarRelationFilter, ProjectWhereInput> | null
+    comments?: TicketCommentsListRelationFilter
+  }
+
+  export type TicketsOrderByWithRelationInput = {
+    id?: SortOrder
+    ticketNumber?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    priority?: SortOrder
+    status?: SortOrder
+    assignedTo?: SortOrderInput | SortOrder
+    projectId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    project?: ProjectOrderByWithRelationInput
+    comments?: TicketCommentsOrderByRelationAggregateInput
+  }
+
+  export type TicketsWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TicketsWhereInput | TicketsWhereInput[]
+    OR?: TicketsWhereInput[]
+    NOT?: TicketsWhereInput | TicketsWhereInput[]
+    ticketNumber?: StringFilter<"Tickets"> | string
+    userId?: StringFilter<"Tickets"> | string
+    title?: StringFilter<"Tickets"> | string
+    description?: StringFilter<"Tickets"> | string
+    priority?: EnumTicketPriorityFilter<"Tickets"> | $Enums.TicketPriority
+    status?: EnumTicketStatusFilter<"Tickets"> | $Enums.TicketStatus
+    assignedTo?: StringNullableFilter<"Tickets"> | string | null
+    projectId?: StringNullableFilter<"Tickets"> | string | null
+    createdAt?: DateTimeFilter<"Tickets"> | Date | string
+    updatedAt?: DateTimeFilter<"Tickets"> | Date | string
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    project?: XOR<ProjectNullableScalarRelationFilter, ProjectWhereInput> | null
+    comments?: TicketCommentsListRelationFilter
+  }, "id">
+
+  export type TicketsOrderByWithAggregationInput = {
+    id?: SortOrder
+    ticketNumber?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    priority?: SortOrder
+    status?: SortOrder
+    assignedTo?: SortOrderInput | SortOrder
+    projectId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TicketsCountOrderByAggregateInput
+    _max?: TicketsMaxOrderByAggregateInput
+    _min?: TicketsMinOrderByAggregateInput
+  }
+
+  export type TicketsScalarWhereWithAggregatesInput = {
+    AND?: TicketsScalarWhereWithAggregatesInput | TicketsScalarWhereWithAggregatesInput[]
+    OR?: TicketsScalarWhereWithAggregatesInput[]
+    NOT?: TicketsScalarWhereWithAggregatesInput | TicketsScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Tickets"> | string
+    ticketNumber?: StringWithAggregatesFilter<"Tickets"> | string
+    userId?: StringWithAggregatesFilter<"Tickets"> | string
+    title?: StringWithAggregatesFilter<"Tickets"> | string
+    description?: StringWithAggregatesFilter<"Tickets"> | string
+    priority?: EnumTicketPriorityWithAggregatesFilter<"Tickets"> | $Enums.TicketPriority
+    status?: EnumTicketStatusWithAggregatesFilter<"Tickets"> | $Enums.TicketStatus
+    assignedTo?: StringNullableWithAggregatesFilter<"Tickets"> | string | null
+    projectId?: StringNullableWithAggregatesFilter<"Tickets"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Tickets"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Tickets"> | Date | string
+  }
+
+  export type TicketCommentsWhereInput = {
+    AND?: TicketCommentsWhereInput | TicketCommentsWhereInput[]
+    OR?: TicketCommentsWhereInput[]
+    NOT?: TicketCommentsWhereInput | TicketCommentsWhereInput[]
+    id?: StringFilter<"TicketComments"> | string
+    message?: StringFilter<"TicketComments"> | string
+    ticketId?: StringFilter<"TicketComments"> | string
+    userId?: StringFilter<"TicketComments"> | string
+    tickets?: XOR<TicketsScalarRelationFilter, TicketsWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type TicketCommentsOrderByWithRelationInput = {
+    id?: SortOrder
+    message?: SortOrder
+    ticketId?: SortOrder
+    userId?: SortOrder
+    tickets?: TicketsOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type TicketCommentsWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TicketCommentsWhereInput | TicketCommentsWhereInput[]
+    OR?: TicketCommentsWhereInput[]
+    NOT?: TicketCommentsWhereInput | TicketCommentsWhereInput[]
+    message?: StringFilter<"TicketComments"> | string
+    ticketId?: StringFilter<"TicketComments"> | string
+    userId?: StringFilter<"TicketComments"> | string
+    tickets?: XOR<TicketsScalarRelationFilter, TicketsWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type TicketCommentsOrderByWithAggregationInput = {
+    id?: SortOrder
+    message?: SortOrder
+    ticketId?: SortOrder
+    userId?: SortOrder
+    _count?: TicketCommentsCountOrderByAggregateInput
+    _max?: TicketCommentsMaxOrderByAggregateInput
+    _min?: TicketCommentsMinOrderByAggregateInput
+  }
+
+  export type TicketCommentsScalarWhereWithAggregatesInput = {
+    AND?: TicketCommentsScalarWhereWithAggregatesInput | TicketCommentsScalarWhereWithAggregatesInput[]
+    OR?: TicketCommentsScalarWhereWithAggregatesInput[]
+    NOT?: TicketCommentsScalarWhereWithAggregatesInput | TicketCommentsScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TicketComments"> | string
+    message?: StringWithAggregatesFilter<"TicketComments"> | string
+    ticketId?: StringWithAggregatesFilter<"TicketComments"> | string
+    userId?: StringWithAggregatesFilter<"TicketComments"> | string
+  }
+
   export type UserCreateInput = {
     id?: string
     email?: string | null
@@ -15179,6 +18014,8 @@ export namespace Prisma {
     Proposal?: ProposalCreateNestedManyWithoutClientInput
     Negotiation?: NegotiateCreateNestedManyWithoutClientInput
     project?: ProjectCreateNestedManyWithoutClientInput
+    tickets?: TicketsCreateNestedManyWithoutUserInput
+    comments?: TicketCommentsCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -15203,6 +18040,8 @@ export namespace Prisma {
     Proposal?: ProposalUncheckedCreateNestedManyWithoutClientInput
     Negotiation?: NegotiateUncheckedCreateNestedManyWithoutClientInput
     project?: ProjectUncheckedCreateNestedManyWithoutClientInput
+    tickets?: TicketsUncheckedCreateNestedManyWithoutUserInput
+    comments?: TicketCommentsUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -15227,6 +18066,8 @@ export namespace Prisma {
     Proposal?: ProposalUpdateManyWithoutClientNestedInput
     Negotiation?: NegotiateUpdateManyWithoutClientNestedInput
     project?: ProjectUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUpdateManyWithoutUserNestedInput
+    comments?: TicketCommentsUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -15251,6 +18092,8 @@ export namespace Prisma {
     Proposal?: ProposalUncheckedUpdateManyWithoutClientNestedInput
     Negotiation?: NegotiateUncheckedUpdateManyWithoutClientNestedInput
     project?: ProjectUncheckedUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUncheckedUpdateManyWithoutUserNestedInput
+    comments?: TicketCommentsUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -15774,6 +18617,7 @@ export namespace Prisma {
     service: ServicesCreateNestedOneWithoutProjectInput
     proposal: ProposalCreateNestedOneWithoutProjectInput
     client: UserCreateNestedOneWithoutProjectInput
+    tickets?: TicketsCreateNestedManyWithoutProjectInput
     MileStone?: MileStoneCreateNestedManyWithoutProjectInput
     Invoice?: InvoiceCreateNestedManyWithoutProjectInput
   }
@@ -15790,6 +18634,7 @@ export namespace Prisma {
     progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    tickets?: TicketsUncheckedCreateNestedManyWithoutProjectInput
     MileStone?: MileStoneUncheckedCreateNestedManyWithoutProjectInput
     Invoice?: InvoiceUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -15806,6 +18651,7 @@ export namespace Prisma {
     service?: ServicesUpdateOneRequiredWithoutProjectNestedInput
     proposal?: ProposalUpdateOneRequiredWithoutProjectNestedInput
     client?: UserUpdateOneRequiredWithoutProjectNestedInput
+    tickets?: TicketsUpdateManyWithoutProjectNestedInput
     MileStone?: MileStoneUpdateManyWithoutProjectNestedInput
     Invoice?: InvoiceUpdateManyWithoutProjectNestedInput
   }
@@ -15822,6 +18668,7 @@ export namespace Prisma {
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tickets?: TicketsUncheckedUpdateManyWithoutProjectNestedInput
     MileStone?: MileStoneUncheckedUpdateManyWithoutProjectNestedInput
     Invoice?: InvoiceUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -15998,6 +18845,153 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type TicketsCreateInput = {
+    id?: string
+    ticketNumber: string
+    title: string
+    description: string
+    priority?: $Enums.TicketPriority
+    status?: $Enums.TicketStatus
+    assignedTo?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user?: UserCreateNestedOneWithoutTicketsInput
+    project?: ProjectCreateNestedOneWithoutTicketsInput
+    comments?: TicketCommentsCreateNestedManyWithoutTicketsInput
+  }
+
+  export type TicketsUncheckedCreateInput = {
+    id?: string
+    ticketNumber: string
+    userId: string
+    title: string
+    description: string
+    priority?: $Enums.TicketPriority
+    status?: $Enums.TicketStatus
+    assignedTo?: string | null
+    projectId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    comments?: TicketCommentsUncheckedCreateNestedManyWithoutTicketsInput
+  }
+
+  export type TicketsUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+    status?: EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneWithoutTicketsNestedInput
+    project?: ProjectUpdateOneWithoutTicketsNestedInput
+    comments?: TicketCommentsUpdateManyWithoutTicketsNestedInput
+  }
+
+  export type TicketsUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+    status?: EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    comments?: TicketCommentsUncheckedUpdateManyWithoutTicketsNestedInput
+  }
+
+  export type TicketsCreateManyInput = {
+    id?: string
+    ticketNumber: string
+    userId: string
+    title: string
+    description: string
+    priority?: $Enums.TicketPriority
+    status?: $Enums.TicketStatus
+    assignedTo?: string | null
+    projectId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TicketsUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+    status?: EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TicketsUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+    status?: EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TicketCommentsCreateInput = {
+    id?: string
+    message: string
+    tickets: TicketsCreateNestedOneWithoutCommentsInput
+    user: UserCreateNestedOneWithoutCommentsInput
+  }
+
+  export type TicketCommentsUncheckedCreateInput = {
+    id?: string
+    message: string
+    ticketId: string
+    userId: string
+  }
+
+  export type TicketCommentsUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    tickets?: TicketsUpdateOneRequiredWithoutCommentsNestedInput
+    user?: UserUpdateOneRequiredWithoutCommentsNestedInput
+  }
+
+  export type TicketCommentsUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    ticketId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type TicketCommentsCreateManyInput = {
+    id?: string
+    message: string
+    ticketId: string
+    userId: string
+  }
+
+  export type TicketCommentsUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type TicketCommentsUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    ticketId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -16081,6 +19075,18 @@ export namespace Prisma {
     none?: ProjectWhereInput
   }
 
+  export type TicketsListRelationFilter = {
+    every?: TicketsWhereInput
+    some?: TicketsWhereInput
+    none?: TicketsWhereInput
+  }
+
+  export type TicketCommentsListRelationFilter = {
+    every?: TicketCommentsWhereInput
+    some?: TicketCommentsWhereInput
+    none?: TicketCommentsWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -16103,6 +19109,14 @@ export namespace Prisma {
   }
 
   export type ProjectOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TicketsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TicketCommentsOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -16831,6 +19845,113 @@ export namespace Prisma {
     _max?: NestedEnumInvoiceStatusFilter<$PrismaModel>
   }
 
+  export type EnumTicketPriorityFilter<$PrismaModel = never> = {
+    equals?: $Enums.TicketPriority | EnumTicketPriorityFieldRefInput<$PrismaModel>
+    in?: $Enums.TicketPriority[] | ListEnumTicketPriorityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TicketPriority[] | ListEnumTicketPriorityFieldRefInput<$PrismaModel>
+    not?: NestedEnumTicketPriorityFilter<$PrismaModel> | $Enums.TicketPriority
+  }
+
+  export type EnumTicketStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.TicketStatus | EnumTicketStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TicketStatus[] | ListEnumTicketStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TicketStatus[] | ListEnumTicketStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTicketStatusFilter<$PrismaModel> | $Enums.TicketStatus
+  }
+
+  export type ProjectNullableScalarRelationFilter = {
+    is?: ProjectWhereInput | null
+    isNot?: ProjectWhereInput | null
+  }
+
+  export type TicketsCountOrderByAggregateInput = {
+    id?: SortOrder
+    ticketNumber?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    priority?: SortOrder
+    status?: SortOrder
+    assignedTo?: SortOrder
+    projectId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TicketsMaxOrderByAggregateInput = {
+    id?: SortOrder
+    ticketNumber?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    priority?: SortOrder
+    status?: SortOrder
+    assignedTo?: SortOrder
+    projectId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TicketsMinOrderByAggregateInput = {
+    id?: SortOrder
+    ticketNumber?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    priority?: SortOrder
+    status?: SortOrder
+    assignedTo?: SortOrder
+    projectId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumTicketPriorityWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TicketPriority | EnumTicketPriorityFieldRefInput<$PrismaModel>
+    in?: $Enums.TicketPriority[] | ListEnumTicketPriorityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TicketPriority[] | ListEnumTicketPriorityFieldRefInput<$PrismaModel>
+    not?: NestedEnumTicketPriorityWithAggregatesFilter<$PrismaModel> | $Enums.TicketPriority
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTicketPriorityFilter<$PrismaModel>
+    _max?: NestedEnumTicketPriorityFilter<$PrismaModel>
+  }
+
+  export type EnumTicketStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TicketStatus | EnumTicketStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TicketStatus[] | ListEnumTicketStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TicketStatus[] | ListEnumTicketStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTicketStatusWithAggregatesFilter<$PrismaModel> | $Enums.TicketStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTicketStatusFilter<$PrismaModel>
+    _max?: NestedEnumTicketStatusFilter<$PrismaModel>
+  }
+
+  export type TicketsScalarRelationFilter = {
+    is?: TicketsWhereInput
+    isNot?: TicketsWhereInput
+  }
+
+  export type TicketCommentsCountOrderByAggregateInput = {
+    id?: SortOrder
+    message?: SortOrder
+    ticketId?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type TicketCommentsMaxOrderByAggregateInput = {
+    id?: SortOrder
+    message?: SortOrder
+    ticketId?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type TicketCommentsMinOrderByAggregateInput = {
+    id?: SortOrder
+    message?: SortOrder
+    ticketId?: SortOrder
+    userId?: SortOrder
+  }
+
   export type RoleCreateNestedOneWithoutUsersInput = {
     create?: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
     connectOrCreate?: RoleCreateOrConnectWithoutUsersInput
@@ -16872,6 +19993,20 @@ export namespace Prisma {
     connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
   }
 
+  export type TicketsCreateNestedManyWithoutUserInput = {
+    create?: XOR<TicketsCreateWithoutUserInput, TicketsUncheckedCreateWithoutUserInput> | TicketsCreateWithoutUserInput[] | TicketsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: TicketsCreateOrConnectWithoutUserInput | TicketsCreateOrConnectWithoutUserInput[]
+    createMany?: TicketsCreateManyUserInputEnvelope
+    connect?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+  }
+
+  export type TicketCommentsCreateNestedManyWithoutUserInput = {
+    create?: XOR<TicketCommentsCreateWithoutUserInput, TicketCommentsUncheckedCreateWithoutUserInput> | TicketCommentsCreateWithoutUserInput[] | TicketCommentsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: TicketCommentsCreateOrConnectWithoutUserInput | TicketCommentsCreateOrConnectWithoutUserInput[]
+    createMany?: TicketCommentsCreateManyUserInputEnvelope
+    connect?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+  }
+
   export type ServicesUncheckedCreateNestedManyWithoutClientInput = {
     create?: XOR<ServicesCreateWithoutClientInput, ServicesUncheckedCreateWithoutClientInput> | ServicesCreateWithoutClientInput[] | ServicesUncheckedCreateWithoutClientInput[]
     connectOrCreate?: ServicesCreateOrConnectWithoutClientInput | ServicesCreateOrConnectWithoutClientInput[]
@@ -16905,6 +20040,20 @@ export namespace Prisma {
     connectOrCreate?: ProjectCreateOrConnectWithoutClientInput | ProjectCreateOrConnectWithoutClientInput[]
     createMany?: ProjectCreateManyClientInputEnvelope
     connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+  }
+
+  export type TicketsUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<TicketsCreateWithoutUserInput, TicketsUncheckedCreateWithoutUserInput> | TicketsCreateWithoutUserInput[] | TicketsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: TicketsCreateOrConnectWithoutUserInput | TicketsCreateOrConnectWithoutUserInput[]
+    createMany?: TicketsCreateManyUserInputEnvelope
+    connect?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+  }
+
+  export type TicketCommentsUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<TicketCommentsCreateWithoutUserInput, TicketCommentsUncheckedCreateWithoutUserInput> | TicketCommentsCreateWithoutUserInput[] | TicketCommentsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: TicketCommentsCreateOrConnectWithoutUserInput | TicketCommentsCreateOrConnectWithoutUserInput[]
+    createMany?: TicketCommentsCreateManyUserInputEnvelope
+    connect?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -17001,6 +20150,34 @@ export namespace Prisma {
     deleteMany?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
   }
 
+  export type TicketsUpdateManyWithoutUserNestedInput = {
+    create?: XOR<TicketsCreateWithoutUserInput, TicketsUncheckedCreateWithoutUserInput> | TicketsCreateWithoutUserInput[] | TicketsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: TicketsCreateOrConnectWithoutUserInput | TicketsCreateOrConnectWithoutUserInput[]
+    upsert?: TicketsUpsertWithWhereUniqueWithoutUserInput | TicketsUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: TicketsCreateManyUserInputEnvelope
+    set?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    disconnect?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    delete?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    connect?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    update?: TicketsUpdateWithWhereUniqueWithoutUserInput | TicketsUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: TicketsUpdateManyWithWhereWithoutUserInput | TicketsUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: TicketsScalarWhereInput | TicketsScalarWhereInput[]
+  }
+
+  export type TicketCommentsUpdateManyWithoutUserNestedInput = {
+    create?: XOR<TicketCommentsCreateWithoutUserInput, TicketCommentsUncheckedCreateWithoutUserInput> | TicketCommentsCreateWithoutUserInput[] | TicketCommentsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: TicketCommentsCreateOrConnectWithoutUserInput | TicketCommentsCreateOrConnectWithoutUserInput[]
+    upsert?: TicketCommentsUpsertWithWhereUniqueWithoutUserInput | TicketCommentsUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: TicketCommentsCreateManyUserInputEnvelope
+    set?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    disconnect?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    delete?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    connect?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    update?: TicketCommentsUpdateWithWhereUniqueWithoutUserInput | TicketCommentsUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: TicketCommentsUpdateManyWithWhereWithoutUserInput | TicketCommentsUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: TicketCommentsScalarWhereInput | TicketCommentsScalarWhereInput[]
+  }
+
   export type ServicesUncheckedUpdateManyWithoutClientNestedInput = {
     create?: XOR<ServicesCreateWithoutClientInput, ServicesUncheckedCreateWithoutClientInput> | ServicesCreateWithoutClientInput[] | ServicesUncheckedCreateWithoutClientInput[]
     connectOrCreate?: ServicesCreateOrConnectWithoutClientInput | ServicesCreateOrConnectWithoutClientInput[]
@@ -17069,6 +20246,34 @@ export namespace Prisma {
     update?: ProjectUpdateWithWhereUniqueWithoutClientInput | ProjectUpdateWithWhereUniqueWithoutClientInput[]
     updateMany?: ProjectUpdateManyWithWhereWithoutClientInput | ProjectUpdateManyWithWhereWithoutClientInput[]
     deleteMany?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
+  }
+
+  export type TicketsUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<TicketsCreateWithoutUserInput, TicketsUncheckedCreateWithoutUserInput> | TicketsCreateWithoutUserInput[] | TicketsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: TicketsCreateOrConnectWithoutUserInput | TicketsCreateOrConnectWithoutUserInput[]
+    upsert?: TicketsUpsertWithWhereUniqueWithoutUserInput | TicketsUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: TicketsCreateManyUserInputEnvelope
+    set?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    disconnect?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    delete?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    connect?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    update?: TicketsUpdateWithWhereUniqueWithoutUserInput | TicketsUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: TicketsUpdateManyWithWhereWithoutUserInput | TicketsUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: TicketsScalarWhereInput | TicketsScalarWhereInput[]
+  }
+
+  export type TicketCommentsUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<TicketCommentsCreateWithoutUserInput, TicketCommentsUncheckedCreateWithoutUserInput> | TicketCommentsCreateWithoutUserInput[] | TicketCommentsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: TicketCommentsCreateOrConnectWithoutUserInput | TicketCommentsCreateOrConnectWithoutUserInput[]
+    upsert?: TicketCommentsUpsertWithWhereUniqueWithoutUserInput | TicketCommentsUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: TicketCommentsCreateManyUserInputEnvelope
+    set?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    disconnect?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    delete?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    connect?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    update?: TicketCommentsUpdateWithWhereUniqueWithoutUserInput | TicketCommentsUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: TicketCommentsUpdateManyWithWhereWithoutUserInput | TicketCommentsUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: TicketCommentsScalarWhereInput | TicketCommentsScalarWhereInput[]
   }
 
   export type UserCreateNestedManyWithoutRoleInput = {
@@ -17753,6 +20958,13 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type TicketsCreateNestedManyWithoutProjectInput = {
+    create?: XOR<TicketsCreateWithoutProjectInput, TicketsUncheckedCreateWithoutProjectInput> | TicketsCreateWithoutProjectInput[] | TicketsUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: TicketsCreateOrConnectWithoutProjectInput | TicketsCreateOrConnectWithoutProjectInput[]
+    createMany?: TicketsCreateManyProjectInputEnvelope
+    connect?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+  }
+
   export type MileStoneCreateNestedManyWithoutProjectInput = {
     create?: XOR<MileStoneCreateWithoutProjectInput, MileStoneUncheckedCreateWithoutProjectInput> | MileStoneCreateWithoutProjectInput[] | MileStoneUncheckedCreateWithoutProjectInput[]
     connectOrCreate?: MileStoneCreateOrConnectWithoutProjectInput | MileStoneCreateOrConnectWithoutProjectInput[]
@@ -17765,6 +20977,13 @@ export namespace Prisma {
     connectOrCreate?: InvoiceCreateOrConnectWithoutProjectInput | InvoiceCreateOrConnectWithoutProjectInput[]
     createMany?: InvoiceCreateManyProjectInputEnvelope
     connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+  }
+
+  export type TicketsUncheckedCreateNestedManyWithoutProjectInput = {
+    create?: XOR<TicketsCreateWithoutProjectInput, TicketsUncheckedCreateWithoutProjectInput> | TicketsCreateWithoutProjectInput[] | TicketsUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: TicketsCreateOrConnectWithoutProjectInput | TicketsCreateOrConnectWithoutProjectInput[]
+    createMany?: TicketsCreateManyProjectInputEnvelope
+    connect?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
   }
 
   export type MileStoneUncheckedCreateNestedManyWithoutProjectInput = {
@@ -17821,6 +21040,20 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutProjectInput, UserUpdateWithoutProjectInput>, UserUncheckedUpdateWithoutProjectInput>
   }
 
+  export type TicketsUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<TicketsCreateWithoutProjectInput, TicketsUncheckedCreateWithoutProjectInput> | TicketsCreateWithoutProjectInput[] | TicketsUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: TicketsCreateOrConnectWithoutProjectInput | TicketsCreateOrConnectWithoutProjectInput[]
+    upsert?: TicketsUpsertWithWhereUniqueWithoutProjectInput | TicketsUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: TicketsCreateManyProjectInputEnvelope
+    set?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    disconnect?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    delete?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    connect?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    update?: TicketsUpdateWithWhereUniqueWithoutProjectInput | TicketsUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: TicketsUpdateManyWithWhereWithoutProjectInput | TicketsUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: TicketsScalarWhereInput | TicketsScalarWhereInput[]
+  }
+
   export type MileStoneUpdateManyWithoutProjectNestedInput = {
     create?: XOR<MileStoneCreateWithoutProjectInput, MileStoneUncheckedCreateWithoutProjectInput> | MileStoneCreateWithoutProjectInput[] | MileStoneUncheckedCreateWithoutProjectInput[]
     connectOrCreate?: MileStoneCreateOrConnectWithoutProjectInput | MileStoneCreateOrConnectWithoutProjectInput[]
@@ -17847,6 +21080,20 @@ export namespace Prisma {
     update?: InvoiceUpdateWithWhereUniqueWithoutProjectInput | InvoiceUpdateWithWhereUniqueWithoutProjectInput[]
     updateMany?: InvoiceUpdateManyWithWhereWithoutProjectInput | InvoiceUpdateManyWithWhereWithoutProjectInput[]
     deleteMany?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
+  }
+
+  export type TicketsUncheckedUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<TicketsCreateWithoutProjectInput, TicketsUncheckedCreateWithoutProjectInput> | TicketsCreateWithoutProjectInput[] | TicketsUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: TicketsCreateOrConnectWithoutProjectInput | TicketsCreateOrConnectWithoutProjectInput[]
+    upsert?: TicketsUpsertWithWhereUniqueWithoutProjectInput | TicketsUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: TicketsCreateManyProjectInputEnvelope
+    set?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    disconnect?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    delete?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    connect?: TicketsWhereUniqueInput | TicketsWhereUniqueInput[]
+    update?: TicketsUpdateWithWhereUniqueWithoutProjectInput | TicketsUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: TicketsUpdateManyWithWhereWithoutProjectInput | TicketsUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: TicketsScalarWhereInput | TicketsScalarWhereInput[]
   }
 
   export type MileStoneUncheckedUpdateManyWithoutProjectNestedInput = {
@@ -17967,6 +21214,116 @@ export namespace Prisma {
     upsert?: ProjectUpsertWithoutInvoiceInput
     connect?: ProjectWhereUniqueInput
     update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutInvoiceInput, ProjectUpdateWithoutInvoiceInput>, ProjectUncheckedUpdateWithoutInvoiceInput>
+  }
+
+  export type UserCreateNestedOneWithoutTicketsInput = {
+    create?: XOR<UserCreateWithoutTicketsInput, UserUncheckedCreateWithoutTicketsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutTicketsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ProjectCreateNestedOneWithoutTicketsInput = {
+    create?: XOR<ProjectCreateWithoutTicketsInput, ProjectUncheckedCreateWithoutTicketsInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutTicketsInput
+    connect?: ProjectWhereUniqueInput
+  }
+
+  export type TicketCommentsCreateNestedManyWithoutTicketsInput = {
+    create?: XOR<TicketCommentsCreateWithoutTicketsInput, TicketCommentsUncheckedCreateWithoutTicketsInput> | TicketCommentsCreateWithoutTicketsInput[] | TicketCommentsUncheckedCreateWithoutTicketsInput[]
+    connectOrCreate?: TicketCommentsCreateOrConnectWithoutTicketsInput | TicketCommentsCreateOrConnectWithoutTicketsInput[]
+    createMany?: TicketCommentsCreateManyTicketsInputEnvelope
+    connect?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+  }
+
+  export type TicketCommentsUncheckedCreateNestedManyWithoutTicketsInput = {
+    create?: XOR<TicketCommentsCreateWithoutTicketsInput, TicketCommentsUncheckedCreateWithoutTicketsInput> | TicketCommentsCreateWithoutTicketsInput[] | TicketCommentsUncheckedCreateWithoutTicketsInput[]
+    connectOrCreate?: TicketCommentsCreateOrConnectWithoutTicketsInput | TicketCommentsCreateOrConnectWithoutTicketsInput[]
+    createMany?: TicketCommentsCreateManyTicketsInputEnvelope
+    connect?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+  }
+
+  export type EnumTicketPriorityFieldUpdateOperationsInput = {
+    set?: $Enums.TicketPriority
+  }
+
+  export type EnumTicketStatusFieldUpdateOperationsInput = {
+    set?: $Enums.TicketStatus
+  }
+
+  export type UserUpdateOneWithoutTicketsNestedInput = {
+    create?: XOR<UserCreateWithoutTicketsInput, UserUncheckedCreateWithoutTicketsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutTicketsInput
+    upsert?: UserUpsertWithoutTicketsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutTicketsInput, UserUpdateWithoutTicketsInput>, UserUncheckedUpdateWithoutTicketsInput>
+  }
+
+  export type ProjectUpdateOneWithoutTicketsNestedInput = {
+    create?: XOR<ProjectCreateWithoutTicketsInput, ProjectUncheckedCreateWithoutTicketsInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutTicketsInput
+    upsert?: ProjectUpsertWithoutTicketsInput
+    disconnect?: ProjectWhereInput | boolean
+    delete?: ProjectWhereInput | boolean
+    connect?: ProjectWhereUniqueInput
+    update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutTicketsInput, ProjectUpdateWithoutTicketsInput>, ProjectUncheckedUpdateWithoutTicketsInput>
+  }
+
+  export type TicketCommentsUpdateManyWithoutTicketsNestedInput = {
+    create?: XOR<TicketCommentsCreateWithoutTicketsInput, TicketCommentsUncheckedCreateWithoutTicketsInput> | TicketCommentsCreateWithoutTicketsInput[] | TicketCommentsUncheckedCreateWithoutTicketsInput[]
+    connectOrCreate?: TicketCommentsCreateOrConnectWithoutTicketsInput | TicketCommentsCreateOrConnectWithoutTicketsInput[]
+    upsert?: TicketCommentsUpsertWithWhereUniqueWithoutTicketsInput | TicketCommentsUpsertWithWhereUniqueWithoutTicketsInput[]
+    createMany?: TicketCommentsCreateManyTicketsInputEnvelope
+    set?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    disconnect?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    delete?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    connect?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    update?: TicketCommentsUpdateWithWhereUniqueWithoutTicketsInput | TicketCommentsUpdateWithWhereUniqueWithoutTicketsInput[]
+    updateMany?: TicketCommentsUpdateManyWithWhereWithoutTicketsInput | TicketCommentsUpdateManyWithWhereWithoutTicketsInput[]
+    deleteMany?: TicketCommentsScalarWhereInput | TicketCommentsScalarWhereInput[]
+  }
+
+  export type TicketCommentsUncheckedUpdateManyWithoutTicketsNestedInput = {
+    create?: XOR<TicketCommentsCreateWithoutTicketsInput, TicketCommentsUncheckedCreateWithoutTicketsInput> | TicketCommentsCreateWithoutTicketsInput[] | TicketCommentsUncheckedCreateWithoutTicketsInput[]
+    connectOrCreate?: TicketCommentsCreateOrConnectWithoutTicketsInput | TicketCommentsCreateOrConnectWithoutTicketsInput[]
+    upsert?: TicketCommentsUpsertWithWhereUniqueWithoutTicketsInput | TicketCommentsUpsertWithWhereUniqueWithoutTicketsInput[]
+    createMany?: TicketCommentsCreateManyTicketsInputEnvelope
+    set?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    disconnect?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    delete?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    connect?: TicketCommentsWhereUniqueInput | TicketCommentsWhereUniqueInput[]
+    update?: TicketCommentsUpdateWithWhereUniqueWithoutTicketsInput | TicketCommentsUpdateWithWhereUniqueWithoutTicketsInput[]
+    updateMany?: TicketCommentsUpdateManyWithWhereWithoutTicketsInput | TicketCommentsUpdateManyWithWhereWithoutTicketsInput[]
+    deleteMany?: TicketCommentsScalarWhereInput | TicketCommentsScalarWhereInput[]
+  }
+
+  export type TicketsCreateNestedOneWithoutCommentsInput = {
+    create?: XOR<TicketsCreateWithoutCommentsInput, TicketsUncheckedCreateWithoutCommentsInput>
+    connectOrCreate?: TicketsCreateOrConnectWithoutCommentsInput
+    connect?: TicketsWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutCommentsInput = {
+    create?: XOR<UserCreateWithoutCommentsInput, UserUncheckedCreateWithoutCommentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCommentsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type TicketsUpdateOneRequiredWithoutCommentsNestedInput = {
+    create?: XOR<TicketsCreateWithoutCommentsInput, TicketsUncheckedCreateWithoutCommentsInput>
+    connectOrCreate?: TicketsCreateOrConnectWithoutCommentsInput
+    upsert?: TicketsUpsertWithoutCommentsInput
+    connect?: TicketsWhereUniqueInput
+    update?: XOR<XOR<TicketsUpdateToOneWithWhereWithoutCommentsInput, TicketsUpdateWithoutCommentsInput>, TicketsUncheckedUpdateWithoutCommentsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutCommentsNestedInput = {
+    create?: XOR<UserCreateWithoutCommentsInput, UserUncheckedCreateWithoutCommentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCommentsInput
+    upsert?: UserUpsertWithoutCommentsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCommentsInput, UserUpdateWithoutCommentsInput>, UserUncheckedUpdateWithoutCommentsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -18299,6 +21656,40 @@ export namespace Prisma {
     _max?: NestedEnumInvoiceStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumTicketPriorityFilter<$PrismaModel = never> = {
+    equals?: $Enums.TicketPriority | EnumTicketPriorityFieldRefInput<$PrismaModel>
+    in?: $Enums.TicketPriority[] | ListEnumTicketPriorityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TicketPriority[] | ListEnumTicketPriorityFieldRefInput<$PrismaModel>
+    not?: NestedEnumTicketPriorityFilter<$PrismaModel> | $Enums.TicketPriority
+  }
+
+  export type NestedEnumTicketStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.TicketStatus | EnumTicketStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TicketStatus[] | ListEnumTicketStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TicketStatus[] | ListEnumTicketStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTicketStatusFilter<$PrismaModel> | $Enums.TicketStatus
+  }
+
+  export type NestedEnumTicketPriorityWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TicketPriority | EnumTicketPriorityFieldRefInput<$PrismaModel>
+    in?: $Enums.TicketPriority[] | ListEnumTicketPriorityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TicketPriority[] | ListEnumTicketPriorityFieldRefInput<$PrismaModel>
+    not?: NestedEnumTicketPriorityWithAggregatesFilter<$PrismaModel> | $Enums.TicketPriority
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTicketPriorityFilter<$PrismaModel>
+    _max?: NestedEnumTicketPriorityFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTicketStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TicketStatus | EnumTicketStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TicketStatus[] | ListEnumTicketStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TicketStatus[] | ListEnumTicketStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTicketStatusWithAggregatesFilter<$PrismaModel> | $Enums.TicketStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTicketStatusFilter<$PrismaModel>
+    _max?: NestedEnumTicketStatusFilter<$PrismaModel>
+  }
+
   export type RoleCreateWithoutUsersInput = {
     id?: string
     name: string
@@ -18467,6 +21858,7 @@ export namespace Prisma {
     client_request: ClientRequestCreateNestedOneWithoutProjectsInput
     service: ServicesCreateNestedOneWithoutProjectInput
     proposal: ProposalCreateNestedOneWithoutProjectInput
+    tickets?: TicketsCreateNestedManyWithoutProjectInput
     MileStone?: MileStoneCreateNestedManyWithoutProjectInput
     Invoice?: InvoiceCreateNestedManyWithoutProjectInput
   }
@@ -18482,6 +21874,7 @@ export namespace Prisma {
     progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    tickets?: TicketsUncheckedCreateNestedManyWithoutProjectInput
     MileStone?: MileStoneUncheckedCreateNestedManyWithoutProjectInput
     Invoice?: InvoiceUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -18493,6 +21886,66 @@ export namespace Prisma {
 
   export type ProjectCreateManyClientInputEnvelope = {
     data: ProjectCreateManyClientInput | ProjectCreateManyClientInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TicketsCreateWithoutUserInput = {
+    id?: string
+    ticketNumber: string
+    title: string
+    description: string
+    priority?: $Enums.TicketPriority
+    status?: $Enums.TicketStatus
+    assignedTo?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project?: ProjectCreateNestedOneWithoutTicketsInput
+    comments?: TicketCommentsCreateNestedManyWithoutTicketsInput
+  }
+
+  export type TicketsUncheckedCreateWithoutUserInput = {
+    id?: string
+    ticketNumber: string
+    title: string
+    description: string
+    priority?: $Enums.TicketPriority
+    status?: $Enums.TicketStatus
+    assignedTo?: string | null
+    projectId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    comments?: TicketCommentsUncheckedCreateNestedManyWithoutTicketsInput
+  }
+
+  export type TicketsCreateOrConnectWithoutUserInput = {
+    where: TicketsWhereUniqueInput
+    create: XOR<TicketsCreateWithoutUserInput, TicketsUncheckedCreateWithoutUserInput>
+  }
+
+  export type TicketsCreateManyUserInputEnvelope = {
+    data: TicketsCreateManyUserInput | TicketsCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TicketCommentsCreateWithoutUserInput = {
+    id?: string
+    message: string
+    tickets: TicketsCreateNestedOneWithoutCommentsInput
+  }
+
+  export type TicketCommentsUncheckedCreateWithoutUserInput = {
+    id?: string
+    message: string
+    ticketId: string
+  }
+
+  export type TicketCommentsCreateOrConnectWithoutUserInput = {
+    where: TicketCommentsWhereUniqueInput
+    create: XOR<TicketCommentsCreateWithoutUserInput, TicketCommentsUncheckedCreateWithoutUserInput>
+  }
+
+  export type TicketCommentsCreateManyUserInputEnvelope = {
+    data: TicketCommentsCreateManyUserInput | TicketCommentsCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -18674,6 +22127,65 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Project"> | Date | string
   }
 
+  export type TicketsUpsertWithWhereUniqueWithoutUserInput = {
+    where: TicketsWhereUniqueInput
+    update: XOR<TicketsUpdateWithoutUserInput, TicketsUncheckedUpdateWithoutUserInput>
+    create: XOR<TicketsCreateWithoutUserInput, TicketsUncheckedCreateWithoutUserInput>
+  }
+
+  export type TicketsUpdateWithWhereUniqueWithoutUserInput = {
+    where: TicketsWhereUniqueInput
+    data: XOR<TicketsUpdateWithoutUserInput, TicketsUncheckedUpdateWithoutUserInput>
+  }
+
+  export type TicketsUpdateManyWithWhereWithoutUserInput = {
+    where: TicketsScalarWhereInput
+    data: XOR<TicketsUpdateManyMutationInput, TicketsUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type TicketsScalarWhereInput = {
+    AND?: TicketsScalarWhereInput | TicketsScalarWhereInput[]
+    OR?: TicketsScalarWhereInput[]
+    NOT?: TicketsScalarWhereInput | TicketsScalarWhereInput[]
+    id?: StringFilter<"Tickets"> | string
+    ticketNumber?: StringFilter<"Tickets"> | string
+    userId?: StringFilter<"Tickets"> | string
+    title?: StringFilter<"Tickets"> | string
+    description?: StringFilter<"Tickets"> | string
+    priority?: EnumTicketPriorityFilter<"Tickets"> | $Enums.TicketPriority
+    status?: EnumTicketStatusFilter<"Tickets"> | $Enums.TicketStatus
+    assignedTo?: StringNullableFilter<"Tickets"> | string | null
+    projectId?: StringNullableFilter<"Tickets"> | string | null
+    createdAt?: DateTimeFilter<"Tickets"> | Date | string
+    updatedAt?: DateTimeFilter<"Tickets"> | Date | string
+  }
+
+  export type TicketCommentsUpsertWithWhereUniqueWithoutUserInput = {
+    where: TicketCommentsWhereUniqueInput
+    update: XOR<TicketCommentsUpdateWithoutUserInput, TicketCommentsUncheckedUpdateWithoutUserInput>
+    create: XOR<TicketCommentsCreateWithoutUserInput, TicketCommentsUncheckedCreateWithoutUserInput>
+  }
+
+  export type TicketCommentsUpdateWithWhereUniqueWithoutUserInput = {
+    where: TicketCommentsWhereUniqueInput
+    data: XOR<TicketCommentsUpdateWithoutUserInput, TicketCommentsUncheckedUpdateWithoutUserInput>
+  }
+
+  export type TicketCommentsUpdateManyWithWhereWithoutUserInput = {
+    where: TicketCommentsScalarWhereInput
+    data: XOR<TicketCommentsUpdateManyMutationInput, TicketCommentsUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type TicketCommentsScalarWhereInput = {
+    AND?: TicketCommentsScalarWhereInput | TicketCommentsScalarWhereInput[]
+    OR?: TicketCommentsScalarWhereInput[]
+    NOT?: TicketCommentsScalarWhereInput | TicketCommentsScalarWhereInput[]
+    id?: StringFilter<"TicketComments"> | string
+    message?: StringFilter<"TicketComments"> | string
+    ticketId?: StringFilter<"TicketComments"> | string
+    userId?: StringFilter<"TicketComments"> | string
+  }
+
   export type UserCreateWithoutRoleInput = {
     id?: string
     email?: string | null
@@ -18695,6 +22207,8 @@ export namespace Prisma {
     Proposal?: ProposalCreateNestedManyWithoutClientInput
     Negotiation?: NegotiateCreateNestedManyWithoutClientInput
     project?: ProjectCreateNestedManyWithoutClientInput
+    tickets?: TicketsCreateNestedManyWithoutUserInput
+    comments?: TicketCommentsCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutRoleInput = {
@@ -18718,6 +22232,8 @@ export namespace Prisma {
     Proposal?: ProposalUncheckedCreateNestedManyWithoutClientInput
     Negotiation?: NegotiateUncheckedCreateNestedManyWithoutClientInput
     project?: ProjectUncheckedCreateNestedManyWithoutClientInput
+    tickets?: TicketsUncheckedCreateNestedManyWithoutUserInput
+    comments?: TicketCommentsUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutRoleInput = {
@@ -18789,6 +22305,8 @@ export namespace Prisma {
     Proposal?: ProposalCreateNestedManyWithoutClientInput
     Negotiation?: NegotiateCreateNestedManyWithoutClientInput
     project?: ProjectCreateNestedManyWithoutClientInput
+    tickets?: TicketsCreateNestedManyWithoutUserInput
+    comments?: TicketCommentsCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutServiceInput = {
@@ -18812,6 +22330,8 @@ export namespace Prisma {
     Proposal?: ProposalUncheckedCreateNestedManyWithoutClientInput
     Negotiation?: NegotiateUncheckedCreateNestedManyWithoutClientInput
     project?: ProjectUncheckedCreateNestedManyWithoutClientInput
+    tickets?: TicketsUncheckedCreateNestedManyWithoutUserInput
+    comments?: TicketCommentsUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutServiceInput = {
@@ -18930,6 +22450,7 @@ export namespace Prisma {
     client_request: ClientRequestCreateNestedOneWithoutProjectsInput
     proposal: ProposalCreateNestedOneWithoutProjectInput
     client: UserCreateNestedOneWithoutProjectInput
+    tickets?: TicketsCreateNestedManyWithoutProjectInput
     MileStone?: MileStoneCreateNestedManyWithoutProjectInput
     Invoice?: InvoiceCreateNestedManyWithoutProjectInput
   }
@@ -18945,6 +22466,7 @@ export namespace Prisma {
     progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    tickets?: TicketsUncheckedCreateNestedManyWithoutProjectInput
     MileStone?: MileStoneUncheckedCreateNestedManyWithoutProjectInput
     Invoice?: InvoiceUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -18991,6 +22513,8 @@ export namespace Prisma {
     Proposal?: ProposalUpdateManyWithoutClientNestedInput
     Negotiation?: NegotiateUpdateManyWithoutClientNestedInput
     project?: ProjectUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUpdateManyWithoutUserNestedInput
+    comments?: TicketCommentsUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutServiceInput = {
@@ -19014,6 +22538,8 @@ export namespace Prisma {
     Proposal?: ProposalUncheckedUpdateManyWithoutClientNestedInput
     Negotiation?: NegotiateUncheckedUpdateManyWithoutClientNestedInput
     project?: ProjectUncheckedUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUncheckedUpdateManyWithoutUserNestedInput
+    comments?: TicketCommentsUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type NegotiateUpsertWithWhereUniqueWithoutServiceInput = {
@@ -19101,6 +22627,8 @@ export namespace Prisma {
     Proposal?: ProposalCreateNestedManyWithoutClientInput
     Negotiation?: NegotiateCreateNestedManyWithoutClientInput
     project?: ProjectCreateNestedManyWithoutClientInput
+    tickets?: TicketsCreateNestedManyWithoutUserInput
+    comments?: TicketCommentsCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutClientInput = {
@@ -19124,6 +22652,8 @@ export namespace Prisma {
     Proposal?: ProposalUncheckedCreateNestedManyWithoutClientInput
     Negotiation?: NegotiateUncheckedCreateNestedManyWithoutClientInput
     project?: ProjectUncheckedCreateNestedManyWithoutClientInput
+    tickets?: TicketsUncheckedCreateNestedManyWithoutUserInput
+    comments?: TicketCommentsUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutClientInput = {
@@ -19217,6 +22747,7 @@ export namespace Prisma {
     service: ServicesCreateNestedOneWithoutProjectInput
     proposal: ProposalCreateNestedOneWithoutProjectInput
     client: UserCreateNestedOneWithoutProjectInput
+    tickets?: TicketsCreateNestedManyWithoutProjectInput
     MileStone?: MileStoneCreateNestedManyWithoutProjectInput
     Invoice?: InvoiceCreateNestedManyWithoutProjectInput
   }
@@ -19232,6 +22763,7 @@ export namespace Prisma {
     progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    tickets?: TicketsUncheckedCreateNestedManyWithoutProjectInput
     MileStone?: MileStoneUncheckedCreateNestedManyWithoutProjectInput
     Invoice?: InvoiceUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -19304,6 +22836,8 @@ export namespace Prisma {
     Proposal?: ProposalUpdateManyWithoutClientNestedInput
     Negotiation?: NegotiateUpdateManyWithoutClientNestedInput
     project?: ProjectUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUpdateManyWithoutUserNestedInput
+    comments?: TicketCommentsUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientInput = {
@@ -19327,6 +22861,8 @@ export namespace Prisma {
     Proposal?: ProposalUncheckedUpdateManyWithoutClientNestedInput
     Negotiation?: NegotiateUncheckedUpdateManyWithoutClientNestedInput
     project?: ProjectUncheckedUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUncheckedUpdateManyWithoutUserNestedInput
+    comments?: TicketCommentsUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ServicesUpsertWithoutClientRequestInput = {
@@ -19491,6 +23027,8 @@ export namespace Prisma {
     client?: ClientRequestCreateNestedManyWithoutClientInput
     Negotiation?: NegotiateCreateNestedManyWithoutClientInput
     project?: ProjectCreateNestedManyWithoutClientInput
+    tickets?: TicketsCreateNestedManyWithoutUserInput
+    comments?: TicketCommentsCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProposalInput = {
@@ -19514,6 +23052,8 @@ export namespace Prisma {
     client?: ClientRequestUncheckedCreateNestedManyWithoutClientInput
     Negotiation?: NegotiateUncheckedCreateNestedManyWithoutClientInput
     project?: ProjectUncheckedCreateNestedManyWithoutClientInput
+    tickets?: TicketsUncheckedCreateNestedManyWithoutUserInput
+    comments?: TicketCommentsUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProposalInput = {
@@ -19558,6 +23098,7 @@ export namespace Prisma {
     client_request: ClientRequestCreateNestedOneWithoutProjectsInput
     service: ServicesCreateNestedOneWithoutProjectInput
     client: UserCreateNestedOneWithoutProjectInput
+    tickets?: TicketsCreateNestedManyWithoutProjectInput
     MileStone?: MileStoneCreateNestedManyWithoutProjectInput
     Invoice?: InvoiceCreateNestedManyWithoutProjectInput
   }
@@ -19573,6 +23114,7 @@ export namespace Prisma {
     progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    tickets?: TicketsUncheckedCreateNestedManyWithoutProjectInput
     MileStone?: MileStoneUncheckedCreateNestedManyWithoutProjectInput
     Invoice?: InvoiceUncheckedCreateNestedManyWithoutProjectInput
   }
@@ -19715,6 +23257,8 @@ export namespace Prisma {
     client?: ClientRequestUpdateManyWithoutClientNestedInput
     Negotiation?: NegotiateUpdateManyWithoutClientNestedInput
     project?: ProjectUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUpdateManyWithoutUserNestedInput
+    comments?: TicketCommentsUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProposalInput = {
@@ -19738,6 +23282,8 @@ export namespace Prisma {
     client?: ClientRequestUncheckedUpdateManyWithoutClientNestedInput
     Negotiation?: NegotiateUncheckedUpdateManyWithoutClientNestedInput
     project?: ProjectUncheckedUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUncheckedUpdateManyWithoutUserNestedInput
+    comments?: TicketCommentsUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type NegotiateUpsertWithWhereUniqueWithoutProposalInput = {
@@ -19931,6 +23477,8 @@ export namespace Prisma {
     client?: ClientRequestCreateNestedManyWithoutClientInput
     Proposal?: ProposalCreateNestedManyWithoutClientInput
     project?: ProjectCreateNestedManyWithoutClientInput
+    tickets?: TicketsCreateNestedManyWithoutUserInput
+    comments?: TicketCommentsCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutNegotiationInput = {
@@ -19954,6 +23502,8 @@ export namespace Prisma {
     client?: ClientRequestUncheckedCreateNestedManyWithoutClientInput
     Proposal?: ProposalUncheckedCreateNestedManyWithoutClientInput
     project?: ProjectUncheckedCreateNestedManyWithoutClientInput
+    tickets?: TicketsUncheckedCreateNestedManyWithoutUserInput
+    comments?: TicketCommentsUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutNegotiationInput = {
@@ -20094,6 +23644,8 @@ export namespace Prisma {
     client?: ClientRequestUpdateManyWithoutClientNestedInput
     Proposal?: ProposalUpdateManyWithoutClientNestedInput
     project?: ProjectUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUpdateManyWithoutUserNestedInput
+    comments?: TicketCommentsUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutNegotiationInput = {
@@ -20117,6 +23669,8 @@ export namespace Prisma {
     client?: ClientRequestUncheckedUpdateManyWithoutClientNestedInput
     Proposal?: ProposalUncheckedUpdateManyWithoutClientNestedInput
     project?: ProjectUncheckedUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUncheckedUpdateManyWithoutUserNestedInput
+    comments?: TicketCommentsUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ProposalUpsertWithoutNegotiateInput = {
@@ -20317,6 +23871,8 @@ export namespace Prisma {
     client?: ClientRequestCreateNestedManyWithoutClientInput
     Proposal?: ProposalCreateNestedManyWithoutClientInput
     Negotiation?: NegotiateCreateNestedManyWithoutClientInput
+    tickets?: TicketsCreateNestedManyWithoutUserInput
+    comments?: TicketCommentsCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProjectInput = {
@@ -20340,11 +23896,51 @@ export namespace Prisma {
     client?: ClientRequestUncheckedCreateNestedManyWithoutClientInput
     Proposal?: ProposalUncheckedCreateNestedManyWithoutClientInput
     Negotiation?: NegotiateUncheckedCreateNestedManyWithoutClientInput
+    tickets?: TicketsUncheckedCreateNestedManyWithoutUserInput
+    comments?: TicketCommentsUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProjectInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutProjectInput, UserUncheckedCreateWithoutProjectInput>
+  }
+
+  export type TicketsCreateWithoutProjectInput = {
+    id?: string
+    ticketNumber: string
+    title: string
+    description: string
+    priority?: $Enums.TicketPriority
+    status?: $Enums.TicketStatus
+    assignedTo?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user?: UserCreateNestedOneWithoutTicketsInput
+    comments?: TicketCommentsCreateNestedManyWithoutTicketsInput
+  }
+
+  export type TicketsUncheckedCreateWithoutProjectInput = {
+    id?: string
+    ticketNumber: string
+    userId: string
+    title: string
+    description: string
+    priority?: $Enums.TicketPriority
+    status?: $Enums.TicketStatus
+    assignedTo?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    comments?: TicketCommentsUncheckedCreateNestedManyWithoutTicketsInput
+  }
+
+  export type TicketsCreateOrConnectWithoutProjectInput = {
+    where: TicketsWhereUniqueInput
+    create: XOR<TicketsCreateWithoutProjectInput, TicketsUncheckedCreateWithoutProjectInput>
+  }
+
+  export type TicketsCreateManyProjectInputEnvelope = {
+    data: TicketsCreateManyProjectInput | TicketsCreateManyProjectInput[]
+    skipDuplicates?: boolean
   }
 
   export type MileStoneCreateWithoutProjectInput = {
@@ -20548,6 +24144,8 @@ export namespace Prisma {
     client?: ClientRequestUpdateManyWithoutClientNestedInput
     Proposal?: ProposalUpdateManyWithoutClientNestedInput
     Negotiation?: NegotiateUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUpdateManyWithoutUserNestedInput
+    comments?: TicketCommentsUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProjectInput = {
@@ -20571,6 +24169,24 @@ export namespace Prisma {
     client?: ClientRequestUncheckedUpdateManyWithoutClientNestedInput
     Proposal?: ProposalUncheckedUpdateManyWithoutClientNestedInput
     Negotiation?: NegotiateUncheckedUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUncheckedUpdateManyWithoutUserNestedInput
+    comments?: TicketCommentsUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type TicketsUpsertWithWhereUniqueWithoutProjectInput = {
+    where: TicketsWhereUniqueInput
+    update: XOR<TicketsUpdateWithoutProjectInput, TicketsUncheckedUpdateWithoutProjectInput>
+    create: XOR<TicketsCreateWithoutProjectInput, TicketsUncheckedCreateWithoutProjectInput>
+  }
+
+  export type TicketsUpdateWithWhereUniqueWithoutProjectInput = {
+    where: TicketsWhereUniqueInput
+    data: XOR<TicketsUpdateWithoutProjectInput, TicketsUncheckedUpdateWithoutProjectInput>
+  }
+
+  export type TicketsUpdateManyWithWhereWithoutProjectInput = {
+    where: TicketsScalarWhereInput
+    data: XOR<TicketsUpdateManyMutationInput, TicketsUncheckedUpdateManyWithoutProjectInput>
   }
 
   export type MileStoneUpsertWithWhereUniqueWithoutProjectInput = {
@@ -20642,6 +24258,7 @@ export namespace Prisma {
     service: ServicesCreateNestedOneWithoutProjectInput
     proposal: ProposalCreateNestedOneWithoutProjectInput
     client: UserCreateNestedOneWithoutProjectInput
+    tickets?: TicketsCreateNestedManyWithoutProjectInput
     Invoice?: InvoiceCreateNestedManyWithoutProjectInput
   }
 
@@ -20657,6 +24274,7 @@ export namespace Prisma {
     progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    tickets?: TicketsUncheckedCreateNestedManyWithoutProjectInput
     Invoice?: InvoiceUncheckedCreateNestedManyWithoutProjectInput
   }
 
@@ -20714,6 +24332,7 @@ export namespace Prisma {
     service?: ServicesUpdateOneRequiredWithoutProjectNestedInput
     proposal?: ProposalUpdateOneRequiredWithoutProjectNestedInput
     client?: UserUpdateOneRequiredWithoutProjectNestedInput
+    tickets?: TicketsUpdateManyWithoutProjectNestedInput
     Invoice?: InvoiceUpdateManyWithoutProjectNestedInput
   }
 
@@ -20729,6 +24348,7 @@ export namespace Prisma {
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tickets?: TicketsUncheckedUpdateManyWithoutProjectNestedInput
     Invoice?: InvoiceUncheckedUpdateManyWithoutProjectNestedInput
   }
 
@@ -20785,6 +24405,7 @@ export namespace Prisma {
     service: ServicesCreateNestedOneWithoutProjectInput
     proposal: ProposalCreateNestedOneWithoutProjectInput
     client: UserCreateNestedOneWithoutProjectInput
+    tickets?: TicketsCreateNestedManyWithoutProjectInput
     MileStone?: MileStoneCreateNestedManyWithoutProjectInput
   }
 
@@ -20800,6 +24421,7 @@ export namespace Prisma {
     progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    tickets?: TicketsUncheckedCreateNestedManyWithoutProjectInput
     MileStone?: MileStoneUncheckedCreateNestedManyWithoutProjectInput
   }
 
@@ -20862,6 +24484,7 @@ export namespace Prisma {
     service?: ServicesUpdateOneRequiredWithoutProjectNestedInput
     proposal?: ProposalUpdateOneRequiredWithoutProjectNestedInput
     client?: UserUpdateOneRequiredWithoutProjectNestedInput
+    tickets?: TicketsUpdateManyWithoutProjectNestedInput
     MileStone?: MileStoneUpdateManyWithoutProjectNestedInput
   }
 
@@ -20877,7 +24500,430 @@ export namespace Prisma {
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tickets?: TicketsUncheckedUpdateManyWithoutProjectNestedInput
     MileStone?: MileStoneUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type UserCreateWithoutTicketsInput = {
+    id?: string
+    email?: string | null
+    phone?: string | null
+    password?: string | null
+    country?: string | null
+    companyName?: string | null
+    contactPerson?: string | null
+    fullName?: string | null
+    firstName?: string | null
+    middleName?: string | null
+    lastName?: string | null
+    companyWebsite?: string | null
+    industry?: string | null
+    type?: $Enums.UserTypeEnum | null
+    createdAt?: Date | string
+    role: RoleCreateNestedOneWithoutUsersInput
+    service?: ServicesCreateNestedManyWithoutClientInput
+    client?: ClientRequestCreateNestedManyWithoutClientInput
+    Proposal?: ProposalCreateNestedManyWithoutClientInput
+    Negotiation?: NegotiateCreateNestedManyWithoutClientInput
+    project?: ProjectCreateNestedManyWithoutClientInput
+    comments?: TicketCommentsCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutTicketsInput = {
+    id?: string
+    email?: string | null
+    phone?: string | null
+    password?: string | null
+    country?: string | null
+    companyName?: string | null
+    contactPerson?: string | null
+    fullName?: string | null
+    firstName?: string | null
+    middleName?: string | null
+    lastName?: string | null
+    companyWebsite?: string | null
+    industry?: string | null
+    type?: $Enums.UserTypeEnum | null
+    roleId: string
+    createdAt?: Date | string
+    service?: ServicesUncheckedCreateNestedManyWithoutClientInput
+    client?: ClientRequestUncheckedCreateNestedManyWithoutClientInput
+    Proposal?: ProposalUncheckedCreateNestedManyWithoutClientInput
+    Negotiation?: NegotiateUncheckedCreateNestedManyWithoutClientInput
+    project?: ProjectUncheckedCreateNestedManyWithoutClientInput
+    comments?: TicketCommentsUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutTicketsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutTicketsInput, UserUncheckedCreateWithoutTicketsInput>
+  }
+
+  export type ProjectCreateWithoutTicketsInput = {
+    id?: string
+    title?: string | null
+    projectStatus?: $Enums.ProjectStatus
+    endDate?: Date | string | null
+    progress?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client_request: ClientRequestCreateNestedOneWithoutProjectsInput
+    service: ServicesCreateNestedOneWithoutProjectInput
+    proposal: ProposalCreateNestedOneWithoutProjectInput
+    client: UserCreateNestedOneWithoutProjectInput
+    MileStone?: MileStoneCreateNestedManyWithoutProjectInput
+    Invoice?: InvoiceCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUncheckedCreateWithoutTicketsInput = {
+    id?: string
+    client_request_id: string
+    service_id: string
+    proposal_id: string
+    client_id: string
+    title?: string | null
+    projectStatus?: $Enums.ProjectStatus
+    endDate?: Date | string | null
+    progress?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    MileStone?: MileStoneUncheckedCreateNestedManyWithoutProjectInput
+    Invoice?: InvoiceUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectCreateOrConnectWithoutTicketsInput = {
+    where: ProjectWhereUniqueInput
+    create: XOR<ProjectCreateWithoutTicketsInput, ProjectUncheckedCreateWithoutTicketsInput>
+  }
+
+  export type TicketCommentsCreateWithoutTicketsInput = {
+    id?: string
+    message: string
+    user: UserCreateNestedOneWithoutCommentsInput
+  }
+
+  export type TicketCommentsUncheckedCreateWithoutTicketsInput = {
+    id?: string
+    message: string
+    userId: string
+  }
+
+  export type TicketCommentsCreateOrConnectWithoutTicketsInput = {
+    where: TicketCommentsWhereUniqueInput
+    create: XOR<TicketCommentsCreateWithoutTicketsInput, TicketCommentsUncheckedCreateWithoutTicketsInput>
+  }
+
+  export type TicketCommentsCreateManyTicketsInputEnvelope = {
+    data: TicketCommentsCreateManyTicketsInput | TicketCommentsCreateManyTicketsInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutTicketsInput = {
+    update: XOR<UserUpdateWithoutTicketsInput, UserUncheckedUpdateWithoutTicketsInput>
+    create: XOR<UserCreateWithoutTicketsInput, UserUncheckedCreateWithoutTicketsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutTicketsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutTicketsInput, UserUncheckedUpdateWithoutTicketsInput>
+  }
+
+  export type UserUpdateWithoutTicketsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    contactPerson?: NullableStringFieldUpdateOperationsInput | string | null
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    middleName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
+    companyWebsite?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: NullableEnumUserTypeEnumFieldUpdateOperationsInput | $Enums.UserTypeEnum | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
+    service?: ServicesUpdateManyWithoutClientNestedInput
+    client?: ClientRequestUpdateManyWithoutClientNestedInput
+    Proposal?: ProposalUpdateManyWithoutClientNestedInput
+    Negotiation?: NegotiateUpdateManyWithoutClientNestedInput
+    project?: ProjectUpdateManyWithoutClientNestedInput
+    comments?: TicketCommentsUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutTicketsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    contactPerson?: NullableStringFieldUpdateOperationsInput | string | null
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    middleName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
+    companyWebsite?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: NullableEnumUserTypeEnumFieldUpdateOperationsInput | $Enums.UserTypeEnum | null
+    roleId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    service?: ServicesUncheckedUpdateManyWithoutClientNestedInput
+    client?: ClientRequestUncheckedUpdateManyWithoutClientNestedInput
+    Proposal?: ProposalUncheckedUpdateManyWithoutClientNestedInput
+    Negotiation?: NegotiateUncheckedUpdateManyWithoutClientNestedInput
+    project?: ProjectUncheckedUpdateManyWithoutClientNestedInput
+    comments?: TicketCommentsUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ProjectUpsertWithoutTicketsInput = {
+    update: XOR<ProjectUpdateWithoutTicketsInput, ProjectUncheckedUpdateWithoutTicketsInput>
+    create: XOR<ProjectCreateWithoutTicketsInput, ProjectUncheckedCreateWithoutTicketsInput>
+    where?: ProjectWhereInput
+  }
+
+  export type ProjectUpdateToOneWithWhereWithoutTicketsInput = {
+    where?: ProjectWhereInput
+    data: XOR<ProjectUpdateWithoutTicketsInput, ProjectUncheckedUpdateWithoutTicketsInput>
+  }
+
+  export type ProjectUpdateWithoutTicketsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    projectStatus?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    progress?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client_request?: ClientRequestUpdateOneRequiredWithoutProjectsNestedInput
+    service?: ServicesUpdateOneRequiredWithoutProjectNestedInput
+    proposal?: ProposalUpdateOneRequiredWithoutProjectNestedInput
+    client?: UserUpdateOneRequiredWithoutProjectNestedInput
+    MileStone?: MileStoneUpdateManyWithoutProjectNestedInput
+    Invoice?: InvoiceUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateWithoutTicketsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    client_request_id?: StringFieldUpdateOperationsInput | string
+    service_id?: StringFieldUpdateOperationsInput | string
+    proposal_id?: StringFieldUpdateOperationsInput | string
+    client_id?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    projectStatus?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    progress?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    MileStone?: MileStoneUncheckedUpdateManyWithoutProjectNestedInput
+    Invoice?: InvoiceUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type TicketCommentsUpsertWithWhereUniqueWithoutTicketsInput = {
+    where: TicketCommentsWhereUniqueInput
+    update: XOR<TicketCommentsUpdateWithoutTicketsInput, TicketCommentsUncheckedUpdateWithoutTicketsInput>
+    create: XOR<TicketCommentsCreateWithoutTicketsInput, TicketCommentsUncheckedCreateWithoutTicketsInput>
+  }
+
+  export type TicketCommentsUpdateWithWhereUniqueWithoutTicketsInput = {
+    where: TicketCommentsWhereUniqueInput
+    data: XOR<TicketCommentsUpdateWithoutTicketsInput, TicketCommentsUncheckedUpdateWithoutTicketsInput>
+  }
+
+  export type TicketCommentsUpdateManyWithWhereWithoutTicketsInput = {
+    where: TicketCommentsScalarWhereInput
+    data: XOR<TicketCommentsUpdateManyMutationInput, TicketCommentsUncheckedUpdateManyWithoutTicketsInput>
+  }
+
+  export type TicketsCreateWithoutCommentsInput = {
+    id?: string
+    ticketNumber: string
+    title: string
+    description: string
+    priority?: $Enums.TicketPriority
+    status?: $Enums.TicketStatus
+    assignedTo?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user?: UserCreateNestedOneWithoutTicketsInput
+    project?: ProjectCreateNestedOneWithoutTicketsInput
+  }
+
+  export type TicketsUncheckedCreateWithoutCommentsInput = {
+    id?: string
+    ticketNumber: string
+    userId: string
+    title: string
+    description: string
+    priority?: $Enums.TicketPriority
+    status?: $Enums.TicketStatus
+    assignedTo?: string | null
+    projectId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TicketsCreateOrConnectWithoutCommentsInput = {
+    where: TicketsWhereUniqueInput
+    create: XOR<TicketsCreateWithoutCommentsInput, TicketsUncheckedCreateWithoutCommentsInput>
+  }
+
+  export type UserCreateWithoutCommentsInput = {
+    id?: string
+    email?: string | null
+    phone?: string | null
+    password?: string | null
+    country?: string | null
+    companyName?: string | null
+    contactPerson?: string | null
+    fullName?: string | null
+    firstName?: string | null
+    middleName?: string | null
+    lastName?: string | null
+    companyWebsite?: string | null
+    industry?: string | null
+    type?: $Enums.UserTypeEnum | null
+    createdAt?: Date | string
+    role: RoleCreateNestedOneWithoutUsersInput
+    service?: ServicesCreateNestedManyWithoutClientInput
+    client?: ClientRequestCreateNestedManyWithoutClientInput
+    Proposal?: ProposalCreateNestedManyWithoutClientInput
+    Negotiation?: NegotiateCreateNestedManyWithoutClientInput
+    project?: ProjectCreateNestedManyWithoutClientInput
+    tickets?: TicketsCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutCommentsInput = {
+    id?: string
+    email?: string | null
+    phone?: string | null
+    password?: string | null
+    country?: string | null
+    companyName?: string | null
+    contactPerson?: string | null
+    fullName?: string | null
+    firstName?: string | null
+    middleName?: string | null
+    lastName?: string | null
+    companyWebsite?: string | null
+    industry?: string | null
+    type?: $Enums.UserTypeEnum | null
+    roleId: string
+    createdAt?: Date | string
+    service?: ServicesUncheckedCreateNestedManyWithoutClientInput
+    client?: ClientRequestUncheckedCreateNestedManyWithoutClientInput
+    Proposal?: ProposalUncheckedCreateNestedManyWithoutClientInput
+    Negotiation?: NegotiateUncheckedCreateNestedManyWithoutClientInput
+    project?: ProjectUncheckedCreateNestedManyWithoutClientInput
+    tickets?: TicketsUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutCommentsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCommentsInput, UserUncheckedCreateWithoutCommentsInput>
+  }
+
+  export type TicketsUpsertWithoutCommentsInput = {
+    update: XOR<TicketsUpdateWithoutCommentsInput, TicketsUncheckedUpdateWithoutCommentsInput>
+    create: XOR<TicketsCreateWithoutCommentsInput, TicketsUncheckedCreateWithoutCommentsInput>
+    where?: TicketsWhereInput
+  }
+
+  export type TicketsUpdateToOneWithWhereWithoutCommentsInput = {
+    where?: TicketsWhereInput
+    data: XOR<TicketsUpdateWithoutCommentsInput, TicketsUncheckedUpdateWithoutCommentsInput>
+  }
+
+  export type TicketsUpdateWithoutCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+    status?: EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneWithoutTicketsNestedInput
+    project?: ProjectUpdateOneWithoutTicketsNestedInput
+  }
+
+  export type TicketsUncheckedUpdateWithoutCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+    status?: EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUpsertWithoutCommentsInput = {
+    update: XOR<UserUpdateWithoutCommentsInput, UserUncheckedUpdateWithoutCommentsInput>
+    create: XOR<UserCreateWithoutCommentsInput, UserUncheckedCreateWithoutCommentsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCommentsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCommentsInput, UserUncheckedUpdateWithoutCommentsInput>
+  }
+
+  export type UserUpdateWithoutCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    contactPerson?: NullableStringFieldUpdateOperationsInput | string | null
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    middleName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
+    companyWebsite?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: NullableEnumUserTypeEnumFieldUpdateOperationsInput | $Enums.UserTypeEnum | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
+    service?: ServicesUpdateManyWithoutClientNestedInput
+    client?: ClientRequestUpdateManyWithoutClientNestedInput
+    Proposal?: ProposalUpdateManyWithoutClientNestedInput
+    Negotiation?: NegotiateUpdateManyWithoutClientNestedInput
+    project?: ProjectUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    contactPerson?: NullableStringFieldUpdateOperationsInput | string | null
+    fullName?: NullableStringFieldUpdateOperationsInput | string | null
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    middleName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
+    companyWebsite?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: NullableEnumUserTypeEnumFieldUpdateOperationsInput | $Enums.UserTypeEnum | null
+    roleId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    service?: ServicesUncheckedUpdateManyWithoutClientNestedInput
+    client?: ClientRequestUncheckedUpdateManyWithoutClientNestedInput
+    Proposal?: ProposalUncheckedUpdateManyWithoutClientNestedInput
+    Negotiation?: NegotiateUncheckedUpdateManyWithoutClientNestedInput
+    project?: ProjectUncheckedUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ServicesCreateManyClientInput = {
@@ -20929,6 +24975,25 @@ export namespace Prisma {
     progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type TicketsCreateManyUserInput = {
+    id?: string
+    ticketNumber: string
+    title: string
+    description: string
+    priority?: $Enums.TicketPriority
+    status?: $Enums.TicketStatus
+    assignedTo?: string | null
+    projectId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TicketCommentsCreateManyUserInput = {
+    id?: string
+    message: string
+    ticketId: string
   }
 
   export type ServicesUpdateWithoutClientInput = {
@@ -21076,6 +25141,7 @@ export namespace Prisma {
     client_request?: ClientRequestUpdateOneRequiredWithoutProjectsNestedInput
     service?: ServicesUpdateOneRequiredWithoutProjectNestedInput
     proposal?: ProposalUpdateOneRequiredWithoutProjectNestedInput
+    tickets?: TicketsUpdateManyWithoutProjectNestedInput
     MileStone?: MileStoneUpdateManyWithoutProjectNestedInput
     Invoice?: InvoiceUpdateManyWithoutProjectNestedInput
   }
@@ -21091,6 +25157,7 @@ export namespace Prisma {
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tickets?: TicketsUncheckedUpdateManyWithoutProjectNestedInput
     MileStone?: MileStoneUncheckedUpdateManyWithoutProjectNestedInput
     Invoice?: InvoiceUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -21106,6 +25173,65 @@ export namespace Prisma {
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TicketsUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+    status?: EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneWithoutTicketsNestedInput
+    comments?: TicketCommentsUpdateManyWithoutTicketsNestedInput
+  }
+
+  export type TicketsUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+    status?: EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    comments?: TicketCommentsUncheckedUpdateManyWithoutTicketsNestedInput
+  }
+
+  export type TicketsUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+    status?: EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TicketCommentsUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    tickets?: TicketsUpdateOneRequiredWithoutCommentsNestedInput
+  }
+
+  export type TicketCommentsUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    ticketId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type TicketCommentsUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    ticketId?: StringFieldUpdateOperationsInput | string
   }
 
   export type UserCreateManyRoleInput = {
@@ -21147,6 +25273,8 @@ export namespace Prisma {
     Proposal?: ProposalUpdateManyWithoutClientNestedInput
     Negotiation?: NegotiateUpdateManyWithoutClientNestedInput
     project?: ProjectUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUpdateManyWithoutUserNestedInput
+    comments?: TicketCommentsUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRoleInput = {
@@ -21170,6 +25298,8 @@ export namespace Prisma {
     Proposal?: ProposalUncheckedUpdateManyWithoutClientNestedInput
     Negotiation?: NegotiateUncheckedUpdateManyWithoutClientNestedInput
     project?: ProjectUncheckedUpdateManyWithoutClientNestedInput
+    tickets?: TicketsUncheckedUpdateManyWithoutUserNestedInput
+    comments?: TicketCommentsUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutRoleInput = {
@@ -21342,6 +25472,7 @@ export namespace Prisma {
     client_request?: ClientRequestUpdateOneRequiredWithoutProjectsNestedInput
     proposal?: ProposalUpdateOneRequiredWithoutProjectNestedInput
     client?: UserUpdateOneRequiredWithoutProjectNestedInput
+    tickets?: TicketsUpdateManyWithoutProjectNestedInput
     MileStone?: MileStoneUpdateManyWithoutProjectNestedInput
     Invoice?: InvoiceUpdateManyWithoutProjectNestedInput
   }
@@ -21357,6 +25488,7 @@ export namespace Prisma {
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tickets?: TicketsUncheckedUpdateManyWithoutProjectNestedInput
     MileStone?: MileStoneUncheckedUpdateManyWithoutProjectNestedInput
     Invoice?: InvoiceUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -21468,6 +25600,7 @@ export namespace Prisma {
     service?: ServicesUpdateOneRequiredWithoutProjectNestedInput
     proposal?: ProposalUpdateOneRequiredWithoutProjectNestedInput
     client?: UserUpdateOneRequiredWithoutProjectNestedInput
+    tickets?: TicketsUpdateManyWithoutProjectNestedInput
     MileStone?: MileStoneUpdateManyWithoutProjectNestedInput
     Invoice?: InvoiceUpdateManyWithoutProjectNestedInput
   }
@@ -21483,6 +25616,7 @@ export namespace Prisma {
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tickets?: TicketsUncheckedUpdateManyWithoutProjectNestedInput
     MileStone?: MileStoneUncheckedUpdateManyWithoutProjectNestedInput
     Invoice?: InvoiceUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -21589,6 +25723,7 @@ export namespace Prisma {
     client_request?: ClientRequestUpdateOneRequiredWithoutProjectsNestedInput
     service?: ServicesUpdateOneRequiredWithoutProjectNestedInput
     client?: UserUpdateOneRequiredWithoutProjectNestedInput
+    tickets?: TicketsUpdateManyWithoutProjectNestedInput
     MileStone?: MileStoneUpdateManyWithoutProjectNestedInput
     Invoice?: InvoiceUpdateManyWithoutProjectNestedInput
   }
@@ -21604,6 +25739,7 @@ export namespace Prisma {
     progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tickets?: TicketsUncheckedUpdateManyWithoutProjectNestedInput
     MileStone?: MileStoneUncheckedUpdateManyWithoutProjectNestedInput
     Invoice?: InvoiceUncheckedUpdateManyWithoutProjectNestedInput
   }
@@ -21648,6 +25784,19 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type TicketsCreateManyProjectInput = {
+    id?: string
+    ticketNumber: string
+    userId: string
+    title: string
+    description: string
+    priority?: $Enums.TicketPriority
+    status?: $Enums.TicketStatus
+    assignedTo?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type MileStoneCreateManyProjectInput = {
     id?: string
     title: string
@@ -21663,6 +25812,47 @@ export namespace Prisma {
     Invoice_Number: string
     status?: $Enums.InvoiceStatus
     createdAt?: Date | string
+  }
+
+  export type TicketsUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+    status?: EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneWithoutTicketsNestedInput
+    comments?: TicketCommentsUpdateManyWithoutTicketsNestedInput
+  }
+
+  export type TicketsUncheckedUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+    status?: EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    comments?: TicketCommentsUncheckedUpdateManyWithoutTicketsNestedInput
+  }
+
+  export type TicketsUncheckedUpdateManyWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+    status?: EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type MileStoneUpdateWithoutProjectInput = {
@@ -21748,6 +25938,30 @@ export namespace Prisma {
     Invoice_Number?: StringFieldUpdateOperationsInput | string
     status?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TicketCommentsCreateManyTicketsInput = {
+    id?: string
+    message: string
+    userId: string
+  }
+
+  export type TicketCommentsUpdateWithoutTicketsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    user?: UserUpdateOneRequiredWithoutCommentsNestedInput
+  }
+
+  export type TicketCommentsUncheckedUpdateWithoutTicketsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type TicketCommentsUncheckedUpdateManyWithoutTicketsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
   }
 
 

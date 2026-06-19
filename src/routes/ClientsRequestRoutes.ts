@@ -1,6 +1,5 @@
 import { Router } from "express";
 import { clientRequestController } from "../controllers/ClientRequestController";
-import { authMiddleware } from "../middleware/AutthenticationChecker";
 import { AllowedRoles } from "../middleware/AllowedRoles";
 
 export const clientRequestRoute = Router();
@@ -8,16 +7,15 @@ export const clientRequestRoute = Router();
 // Get all client requests
 clientRequestRoute.get(
   "/get-all-client-requests",
-  authMiddleware, 
 clientRequestController.getAllClientRequests
 );
 
-clientRequestRoute.get("/get-all-client-requests-id/:id", clientRequestController.getClientRequestById)
+clientRequestRoute.get("/get-all-client-requests-id/:id",
+   clientRequestController.getClientRequestById)
 // Create client request
 
 clientRequestRoute.post(
   "/create-client-request",
-  authMiddleware,
   clientRequestController.createClientRequest
 );
 
@@ -26,7 +24,7 @@ clientRequestRoute.post(
 // Update only status
 clientRequestRoute.patch(
   "/client-request/:id/status",
-  authMiddleware, AllowedRoles("Admin"),
+   AllowedRoles("Admin"),
   clientRequestController.updateClientRequestStatus
 );
 
@@ -35,7 +33,7 @@ clientRequestRoute.patch(
 // Delete client request
 clientRequestRoute.delete(
   "/delete-client-request/:id",
-  clientRequestController.deleteClientRequest, authMiddleware, AllowedRoles("Admin")
+  clientRequestController.deleteClientRequest, AllowedRoles("Admin")
 );
 
 // filter by status

@@ -17,10 +17,10 @@ import { AllowedRoles } from "../middleware/AllowedRoles"
 
 export const servicesRoute = Router()
 
-servicesRoute.get("/get-all-services",   ServiceController.getAllServices),
+servicesRoute.get("/get-all-services", ServiceController.getAllServices),
 
-servicesRoute.post("/create-services",  authMiddleware, AllowedRoles("Admin"), ServiceController.CreateServices )
+servicesRoute.post("/create-services",   AllowedRoles("Admin"), ServiceController.CreateServices )
 
-servicesRoute.put("/update-services/:id",  authMiddleware, AllowedRoles("Admin"), ServiceController.UpdateService)
+servicesRoute.put("/update-services/:id",   AllowedRoles("Admin"), ServiceController.UpdateService)
 
-servicesRoute.delete("/delete-services/:id",  authMiddleware, AllowedRoles("Admin"), ServiceController.DeleteService)
+servicesRoute.delete("/delete-services/:id", AllowedRoles("Admin"), ServiceController.DeleteService)

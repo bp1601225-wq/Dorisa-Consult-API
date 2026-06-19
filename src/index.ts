@@ -16,7 +16,9 @@ import { ProjectRoutes } from "./routes/projectRoutes";
 import { NegotiatingRoute } from "./routes/negotiatingRoutes";
 import { MileStonesBIRoute } from "./routes/MileStoneBiRoutes";
 import { DashboardKPIRoute } from "./routes/DashboardKPIRoutes";
+import { ticketRoutes } from "./routes/ticketsRoutes";
 import { authMiddleware } from "./middleware/AutthenticationChecker";
+
 const app = express();
 
 
@@ -60,6 +62,8 @@ app.use(`/${baseRoutes}`, ProjectRoutes)
 app.use(`/${baseRoutes}`, NegotiatingRoute)
 app.use(`/${baseRoutes}`, MileStonesBIRoute)
 app.use(`/${baseRoutes}`, DashboardKPIRoute)
+app.use(`/${baseRoutes}`, ticketRoutes)
+
 
 
 // Register all middle ware

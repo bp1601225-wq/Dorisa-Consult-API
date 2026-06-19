@@ -35,8 +35,13 @@ Proposal Proposal[]
 Negotiation     Negotiate[] @relation("ClientNegotiation")
 
 project Project[] @relation("Client Project")
+
+tickets Tickets[] @relation("User Tickets")
+
+comments TicketComments[] @relation("user comments on tickets")
 createdAt      DateTime @default(now())
-}
+ 
+ }
 
 enum UserTypeEnum {
 INDIVIDUAL
@@ -234,8 +239,9 @@ proposal    Proposal @relation("Derived Proposal", fields: [proposal_id], refere
 client      User @relation("Client Project", fields: [client_id], references: [id])
 
 
-
 projectStatus ProjectStatus @default(PLANNING)
+
+tickets Tickets[] @relation("Tickets Project")
 
 endDate     DateTime?
 
@@ -250,6 +256,8 @@ progress Int @default(0)
 createdAt   DateTime @default(now())
 updatedAt   DateTime @updatedAt
 }
+
+
 
 enum ProjectStatus {
 PLANNING
@@ -304,7 +312,55 @@ mileStone MileStone @relation("MileStone Invoice", fields: [MileStoneId], refere
 project Project @relation("Project Invoice", fields: [projectId], references: [id])
 }
 
+enum TicketPriority {
+  HIGH
+  MEDIUM
+  LOW
+}
 
 
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_FOR_CLIENT
+  RESOLVED
+  CLOSED
+}
 
+model Tickets {
+  id          String @id @default(uuid())
+  ticketNumber String
+  userId      String
 
+  title       String
+  description String
+
+  priority    TicketPriority @default(MEDIUM)
+  status      TicketStatus   @default(OPEN)
+
+  assignedTo  String?
+  projectId   String?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+// Relations
+  user User? @relation("User Tickets", fields: [userId], references: [id])
+
+  project Project? @relation("Tickets Project", fields: [projectId], references: [id])
+
+  comments TicketComments[] @relation("tickets comments")
+}
+
+model TicketComments {
+  id String @id @default(uuid())  
+  message String @db.Text
+
+  ticketId String
+  userId  String
+
+  // relation
+  tickets Tickets @relation("tickets comments", fields: [ticketId], references: [id], onDelete: Cascade)
+
+  user User @relation("user comments on tickets", fields: [userId], references: [id])
+}

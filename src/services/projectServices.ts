@@ -104,6 +104,7 @@ where:{
         throw new Error("Proposal not found");
       }
 
+
       // 2. Approve proposal
       await tx.proposal.update({
         where: { id: proposal_id },
@@ -120,6 +121,11 @@ where:{
         }
       });
 
+      
+      if (proposal){
+        throw new Error("A project has already been created from this proposal")
+      }
+
       // 4. Create project
       const project = await tx.project.create({
         data: {
@@ -129,10 +135,14 @@ where:{
         }
       });
 
+
+      
+
       return {
         project,
         proposal,
-        clientRequest
+        clientRequest,
+        // hasFound
       };
 
     });
@@ -197,10 +207,23 @@ where:{
         throw new Error("Project not found");
       }
 
+
+// check if there are no milestones
+const isHavingMileStones = currentProject.MileStone.some((m)=>m)  
+
+if (!isHavingMileStones){
+  // console.log("Current project is not having milestone")
+throw new Error("So sorry, at least one phase must be structured to update the progress of this project")
+} 
+
       // Check if any milestone is still pending
       const hasPendingStatus = currentProject.MileStone.some(
         (m) => m.status === "PENDING"
       );
+
+ 
+
+
 
       // Prevent completing project if milestones still pending
       if (progress === 100 && hasPendingStatus) {
@@ -209,6 +232,9 @@ where:{
         );
       }
 
+    
+      
+
       const updatedProject = await tx.project.update({
         where: {
           id: projectId,
@@ -216,10 +242,10 @@ where:{
         data: {
           progress,
 
-          // projectStatus:
-          //   progress === 100
-          //     ? "COMPLETED"
-          //     : "IN_PROGRESS",
+          projectStatus:
+            progress === 100
+              ? "COMPLETED"
+              : "IN_PROGRESS",
         },
       });
 

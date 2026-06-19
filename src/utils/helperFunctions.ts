@@ -4,6 +4,30 @@ const allowedRoles = ["Admin", "ProjectLead", "Consultant"];
 
 export const RoleBasedFetched = {
 
+  BuildTicketsWhere(user:any){
+if (user.role == "Admin"){
+  return {}
+
+}
+
+
+return {
+  userId:user.id
+}
+
+  },
+
+  BuildClientRequestWhere(user:any) {
+if (user.role === "Admin"){
+  return {
+
+  }
+}
+
+return {
+  clientId: user.id
+}
+  },
 
   // Filter for proposal
   BuildProposalServiceWhere(user: any) {
@@ -160,6 +184,14 @@ BuildDashBoardFilters(user?: any): Record<string, any> {
       : {
           clientId: userId,
         },
+
+
+    // Tickets filter - Admin sees all, others see only their negotiations
+
+        tickets: isAdmin
+        ? {} : {
+          userId:userId
+        }
   };
 }
 

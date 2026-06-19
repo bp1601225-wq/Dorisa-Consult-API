@@ -1,4 +1,5 @@
 import { ProposalController } from "../controllers/proposalController";
+import { Prisma } from "../generated/prisma/client/browser";
 import { prisma } from "../prisma/client";
 import { RoleBasedFetched } from "../utils/helperFunctions";
 
@@ -7,9 +8,12 @@ import { RoleBasedFetched } from "../utils/helperFunctions";
 // RoleBased Dashboard access
 
 export async function OverallKPIDashboardService(user?:any) {
+  
     const filters = RoleBasedFetched.BuildDashBoardFilters(user);
   
   const [
+    clientRequestStatus,
+
     totalService,
     activeServices,
 
@@ -65,11 +69,44 @@ proposalsCount,
 
 proposalsIncludedVersion,
 
+// Tickets Dashboard Module for display
+
+TotalTickets,
+OpenedTickets,
+InProgressTickets,
+ClosedTickets
+
+// WaitingTickets
+
+// Ticket BackLog Rate
+
+
+
 
 
 
 
   ] = await Promise.all([
+
+
+await prisma.clientRequest.findMany({
+
+  where: {
+  ...filters.clientRequests
+  },
+  select: {
+    // id: true,
+    request_status: true,
+    service: {
+      select: {
+        ServiceName: true,
+      },
+    },
+  },
+}),
+
+
+
 
     prisma.services.count({
       where: filters.services,
@@ -286,7 +323,38 @@ prisma.proposal.count({
       some: {},
     },
   },
-})
+}),
+
+
+// Tickets
+prisma.tickets.count({
+  where:{
+    ...filters.tickets
+  }
+}),
+
+prisma.tickets.count({
+
+  where:{
+    ...filters.tickets,
+    status:"OPEN"
+  }
+}),
+
+prisma.tickets.count({
+  where:{
+    ...filters.tickets,
+    status:"IN_PROGRESS"
+  }
+}),
+
+
+prisma.tickets.count({
+  where:{
+    ...filters.tickets,
+    status:"CLOSED"
+  }
+}),
 
 
 
@@ -329,6 +397,7 @@ const revisionRate =
   const RequestBacklogRate = totalClientRequest ? (Requestbacklog / totalClientRequest) * 100 : 0
 
   return {
+    clientRequestStatus,
     totalService,
     activeServices,
     totalClients,
@@ -383,6 +452,7 @@ const revisionRate =
 
     // Payment KPI
 
+
 paymentRate,
 
 oustandingRate,
@@ -395,7 +465,16 @@ revisionRate,
 
 Requestbacklog,
 
-RequestBacklogRate
+RequestBacklogRate,
 
+TotalTickets,
+OpenedTickets,
+InProgressTickets,
+ClosedTickets
+
+
+
+
+// Tickets
   };
 }
