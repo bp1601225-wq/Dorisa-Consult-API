@@ -4,6 +4,9 @@ import { RoleBasedFetched } from "../utils/helperFunctions";
 export async function SummarisedData(user?:any) {
 
   const [
+
+    proposedValue,
+  
     projectValue,
     completedValue,
     pendingValue,
@@ -17,9 +20,20 @@ export async function SummarisedData(user?:any) {
     
   ] = await Promise.all([
 
+prisma.proposal.aggregate({
+  where:{
+    status:"APPROVED"
+  },
+_sum:{
+  pricing:true
+}
+}),
+
     //  Total Project Value for milestones
     prisma.mileStone.aggregate({
 
+      
+  // total proposed projects income  
 where:{
 ...RoleBasedFetched.ShowFinanceMilestoneFiltersByRoles(user)
 },
@@ -122,6 +136,10 @@ where:{
 
 
   return {
+
+    proposedValue:proposedValue._sum.pricing ?? 0,
+
+
     totalProjectValue:
       projectValue._sum.amount ?? 0,
 

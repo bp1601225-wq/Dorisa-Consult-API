@@ -2,6 +2,7 @@ import argon2 from "argon2";
 import { prisma } from "../prisma/client";
 import { resolveRoleId } from "../utils/roleHelpers";
 import { HttpError } from "./errors";
+import { resourceUsage } from "node:process";
 
 export const UserService = {
   
@@ -53,6 +54,9 @@ async getAllUsers(query: any) {
   };
 },
 
+
+
+
   async createUser(incomingData: any) {
     const { roleId, password, email, phone, country, type, ...rest } =
       incomingData ?? {};
@@ -95,6 +99,8 @@ async getAllUsers(query: any) {
     });
   },
 
+
+
   async editUser(id: string, incomingData: any) {
     const { roleId, ...rest } = incomingData ?? {};
 
@@ -126,6 +132,229 @@ async getAllUsers(query: any) {
         id
       }
     })
+  },
+
+
+  // Fetch by Id
+async getUserById(id:string){
+
+return prisma.user.findUnique({
+
+where:{
+  id
+},
+
+select:{
+
+  id:true,
+  email:true,
+  phone:true,
+
+  country:true,
+
+  companyName:true,
+  contactPerson:true,
+
+  firstName:true,
+  middleName:true,
+  lastName:true,
+  fullName:true,
+
+  role:{
+    select:{
+      name:true
+    }
+  },
+
+
+  // // Services created by client
+  // service:{
+  //   select:{
+  //     id:true,s
+  //     ServiceName:true,
+  //     status:true,
+  //     createdAt:true
+  //   }
+  // },
+
+
+  // Requests made by client
+  client:{
+    select:{
+      id:true,
+      request_status:true,
+
+      service:{
+        select:{
+          ServiceName:true
+        }
+      },
+
+      createdAt:true,
+
+
+      // proposals for this request
+      proposals:{
+        select:{
+          id:true,
+          pricing:true,
+          status:true,
+          timeline:true,
+          scope:true,
+          createdAt:true,
+
+
+          versions:{
+            select:{
+              version:true,
+              amount:true,
+              status:true,
+              message:true,
+              createdAt:true
+            }
+          }
+
+        }
+      }
+
+    }
+  },
+
+
+
+  // All proposals by user
+  Proposal:{
+    select:{
+      id:true,
+
+      pricing:true,
+      status:true,
+      timeline:true,
+
+      // service:{
+      //   select:{
+      //     ServiceName:true
+      //   }
+      // },
+
+      createdAt:true
+    }
+  },
+
+
+
+  // Negotiations
+  Negotiation:{
+    select:{
+      id:true,
+      NegotiatingText:true,
+
+      proposal:{
+        select:{
+          id:true,
+          status:true
+        }
+      },
+
+      // service:{
+      //   select:{
+      //     ServiceName:true
+      //   }
+      // }
+    }
+  },
+
+
+
+  // Projects
+  project:{
+    select:{
+      id:true,
+      title:true,
+
+      projectStatus:true,
+      progress:true,
+
+      endDate:true,
+      createdAt:true,
+
+
+      // service:{
+      //   select:{
+      //     ServiceName:true
+      //   }
+      // },
+
+
+      proposal:{
+        select:{
+          id:true,
+          pricing:true,
+          status:true
+        }
+      },
+
+
+      MileStone:{
+        select:{
+          id:true,
+          title:true,
+          amount:true,
+          status:true
+        }
+      },
+
+
+      Invoice:{
+        select:{
+          id:true,
+          Invoice_Number:true,
+          status:true,
+          createdAt:true
+        }
+      }
+
+    }
+  },
+
+
+
+  // Support tickets
+  tickets:{
+    select:{
+      id:true,
+      ticketNumber:true,
+      title:true,
+      status:true,
+      priority:true,
+      createdAt:true,
+
+
+      comments:{
+        select:{
+          id:true,
+          message:true,
+
+          user:{
+            select:{
+              fullName:true
+            }
+          },
+
+          // createdAt:true
+        }
+      }
+
+    }
   }
+
+
+}
+
+})
+
+}
+
+
 };
 

@@ -16,6 +16,7 @@ type LoginResult = {
 };
 
 export const AuthService = {
+
   async login(payload: unknown): Promise<LoginResult> {
     const { error, value } = AuthSchema.validate(payload, {
       abortEarly: true,
@@ -32,6 +33,8 @@ export const AuthService = {
       where: { email },
       include: { role: true },
     });
+
+console.log(`user is`, user)
 
     if (!user || !user.password) {
       throw new HttpError(400, "Invalid credentials");
@@ -68,4 +71,29 @@ export const AuthService = {
       role: user.role.name,
     };
   },
+
+
+async userRegistration(incomingData: any) {
+  const { password, ...rest } = incomingData;
+
+  const clientRole = await prisma.role.findFirst({
+    where: {
+      name: "Client",
+    },
+  });
+
+  if (!clientRole) {
+    throw new Error("Client role not found");
+  }
+
+  const hashedPassword = await argon2.hash(password);
+
+  return prisma.user.create({
+    data: {
+      ...rest,
+      password: hashedPassword,
+      roleId: clientRole.id,
+    },
+  });
+}
 };

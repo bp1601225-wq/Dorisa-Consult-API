@@ -43,8 +43,14 @@ return prisma.tickets.findMany({
                 }
             }
         }
+    },
+
+    orderBy:{
+        createdAt:"desc"
     }
 })
+
+
 
 },
 

@@ -122,9 +122,9 @@ where:{
       });
 
       
-      if (proposal){
-        throw new Error("A project has already been created from this proposal")
-      }
+      // if (proposal){
+      //   throw new Error("A project has already been created from this proposal")
+      // }
 
       // 4. Create project
       const project = await tx.project.create({

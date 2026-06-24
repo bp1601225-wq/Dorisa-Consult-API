@@ -191,9 +191,27 @@ BuildDashBoardFilters(user?: any): Record<string, any> {
         tickets: isAdmin
         ? {} : {
           userId:userId
-        }
+        },
+
+       
   };
+},
+
+// Special Function for Admin to see all amount of money from a budject
+GetApprovedProjectBudgets(user?:any){
+
+  // check if user is an Admin
+if (user.role === "Admin"){
+  return {
+
+  }
+} else {
+  return {
+    client_id:user.id
+  }
 }
+}
+
 
 
 

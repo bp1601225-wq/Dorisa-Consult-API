@@ -69,6 +69,7 @@ app.use(`/${baseRoutes}`, ticketRoutes)
 // Register all middle ware
 // app.use(authMiddleware)
  
+
 //  404 must be after routes
 app.use((_req, res) => {
   res.status(404).json({ error: "Route not found" });

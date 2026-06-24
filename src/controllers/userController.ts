@@ -34,26 +34,37 @@ export const UserController = {
 
 
 // User creation
-async CreateUser(req: Request, res: Response) {
-try {
-const newUser = await UserService.createUser(req.body);
+async createUser(req: Request, res: Response) {
 
-return res.status(201).json({
-message: "User created successfully",
-data: newUser,
-});
+  try {
 
-} catch (error: any) {
-console.error("CREATE USER ERROR:", error);
-if (isHttpError(error)) {
-  return res.status(error.statusCode).json({ message: error.message });
-}
-return res.status(400).json({
-message: error.message,
-});
-}
-}, 
+    const newUser = await UserService.createUser(req.body);
 
+    return res.status(201).json({
+      message: "User created successfully",
+      data: newUser,
+    });
+
+
+  } catch (error: any) {
+
+    console.error("CREATE USER ERROR:", error);
+
+
+    if (isHttpError(error)) {
+      return res.status(error.statusCode).json({
+        message: error.message
+      });
+    }
+
+
+    return res.status(400).json({
+      message: error.message,
+    });
+
+  }
+
+},
 
 async EditUser(req: Request, res: Response) {
 try {
@@ -95,5 +106,45 @@ return res.status(200).json({
   }
 
   
+  },
+
+async GetUserById(req: Request, res: Response) {
+  try {
+
+    const { id } = req.params as any;
+
+    const user = await UserService.getUserById(id);
+
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+
+    return res.status(200).json({
+      message: "User fetched successfully",
+      data: user,
+    });
+
+
+  } catch (error: any) {
+
+    console.error("GET USER BY ID ERROR:", error);
+
+
+    if (isHttpError(error)) {
+      return res
+        .status(error.statusCode)
+        .json({ message: error.message });
+    }
+
+
+    return res.status(400).json({
+      message: error.message,
+    });
+
   }
+},
 };

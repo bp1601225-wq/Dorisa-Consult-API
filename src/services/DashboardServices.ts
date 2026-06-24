@@ -12,14 +12,20 @@ export async function OverallKPIDashboardService(user?:any) {
     const filters = RoleBasedFetched.BuildDashBoardFilters(user);
   
   const [
+
+// get Total approved proposal budget as projects income
+IsApproved_Projects_ProposalBudget,
+
+
     clientRequestStatus,
 
     totalService,
+
     activeServices,
 
     totalClients,
 
-    totalRevenue,
+    totalProjectValue,
 
     totalApprovedProposals,
 
@@ -86,7 +92,20 @@ ClosedTickets
 
 
 
-  ] = await Promise.all([
+  ] = 
+  await Promise.all([
+
+    // The whole amunt of money you would get after
+// Approved proposals which turns into projects
+prisma.proposal.aggregate({
+  where:{
+    ...RoleBasedFetched.GetApprovedProjectBudgets(user),
+    status:"APPROVED"
+  },
+  _sum:{
+    pricing:true
+  }
+}),
 
 
 await prisma.clientRequest.findMany({
@@ -108,10 +127,13 @@ await prisma.clientRequest.findMany({
 
 
 
+// Get Total Services
     prisma.services.count({
       where: filters.services,
     }),
 
+
+    // Filter for Active services
     prisma.services.count({
       where: {
         ...filters.services,
@@ -119,6 +141,7 @@ await prisma.clientRequest.findMany({
       },
     }),
 
+    // Check for total users with name Client
     prisma.user.count({
       where: {
         role: {
@@ -127,12 +150,13 @@ await prisma.clientRequest.findMany({
       },
     }),
 
+    // calculate the total milestone ammount of projects
     prisma.mileStone.aggregate({
       _sum: { amount: true },
       where: filters.mileStone,
     }),
 
-
+// Find the approved Proposals
     prisma.proposal.count({
       where: {
         ...filters.proposals,
@@ -163,6 +187,7 @@ await prisma.clientRequest.findMany({
       where: filters.mileStone,
     }),
 
+// Calculate the total completed milestones
     prisma.mileStone.count({
       where: {
         ...filters.mileStone,
@@ -170,12 +195,15 @@ await prisma.clientRequest.findMany({
       },
     }),
 
+    // Total In Progres Milestones
     prisma.mileStone.count({
       where: {
         ...filters.mileStone,
         status: "IN_PROGRESS",
       },
     }),
+
+    // Total In Pending Milestones
 
     prisma.mileStone.count({
       where: {
@@ -185,12 +213,12 @@ await prisma.clientRequest.findMany({
     }),
 
 
-
+// Total Invoices
     prisma.invoice.count({
       where: filters.invoices,
     }),
 
-    // PAID AMOUNT
+    // The money you will get from each respective milestone
     prisma.mileStone.aggregate({
       _sum: { amount: true },
       where: {
@@ -367,7 +395,7 @@ const ServicePerformance = (completedMileStones / totalMileStones) * 100
 
 // payment KPI calculation
 const payment = paidInvoiceAmount._sum.amount ?? 0;
-const totalAmt = totalRevenue._sum.amount ?? 0;
+const totalAmt = totalProjectValue._sum.amount ?? 0;
 
 const paymentRate =
   totalAmt === 0 ? 0 : (payment / totalAmt) * 100;
@@ -397,12 +425,18 @@ const revisionRate =
   const RequestBacklogRate = totalClientRequest ? (Requestbacklog / totalClientRequest) * 100 : 0
 
   return {
+
+
+    // Amount of money you would make if a proposal is approved
+    //  being turned into a prokect
+IsApproved_Projects_ProposalBudget:IsApproved_Projects_ProposalBudget._sum.pricing ?? 0,
+
     clientRequestStatus,
     totalService,
     activeServices,
     totalClients,
 
-    totalRevenue: totalRevenue._sum.amount ?? 0,
+    totalProjectValue: totalProjectValue._sum.amount ?? 0,
 
     totalApprovedProposals,
 
