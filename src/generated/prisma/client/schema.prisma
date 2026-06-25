@@ -277,7 +277,7 @@ enum InvoiceStatus {
 model Invoice {
   id             String        @id @default(uuid())
   projectId      String
-  MileStoneId    String
+  MileStoneId    String        @unique
   Invoice_Number String        @unique
   status         InvoiceStatus @default(PENDING)
   createdAt      DateTime      @default(now())

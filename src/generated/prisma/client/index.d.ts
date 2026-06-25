@@ -17812,17 +17812,17 @@ export namespace Prisma {
 
   export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    MileStoneId?: string
     Invoice_Number?: string
     AND?: InvoiceWhereInput | InvoiceWhereInput[]
     OR?: InvoiceWhereInput[]
     NOT?: InvoiceWhereInput | InvoiceWhereInput[]
     projectId?: StringFilter<"Invoice"> | string
-    MileStoneId?: StringFilter<"Invoice"> | string
     status?: EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
     createdAt?: DateTimeFilter<"Invoice"> | Date | string
     mileStone?: XOR<MileStoneScalarRelationFilter, MileStoneWhereInput>
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
-  }, "id" | "Invoice_Number">
+  }, "id" | "MileStoneId" | "Invoice_Number">
 
   export type InvoiceOrderByWithAggregationInput = {
     id?: SortOrder

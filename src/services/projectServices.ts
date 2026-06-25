@@ -222,9 +222,6 @@ throw new Error("So sorry, at least one phase must be structured to update the p
       );
 
  
-
-
-
       // Prevent completing project if milestones still pending
       if (progress === 100 && hasPendingStatus) {
         throw new Error(
@@ -254,10 +251,7 @@ throw new Error("So sorry, at least one phase must be structured to update the p
   },
 
   async GetAllMileStones(){
-
-
-
-
+ 
     return prisma.mileStone.findMany({
       select: {
         id:true,
@@ -385,84 +379,124 @@ return prisma.mileStone.findUnique({
   },
 
 
-  // update the milestone status
-  async updateMileStoneStatus(mileStoneId: string, status: MileStoneStatus) {
-    return await prisma.$transaction(async (tx) => {
+ // Update milestone status
+async updateMileStoneStatus(
+  mileStoneId: string,
+  status: MileStoneStatus
+) {
+  return await prisma.$transaction(async (tx) => {
 
-      // 1. Get current milestone
-      const currentMilestone = await tx.mileStone.findUnique({
-        where: { id: mileStoneId }
-      });
+    // 1. Get the current milestone
+    const currentMilestone = await tx.mileStone.findUnique({
+      where: { id: mileStoneId }
+    });
 
-      if (!currentMilestone) {
-        throw new Error("Milestone not found");
-      }
-
-      // 2. Get project
-  const project = await tx.project.findUnique({
-    where: { id: currentMilestone.projectId },
-    include: {
-      proposal: true
+    if (!currentMilestone) {
+      throw new Error("Milestone not found");
     }
-  });
 
-      if (!project) {
-        throw new Error("Project not found");
+    // 2. Get the project related to this milestone
+    const project = await tx.project.findUnique({
+      where: {
+        id: currentMilestone.projectId
+      },
+      include: {
+        proposal: true
       }
+    });
 
-      // 3. If project is PLANNING → switch to IN_PROGRESS
-      if (project.projectStatus === "PLANNING") {
-        await tx.project.update({
-          where: { id: project.id },
-          data: {
-            projectStatus: "IN_PROGRESS"
-          }
-        });
-      }
+    if (!project) {
+      throw new Error("Project not found");
+    }
 
-      // 4. Update milestone
-      const updatedMilestone = await tx.mileStone.update({
-        where: { id: mileStoneId },
-        data: { status }
-      });
-
-      // 5. Check remaining pending milestones
-      const pendingCount = await tx.mileStone.count({
+    // 3. Move project from PLANNING to IN_PROGRESS
+    if (project.projectStatus === "PLANNING") {
+      await tx.project.update({
         where: {
-          projectId: currentMilestone.projectId,
-          status: "PENDING"
+          id: project.id
+        },
+        data: {
+          projectStatus: "IN_PROGRESS"
+        }
+      });
+    }
+
+    // 4. Update milestone status
+    const updatedMilestone = await tx.mileStone.update({
+      where: {
+        id: mileStoneId
+      },
+      data: {
+        status
+      }
+    });
+
+    // 5. Generate invoice when milestone is completed
+    if (status === "COMPLETED") {
+
+      // Check if invoice already exists
+      const existingInvoice = await tx.invoice.findFirst({
+        where: {
+          MileStoneId: mileStoneId
         }
       });
 
+      // Create invoice only if one does not already exist
+      if (!existingInvoice) {
 
-    
-      // 6. If no pending milestones → complete project
+        await tx.invoice.create({
+          data: {
+            projectId: project.id,
+            MileStoneId: mileStoneId,
+            Invoice_Number:
+              `INV-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+            status: "PENDING"
+          }
+        });
+
+      }
+    }
+
+    // 6. Count remaining pending milestones
+    const pendingCount = await tx.mileStone.count({
+      where: {
+        projectId: currentMilestone.projectId,
+        status: "PENDING"
+      }
+    });
+
+    // 7. If all milestones are completed
     if (pendingCount === 0) {
 
-    // complete project
-    await tx.project.update({
-      where: { id: project.id },
-      data: {
-        projectStatus: "COMPLETED",
-        progress: 100
-      }
-    });
+      // Mark project as completed
+      await tx.project.update({
+        where: {
+          id: project.id
+        },
+        data: {
+          projectStatus: "COMPLETED",
+          progress: 100
+        }
+      });
 
+      // Mark client request as completed
+      await tx.clientRequest.update({
+        where: {
+          id: project.client_request_id
+        },
+        data: {
+          request_status: "COMPLETED"
+        }
+      });
 
-    // complete client request too
-    await tx.clientRequest.update({
-      where: {
-        id: project.client_request_id
-      },
-      data: {
-        request_status: "COMPLETED"
-      }
-    });
-  }
+    }
 
-      return updatedMilestone;
-    });
-  },
+    // 8. Return updated milestone
+    return updatedMilestone;
+
+  });
+},
+  
 
 
   // Invoice Module
@@ -470,9 +504,12 @@ async dal(){
 
 },
 
+
+// Generate Invoice one by one
+
 async CreateInvoice(data: {
   projectId: string;
-  MileStoneId: string;
+MileStoneId: string;
 }) {
   return await prisma.$transaction(async (tx) => {
 
@@ -493,6 +530,7 @@ async CreateInvoice(data: {
 
     }
 
+
     // Generate invoice number
     const InvoiceNumber =
       `INV-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
@@ -511,6 +549,39 @@ async CreateInvoice(data: {
   });
 },
 
+
+// Create many Invoices one one button click
+// async CreateMultipleInvoices(data: {
+//   invoices: {
+//     projectId: string;
+//     MileStoneId: string;
+//   }[];
+// }) {
+
+//   return await prisma.$transaction(async (tx) => {
+
+//     const invoices = data.invoices.map((item) => ({
+//       projectId: item.projectId,
+//       MileStoneId: item.MileStoneId,
+//       Invoice_Number:
+//         `INV-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+//       status: InvoiceStatus.PENDING
+//     }));
+
+
+//     const result = await tx.invoice.createMany({
+//       data: invoices,
+//       skipDuplicates: true,
+//     });
+
+//     return {
+//       result
+//     }
+
+//   });
+
+// },
+
   // read all invoice
   async getAllInvoice(user?:any){
 
@@ -519,6 +590,8 @@ async CreateInvoice(data: {
         id:true,
         Invoice_Number:true,
         status:true,
+
+
 
         mileStone:{
           select:{
