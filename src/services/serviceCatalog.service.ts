@@ -2,6 +2,7 @@ import { prisma } from "../prisma/client";
 import { serviceSchema } from "../schema/schema";
 import { ServiceSchema } from "../SchemaValidations/JoiSchema";
 
+
 export const ServiceCatalogService = {
   async getAllServices() {
     return prisma.services.findMany({
@@ -11,8 +12,6 @@ export const ServiceCatalogService = {
       //   ServiceName:true,
       //   Description:true
       // },
-
-
       orderBy: { createdAt: "asc" },
     });
   },
@@ -27,7 +26,8 @@ export const ServiceCatalogService = {
     return prisma.services.create({
       data: incomingData,
     });
-  },
+},
+
 
  async updateService(id: string, incomingData: any) {
   const service = await prisma.services.findUnique({
@@ -48,7 +48,7 @@ export const ServiceCatalogService = {
   });
 },
 
-  async deleteService(id: string) {
+async deleteService(id: string) {
     await prisma.services.delete({ where: { id } });
   },
 };

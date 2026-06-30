@@ -1,5 +1,5 @@
-import { ProposalController } from "../controllers/proposalController";
-import { Prisma } from "../generated/prisma/client/browser";
+// import { ProposalController } from "../controllers/proposalController";
+// import { Prisma } from "../generated/prisma/client/browser";
 import { prisma } from "../prisma/client";
 import { RoleBasedFetched } from "../utils/helperFunctions";
 
@@ -12,6 +12,14 @@ export async function OverallKPIDashboardService(user?:any) {
     const filters = RoleBasedFetched.BuildDashBoardFilters(user);
   
   const [
+
+
+// get Gruped by Service
+
+CountByRequestedService,
+
+services,
+
 
 // get Total approved proposal budget as projects income
 IsApproved_Projects_ProposalBudget,
@@ -95,6 +103,26 @@ ClosedTickets
   ] = 
   await Promise.all([
 
+
+    // Count grouped by Service
+
+
+prisma.clientRequest.groupBy({
+  by:["serviceId"],
+  _count:{
+    id:true
+  }
+}),
+
+
+
+prisma.services.findMany({
+  select: {
+    id: true,
+    ServiceName: true,
+  },
+}),
+
     // The whole amunt of money you would get after
 // Approved proposals which turns into projects
 prisma.proposal.aggregate({
@@ -123,8 +151,6 @@ await prisma.clientRequest.findMany({
     },
   },
 }),
-
-
 
 
 // Get Total Services
@@ -424,12 +450,33 @@ const revisionRate =
 
   const RequestBacklogRate = totalClientRequest ? (Requestbacklog / totalClientRequest) * 100 : 0
 
+
+
+  // Group by Services
+  
+   const requestedServices = CountByRequestedService.map((group) => {
+  const service = services.find(
+    (s) => s.id === group.serviceId
+  );
+
+  return {
+    serviceName: service?.ServiceName,
+    totalRequests: group._count.id,
+  };
+});
+
   return {
 
 
     // Amount of money you would make if a proposal is approved
     //  being turned into a prokect
 IsApproved_Projects_ProposalBudget:IsApproved_Projects_ProposalBudget._sum.pricing ?? 0,
+
+
+// count by Service
+CountByRequestedService,
+
+
 
     clientRequestStatus,
     totalService,
@@ -501,14 +548,15 @@ Requestbacklog,
 
 RequestBacklogRate,
 
+
+// Tickets
+
 TotalTickets,
 OpenedTickets,
 InProgressTickets,
-ClosedTickets
+ClosedTickets,
 
+requestedServices 
 
-
-
-// Tickets
   };
 }

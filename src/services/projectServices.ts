@@ -400,9 +400,9 @@ async updateMileStoneStatus(
       where: {
         id: currentMilestone.projectId
       },
-      include: {
-        proposal: true
-      }
+      // include: {
+      //   proposal: true
+      // }
     });
 
     if (!project) {
