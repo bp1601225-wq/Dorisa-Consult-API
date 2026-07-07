@@ -404,6 +404,7 @@ async updateMileStoneStatus(
       //   proposal: true
       // }
     });
+    
 
     if (!project) {
       throw new Error("Project not found");
