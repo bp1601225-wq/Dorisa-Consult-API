@@ -6,7 +6,9 @@ import path from "path";
 
 import { UserRoutes } from "./Routes/UserRoutes";
 import { DorisaSessionRoutes } from "./Routes/SessionRoutes.ts/SessionRoutes";
+import { DashboardRoutes } from "./Routes/DashboardRoutes";
 import DorisaEventsRoutes from "./Routes/EventsRoutes/DorisaEventsRoutes";
+import DorisaSpeakersRoutes from "./Routes/SpeakersRoutes/SpeakerRoutes";
 
 const app = express();
 
@@ -63,5 +65,7 @@ app.use(
 app.use(UserRoutes);
 app.use(DorisaSessionRoutes);
 app.use(DorisaEventsRoutes);
+app.use(DorisaSpeakersRoutes)
+app.use(DashboardRoutes);
 
 export default app;

@@ -58,6 +58,7 @@ model Event {
   EventTitle  String
   description String
   Links       EventLink[]
+  speakers    SpeakerAndProfiles[]
 
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
@@ -69,4 +70,18 @@ model EventLink {
 
   eventId  String
   event    Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+model SpeakerAndProfiles {
+  id            String   @id @default(uuid())
+  EventId       String
+  Edition       String @unique
+  SpeakerImageURL      String
+  SpeakerName   String
+  Qualification String
+  Biography     String
+
+  Event         Event    @relation(fields: [EventId], references: [id], onDelete: Cascade)
+
+  createdAt     DateTime @default(now())
 }
