@@ -25,3 +25,48 @@ model User {
   updatedAt DateTime @updatedAt
   role ROLE @default(USER)
 }
+
+model Session {
+  id          String        @id @default(uuid())
+  title       String
+  description String
+  YoutubeLink String
+  details     SessionItem[]
+
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model SessionItem {
+  id           String   @id @default(uuid())
+  ProgrameName String
+  Edition      String
+  PoweredBy    String
+  Date         String
+
+  sessionId    String
+  session      Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  createdAt    DateTime @default(now())
+}
+
+
+model Event {
+  id          String      @id @default(uuid())
+  imageURL    String
+  date        String
+  EventTitle  String
+  description String
+  Links       EventLink[]
+
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model EventLink {
+  id       String   @id @default(uuid())
+  LinkUrls String[]
+
+  eventId  String
+  event    Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}

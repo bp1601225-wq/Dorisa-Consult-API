@@ -2,18 +2,44 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import path from "path";
+
 import { UserRoutes } from "./Routes/UserRoutes";
+import { DorisaSessionRoutes } from "./Routes/SessionRoutes.ts/SessionRoutes";
+import DorisaEventsRoutes from "./Routes/EventsRoutes/DorisaEventsRoutes";
 
 const app = express();
 
-// Security
-app.use(helmet());
+// Trusted frontend origins
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "https://dorisaconsult.com",
+  "https://www.dorisaconsult.com",
+];
 
-// CORS
-app.use(cors({
-  origin: process.env.FRONTEND_URL,
-  credentials: true,
-}));
+// Security headers
+app.use(
+  helmet({
+    crossOriginResourcePolicy: {
+      policy: "cross-origin",
+    },
+  })
+);
+
+// CORS configuration
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Origin not allowed by CORS"));
+    },
+    credentials: true,
+  })
+);
 
 // Body parsing
 app.use(express.json());
@@ -27,6 +53,15 @@ app.get("/", (_req, res) => {
   });
 });
 
-app.use(UserRoutes)
+// Serve uploaded images
+app.use(
+  "/uploads",
+  express.static(path.resolve(process.cwd(), "uploads"))
+);
+
+// Application routes
+app.use(UserRoutes);
+app.use(DorisaSessionRoutes);
+app.use(DorisaEventsRoutes);
 
 export default app;
