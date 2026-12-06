@@ -1,4 +1,3 @@
-
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -10,9 +9,11 @@ import { DashboardRoutes } from "./Routes/DashboardRoutes";
 import DorisaEventsRoutes from "./Routes/EventsRoutes/DorisaEventsRoutes";
 import DorisaSpeakersRoutes from "./Routes/SpeakersRoutes/SpeakerRoutes";
 
+import { toNodeHandler } from "better-auth/node";
+import { auth } from "./lib/auth";
+
 const app = express();
 
-// Trusted frontend origins
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
@@ -20,7 +21,6 @@ const allowedOrigins = [
   "https://www.dorisaconsult.com",
 ];
 
-// Security headers
 app.use(
   helmet({
     crossOriginResourcePolicy: {
@@ -29,7 +29,6 @@ app.use(
   })
 );
 
-// CORS configuration
 app.use(
   cors({
     origin: (origin, callback) => {
@@ -43,9 +42,12 @@ app.use(
   })
 );
 
-// Body parsing
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Better Auth routes
+app.all("/dorisa-auth", toNodeHandler(auth));
+app.all("/dorisa-auth/*splat", toNodeHandler(auth));
 
 // Health check
 app.get("/", (_req, res) => {
@@ -55,7 +57,7 @@ app.get("/", (_req, res) => {
   });
 });
 
-// Serve uploaded images
+// Uploaded images
 app.use(
   "/uploads",
   express.static(path.resolve(process.cwd(), "uploads"))
@@ -65,7 +67,7 @@ app.use(
 app.use(UserRoutes);
 app.use(DorisaSessionRoutes);
 app.use(DorisaEventsRoutes);
-app.use(DorisaSpeakersRoutes)
+app.use(DorisaSpeakersRoutes);
 app.use(DashboardRoutes);
 
 export default app;

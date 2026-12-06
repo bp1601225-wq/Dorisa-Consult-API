@@ -1,42 +1,49 @@
+
 import { prisma } from "../lib/prisma";
-import { isAdmin } from "./AdminChecker";
+import argon2 from "argon2";
+import { randomUUID } from "crypto";
 
+export const UserService = {
 
-export const UserService = { 
+  async GetAllUsers() {
+    return prisma.user.findMany({
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        createdAt: true,
+      },
+    });
+  },
 
-    async GetAllUsers() {
+  async CreateUser(data: any) {
 
-       
-        return prisma.user.findMany({
-select: {
-    name: true,
-    email: true,
-    role: true,
-    createdAt: true,
-}
-        })
+    const { name, email, password, role = "USER" } = data;
 
+    const hashedPassword = await argon2.hash(password);
 
-},
+    return prisma.$transaction(async (tx) => {
 
-
-async CreateUser(data:any) {
-
-
-    const {userId, name, email, password, role} = data;
-
-    //  check user is an admin
-    await isAdmin(userId) 
-
-    return prisma.user.create({
+      const user = await tx.user.create({
         data: {
-            name,
-            email,
-            password,
-            role
-        }
-    })
+          name,
+          email: email.toLowerCase().trim(),
+          role,
+        },
+      });
 
-}
+      await tx.account.create({
+        data: {
+          id: randomUUID(),
+          accountId: user.id,
+          providerId: "credential",
+          userId: user.id,
+          password: hashedPassword,
+        },
+      });
 
-}
+      return user;
+    });
+  },
+};
