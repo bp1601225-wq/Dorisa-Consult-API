@@ -15,6 +15,11 @@ enum ROLE {
   ADMIN
 }
 
+enum EnquiryStatus {
+  PENDING
+  REVIEWED
+  RESOLVED
+}
 
 model User {
   id            String   @id @default(cuid())
@@ -140,3 +145,18 @@ model SpeakerAndProfiles {
   createdAt     DateTime @default(now())
 }
 
+model WebsiteEnquiry {
+  id               String        @id @default(uuid())
+  name             String
+  email            String
+  phone            String?
+  organisation     String?
+  preferredContact String
+  service          String
+  timeline         String
+  message          String        @db.Text
+  status           EnquiryStatus @default(PENDING)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

@@ -8,6 +8,7 @@ import { DorisaSessionRoutes } from "./Routes/SessionRoutes.ts/SessionRoutes";
 import { DashboardRoutes } from "./Routes/DashboardRoutes";
 import DorisaEventsRoutes from "./Routes/EventsRoutes/DorisaEventsRoutes";
 import DorisaSpeakersRoutes from "./Routes/SpeakersRoutes/SpeakerRoutes";
+import EnquiryRoutes from "./Routes/EnquiryRoutes";
 
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth";
@@ -69,5 +70,6 @@ app.use(DorisaSessionRoutes);
 app.use(DorisaEventsRoutes);
 app.use(DorisaSpeakersRoutes);
 app.use(DashboardRoutes);
+app.use(EnquiryRoutes);
 
 export default app;
