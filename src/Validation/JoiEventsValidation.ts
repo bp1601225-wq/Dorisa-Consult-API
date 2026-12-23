@@ -20,6 +20,9 @@ export const CreateEventsSchema = Joi.object({
     )
     .optional(),
 }); 
+
+
+
 // UPDATE EVENT
 export const UpdateEventsSchema = Joi.object({
   id: Joi.string().required(),

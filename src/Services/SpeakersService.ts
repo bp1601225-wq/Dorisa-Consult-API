@@ -15,6 +15,7 @@ export const DorisaSpeakersServices = {
         Biography: true,
         Event: {
           select: {
+            id:true,
             description: true,
             EventTitle: true,
           },

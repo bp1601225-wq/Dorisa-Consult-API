@@ -19,8 +19,8 @@ DorisaSpeakersRoutes.post(
 );
 
 // UPDATE SPEAKER
-DorisaSpeakersRoutes.patch(
-  "/dorisa-speakers/:id",
+DorisaSpeakersRoutes.put(
+  "/update-dorisa-speakers",
   upload.single("image"),
   DorisaSpeakersController.UpdateSpeaker
 );

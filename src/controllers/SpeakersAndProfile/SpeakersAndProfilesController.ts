@@ -77,47 +77,46 @@ async CreateSpeaker(req: Request, res: Response) {
   }
 },
 
-  // UPDATE SPEAKER
-  async UpdateSpeaker(req: Request, res: Response) {
-    try {
-      const { error, value } = UpdateSpeakersSchema.validate(
-        {
-          ...req.body,
-          id: req.params.id,
-        },
-        { abortEarly: false }
-      );
+// UPDATE SPEAKER
+async UpdateSpeaker(req: Request, res: Response) {
+  try {
 
-      if (error) {
-        return res.status(400).json({
-          message: "Validation failed",
-          errors: error.details.map((item) => item.message),
-        });
-      }
 
-      const { id, ...updateData } = value;
+    console.log(`incoming  data is`, req.body)
 
-      if (req.file) {
-        updateData.SpeakerImageURL = req.file.filename;
-      }
 
-      const data = await DorisaSpeakersServices.UpdateSpeaker(
-        updateData
-      );
+    const { error, value } = UpdateSpeakersSchema.validate(
+      req.body,
+      { abortEarly: false }
+    );
 
-      return res.status(200).json({
-        message: "Speaker updated successfully",
-        data,
-      });
-
-    } catch (err: any) {
-      console.log(err);
-
-      return res.status(500).json({
-        message: "Failed to update speaker",
-        error: err.message,
+    if (error) {
+      return res.status(400).json({
+        message: "Validation failed",
+        errors: error.details.map((item) => item.message),
       });
     }
-  },
+
+    // Handle speaker image upload when file upload is enabled
+    // if (req.file) {
+    //   value.SpeakerImageURL = req.file.filename;
+    // }
+
+    const data = await DorisaSpeakersServices.UpdateSpeaker(value);
+
+    return res.status(200).json({
+      message: "Speaker updated successfully",
+      data,
+    });
+
+  } catch (err: any) {
+    console.log(err);
+
+    return res.status(500).json({
+      message: "Failed to update speaker",
+      error: err.message,
+    });
+  }
+}
 
 };

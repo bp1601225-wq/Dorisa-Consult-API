@@ -12,6 +12,7 @@ import EnquiryRoutes from "./Routes/EnquiryRoutes";
 
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth";
+import compression from "compression";
 
 const app = express();
 
@@ -43,6 +44,7 @@ app.use(
   })
 );
 
+app.use(compression())
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

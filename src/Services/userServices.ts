@@ -17,33 +17,44 @@ export const UserService = {
     });
   },
 
-  async CreateUser(data: any) {
+async CreateUser(data: any) {
+  const { name, email, password, role = "SUPER_ADMIN" } = data;
 
-    const { name, email, password, role = "USER" } = data;
+  const normalizedEmail = email.toLowerCase().trim();
 
-    const hashedPassword = await argon2.hash(password);
+  // Check for existing email
+  const existingUser = await prisma.user.findUnique({
+    where: { email: normalizedEmail },
+  });
 
-    return prisma.$transaction(async (tx) => {
+  if (existingUser) {
+    throw new Error("Email is already registered.");
+  }
 
-      const user = await tx.user.create({
-        data: {
-          name,
-          email: email.toLowerCase().trim(),
-          role,
-        },
-      });
+  const hashedPassword = await argon2.hash(password);
 
-      await tx.account.create({
-        data: {
-          id: randomUUID(),
-          accountId: user.id,
-          providerId: "credential",
-          userId: user.id,
-          password: hashedPassword,
-        },
-      });
-
-      return user;
+  return prisma.$transaction(async (tx) => {
+    const user = await tx.user.create({
+      data: {
+        id: randomUUID(),
+        name,
+        email: normalizedEmail,
+        role,
+        accountType: "PLATFORM_ADMIN",
+      },
     });
-  },
+
+    await tx.account.create({
+      data: {
+        id: randomUUID(),
+        accountId: user.id,
+        providerId: "credential",
+        userId: user.id,
+        password: hashedPassword,
+      },
+    });
+
+    return user;
+  });
+},
 };
