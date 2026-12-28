@@ -63,6 +63,10 @@ expiresIn: 60 * 60 * 3 // 3 hours
 },
 
 trustedOrigins: [
-"http://localhost:5173",
+  "http://localhost:5173",
+  "https://dorisaconsult.com",
+  "https://www.dorisaconsult.com",
 ],
+
+
 });
