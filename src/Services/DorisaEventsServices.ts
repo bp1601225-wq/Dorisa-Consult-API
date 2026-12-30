@@ -56,32 +56,45 @@ export const DorisaEventsServices = {
   });
 },
 
+
 async UpdateEvents(data: any) {
-
   return prisma.$transaction(async (tx) => {
-
     const Events = await tx.event.update({
-      where: { id: data.id },
+      where: {
+        id: data.id,
+      },
       data: {
         EventTitle: data.EventTitle,
         date: data.date,
         description: data.description,
-        imageURL: data.imageURL,
+        ...(data.imageURL && { imageURL: data.imageURL }),
       },
     });
 
-    for (const link of data.Links) {
-      await tx.eventLink.update({
-        where: { id: link.id },
-        data: {
-          LinkUrls: link.LinkUrls,
-        },
-      });
+    if (Array.isArray(data.Links)) {
+      for (const link of data.Links) {
+        if (link.id) {
+          await tx.eventLink.update({
+            where: {
+              id: link.id,
+            },
+            data: {
+              LinkUrls: link.LinkUrls,
+            },
+          });
+        } else {
+          await tx.eventLink.create({
+            data: {
+              LinkUrls: link.LinkUrls,
+              eventId: data.id,
+            },
+          });
+        }
+      }
     }
 
     return Events;
   });
-
 }
 
 

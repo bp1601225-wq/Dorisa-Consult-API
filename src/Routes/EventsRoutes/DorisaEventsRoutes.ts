@@ -15,13 +15,16 @@ DorisaEventsRoutes.post(
 );
 
 // UPDATE EVENT
-DorisaEventsRoutes.patch(
-  "/dorisa-events/:id",
+
+
+DorisaEventsRoutes.put(
+  "/dorisa-events/",
   upload.single("image"),
   DorisaEventsController.UpdateEvents
 );
 
+
 // DELETE EVENT
-// DorisaEventsRoutes.delete("/:id", DorisaEventsController.DeleteEvents);
+// DorisaEventsRoutes.delete("/:id", DorisaEventsController.De leteEvents);
 
 export default DorisaEventsRoutes;

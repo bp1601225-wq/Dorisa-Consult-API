@@ -76,9 +76,11 @@ export const DorisaEventsController = {
         req.body.Links = JSON.parse(req.body.Links);
       }
 
+
+
       const { error, value } = UpdateEventsSchema.validate({
-        ...req.body,
-        id: req.params.id,
+        ...req.body
+     
       }, {
         abortEarly: false,
       });

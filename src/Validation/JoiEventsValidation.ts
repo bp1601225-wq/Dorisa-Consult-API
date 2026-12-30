@@ -24,26 +24,21 @@ export const CreateEventsSchema = Joi.object({
 
 
 // UPDATE EVENT
+
 export const UpdateEventsSchema = Joi.object({
   id: Joi.string().required(),
-
   date: Joi.string().optional(),
-
   EventTitle: Joi.string().min(10).optional(),
-
   description: Joi.string().optional(),
-
   Links: Joi.array()
     .items(
       Joi.object({
-        id: Joi.string().required(),
-
+        id: Joi.string().optional(),
         LinkUrls: Joi.array()
           .items(Joi.string().uri().required())
           .min(1)
           .required(),
       })
     )
-    .min(1)
     .optional(),
 }).min(1);
