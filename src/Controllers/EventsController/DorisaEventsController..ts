@@ -2,6 +2,7 @@
 import { Request, Response } from "express";
 import { CreateEventsSchema, UpdateEventsSchema } from "../../Validation/JoiEventsValidation";
 import { DorisaEventsServices } from "../../Services/DorisaEventsServices";
+import { isAdmin } from "../../Services/AdminChecker";
 
 export const DorisaEventsController = {
 
@@ -76,8 +77,6 @@ export const DorisaEventsController = {
         req.body.Links = JSON.parse(req.body.Links);
       }
 
-
-
       const { error, value } = UpdateEventsSchema.validate({
         ...req.body
      
@@ -111,21 +110,36 @@ export const DorisaEventsController = {
   },
 
   // DELETE EVENT
-//   async DeleteEvents(req: Request, res: Response) {
-//     try {
-//       const data = await DorisaEventsServices.DeleteEvents(req.params.id);
+  async DeleteEvents(req: Request, res: Response) {
+    try {
 
-//       return res.status(200).json({
-//         message: "Event deleted successfully",
-//         data,
-//       });
+      const user = (req as any).user
 
-//     } catch (err: any) {
-//       return res.status(500).json({
-//         message: "Failed to delete event",
-//         error: err.message,
-//       });
-//     }
-//   },
+      await isAdmin(user.id)
+
+      const incomingData = req.params.id as string
+
+
+
+
+      
+      console.log(`grouped is`, incomingData)
+      const data = await DorisaEventsServices.DeleteEvents(incomingData);
+
+      return res.status(200).json({
+        message: "Event deleted successfully",
+        data,
+      });
+
+    } catch (err: any) {
+
+console.log(err)
+
+      return res.status(500).json({
+        message: "Failed to delete event",
+        error: err.message,
+      });
+    }
+  },
 
 };

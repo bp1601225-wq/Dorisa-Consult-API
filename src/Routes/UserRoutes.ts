@@ -11,3 +11,8 @@ UserRoutes.get("/dorisa-users",
 UserRoutes.post("/dorisa-users",
     sessionMiddleWare,
     UserController.CreateUser)
+
+UserRoutes.put("/dorisa-users",
+    sessionMiddleWare,
+    UserController.UpdateUser
+)

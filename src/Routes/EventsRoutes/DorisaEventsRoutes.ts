@@ -1,6 +1,7 @@
 import { Router } from "express";
 import upload from "../../middlewares/fileUploads/UploadMiddleWare";
 import { DorisaEventsController } from "../../Controllers/EventsController/DorisaEventsController.";
+import { sessionMiddleWare } from "../../middlewares/Authentication/AuthMiddleWare";
 
 const DorisaEventsRoutes = Router();
 
@@ -25,6 +26,8 @@ DorisaEventsRoutes.put(
 
 
 // DELETE EVENT
-// DorisaEventsRoutes.delete("/:id", DorisaEventsController.De leteEvents);
+DorisaEventsRoutes.delete("/dorisa-events/:id", 
+  sessionMiddleWare,
+DorisaEventsController.DeleteEvents);
 
 export default DorisaEventsRoutes;

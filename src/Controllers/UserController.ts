@@ -2,6 +2,7 @@
 import { Request, Response, NextFunction } from "express";
 import { UserService } from "../Services/userServices";
 import { isAdmin } from "../Services/AdminChecker";
+import { UpdateUserSchema } from "../Validation/JoiUserValidation";
 
 export const UserController = {
 
@@ -68,5 +69,53 @@ console.log(error)
       next(error);
     }
   },
+
+  async UpdateUser(req:Request, res:Response){
+    try {
+
+
+const user = (req as any).user
+
+if (!user){
+  throw new Error ("Access denied, cannot update this user ....")
+}
+
+await isAdmin(user.id)
+
+      const incomingData = req.body
+
+    const {error, value} = UpdateUserSchema.validate(incomingData, {
+      abortEarly:false
+    })
+
+
+    if (error){
+      return res.status(400).json({
+        message:"Cannot update user",
+        error:error.details.map((error)=>{
+          error.message
+        })
+
+      })
+    }
+
+    //  call service
+
+    const outgoingData = await UserService.UpdateUser(value)
+
+return res.status(200).json({
+  message:"User Succesfully updated",
+  data:outgoingData
+})
+
+    } catch (error:any) {
+      console.log(error)
+
+      return res.status(500).json({
+        message:"Failed to update user",
+        error:error.message
+      })
+    }
+  }
 
 };

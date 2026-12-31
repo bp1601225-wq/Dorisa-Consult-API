@@ -160,3 +160,18 @@ model WebsiteEnquiry {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+
+
+model Document {
+  id           String   @id @default(cuid())
+  name         String
+  originalName String
+  filename     String   @unique
+  path         String
+  mimetype     String
+  size         Int
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+

@@ -59,6 +59,7 @@ export const DorisaEventsServices = {
 
 async UpdateEvents(data: any) {
   return prisma.$transaction(async (tx) => {
+
     const Events = await tx.event.update({
       where: {
         id: data.id,
@@ -95,6 +96,30 @@ async UpdateEvents(data: any) {
 
     return Events;
   });
+},
+
+
+async DeleteEvents(id:string){
+
+
+const Events = await prisma.event.findUnique({
+  where:{
+    id
+  }
+})
+
+if (!Events){
+  throw new Error ("Events does not exists")
+}
+
+return prisma.event.delete({
+  where:{
+    id
+  }
+})
+
+
+
 }
 
 

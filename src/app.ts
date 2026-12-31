@@ -13,6 +13,7 @@ import EnquiryRoutes from "./Routes/EnquiryRoutes";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth";
 import compression from "compression";
+import DorisaDocumentRoutes from "./Routes/DorisaDocumentRoutes";
 
 const app = express();
 
@@ -73,5 +74,5 @@ app.use(DorisaEventsRoutes);
 app.use(DorisaSpeakersRoutes);
 app.use(DashboardRoutes);
 app.use(EnquiryRoutes);
-
+app.use(DorisaDocumentRoutes)
 export default app;

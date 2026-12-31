@@ -40,7 +40,7 @@ async CreateUser(data: any) {
         name,
         email: normalizedEmail,
         role,
-        accountType: "PLATFORM_ADMIN",
+        // accountType: "PLATFORM_ADMIN",
       },
     });
 
@@ -57,4 +57,43 @@ async CreateUser(data: any) {
     return user;
   });
 },
+
+async UpdateUser(data:any){
+
+  const user = await prisma.user.findUnique({
+    where:{
+      id:data.id
+    }, select:{
+      email:true
+    }
+  })
+
+
+  
+  if (!user){
+    throw new Error ("This user does not exists")
+  }
+
+  // const existingEmail = user.email
+
+  // if (existingEmail){
+  //   throw new Error ("Email is already registered")
+  // }
+
+  const returnedUser = await prisma.user.update({
+where:{
+      id:data.id
+    },
+
+    data:{
+      email:data.email,
+      name:data.name,
+      role:data.role
+    }
+
+  })
+
+
+  return returnedUser
+}
 };
