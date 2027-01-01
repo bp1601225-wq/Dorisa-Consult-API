@@ -22,6 +22,7 @@ const allowedTypes: Record<string, string[]> = {
 };
 
 const uploadDir = path.resolve(process.cwd(), "uploads");
+
 const documentDir = path.join(uploadDir, "documents");
 
 fs.mkdirSync(uploadDir, { recursive: true });

@@ -13,6 +13,7 @@ export const SpeakersSchema = Joi.object({
 export const UpdateSpeakersSchema = Joi.object({
   id: Joi.string().required(),
   EventId: Joi.string().optional(),
+  Edition: Joi.string().optional(),
   imageURL: Joi.string().optional(),
   SpeakerName: Joi.string().optional(),
   Qualification: Joi.string().min(10).optional(),
